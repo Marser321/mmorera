@@ -6,6 +6,7 @@ import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { SITE_IDENTITY } from "@/config/site";
 import type { EscenaDemo, RubroDemo } from "@/data/demos";
 import { AdelantoFilm } from "./AdelantoFilm";
+import { ClinicasEnEscena } from "./ClinicasEnEscena";
 import { DemoStage } from "./DemoStage";
 import { EscenaCard } from "./EscenaCard";
 import { useVisitaDemo } from "./useVisitaDemo";
@@ -102,10 +103,16 @@ export function DemoRubroExperience({ rubro, negocio }: { rubro: RubroDemo; nego
         </div>
       </header>
 
+      {rubro.id === "consulta" && (
+        <div className={container}>
+          <ClinicasEnEscena />
+        </div>
+      )}
+
       <section id="escenas" aria-labelledby="escenas-titulo" className={`${container} scroll-mt-24 border-t border-foreground/15 py-14 sm:py-20`}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="escenas-titulo" className="text-[clamp(1.8rem,3vw,3rem)] font-medium leading-tight tracking-[-.03em] text-foreground">
-            Cuatro escenas, una sola casa.
+            {rubro.id === "consulta" ? "Explora el trabajo de recepción." : "Cuatro escenas, una sola casa."}
           </h2>
           <p className="max-w-sm text-sm leading-relaxed text-foreground/65">
             Pasa el mouse para ver cada una en movimiento. Elige una y se abre en la demo.

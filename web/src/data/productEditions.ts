@@ -6,7 +6,11 @@ export interface ProductEdition {
   line: LocalizedText;
   hero: string;
   heroAlt: LocalizedText;
-  collection: { title: LocalizedText; description: LocalizedText; items: (Destination & { image: string; alt: LocalizedText })[] };
+  collection: {
+    title: LocalizedText;
+    description: LocalizedText;
+    items: (Destination & { image: string; alt: LocalizedText; clip?: string })[];
+  };
   story: LocalizedText;
   steps: [Destination, Destination, Destination];
 }
@@ -27,9 +31,27 @@ export const productEditions: Record<string, ProductEdition> = {
       title: t("Cada local tiene su mesa.", "Every restaurant has its own table."),
       description: t("El mismo sistema de reservas y comandas viste once restaurantes de ejemplo. Elegí un local para entrar a su web.", "One booking and ordering system serves eleven example restaurants. Pick one to explore its website."),
       items: [
-        { label:t("Casa Bruma","Casa Bruma"), href:"https://casa-bruma.mesa.mmorera.agency/", image:"/portfolio/sobremesa/local-casa-bruma.webp", alt:t("El mar frente al comedor de Casa Bruma","The sea facing Casa Bruma’s dining room") },
-        { label:t("Salvia","Salvia"), href:"https://salvia.mesa.mmorera.agency/", image:"/portfolio/sobremesa/local-salvia.webp", alt:t("Terraza de Salvia a la luz del día","Salvia’s terrace in daylight") },
-        { label:t("Fuegos del Puerto","Fuegos del Puerto"), href:"https://fuegos-del-puerto.mesa.mmorera.agency/", image:"/portfolio/sobremesa/local-fuegos-del-puerto.webp", alt:t("Parrilla encendida al atardecer","The grill at sunset") },
+        {
+          label: t("Casa Bruma", "Casa Bruma"),
+          href: "https://casa-bruma.mesa.mmorera.agency/",
+          image: "/portfolio/sobremesa/cine/restaurante-casa-bruma.webp",
+          clip: "/portfolio/sobremesa/cine/restaurante-casa-bruma.mp4",
+          alt: t("Corvina de Casa Bruma sobre las brasas", "Casa Bruma’s sea bass over the fire"),
+        },
+        {
+          label: t("Salvia", "Salvia"),
+          href: "https://salvia.mesa.mmorera.agency/",
+          image: "/portfolio/sobremesa/cine/restaurante-salvia.webp",
+          clip: "/portfolio/sobremesa/cine/restaurante-salvia.mp4",
+          alt: t("Terraza de Salvia a la luz del día", "Salvia’s terrace in daylight"),
+        },
+        {
+          label: t("Fuegos del Puerto", "Fuegos del Puerto"),
+          href: "https://fuegos-del-puerto.mesa.mmorera.agency/",
+          image: "/portfolio/sobremesa/cine/restaurante-fuegos.webp",
+          clip: "/portfolio/sobremesa/cine/restaurante-fuegos.mp4",
+          alt: t("Parrilla encendida al atardecer", "The grill at sunset"),
+        },
       ],
     },
     story:t("Un servicio, de punta a punta.", "One service, from start to finish."),

@@ -62,6 +62,7 @@ export interface RubroDemo {
 
 const MEDIOS = "/demos/gimnasios";
 const CLINICAS = "/demos/clinicas";
+const CINE_CLINICAS = "/portfolio/oficio/cine";
 
 export const RUBROS: Record<RubroId, RubroDemo> = {
   gimnasios: {
@@ -125,10 +126,14 @@ export const RUBROS: Record<RubroId, RubroDemo> = {
     etiqueta: "Clínicas y consultorios dentales",
     titulo: "Tu clínica, ordenada de la recepción al sillón.",
     bajada:
-      "Agenda, pacientes, planes de tratamiento con presupuesto, caja y equipo, con las palabras de una clínica. Lo pruebas aquí mismo con una clínica dental de ejemplo, sin instalar nada.",
+      "Recorre Clínica Áurea y Dental Norte, dos negocios de ejemplo. Desde sus webs puedes explorar la cita y, en Oficio, ver cómo el equipo organiza la agenda y los presupuestos.",
     puerta: "Clínica dental y medicina estética: agenda, pacientes, planes, presupuestos y caja.",
     marca: { n: "Dental Norte", m: "DN", a: "salvia", r: "consulta" },
-    adelanto: { mp4: `${CLINICAS}/adelanto.mp4`, poster: `${CLINICAS}/adelanto.webp`, rotulo: "Adelanto · la clínica en movimiento" },
+    adelanto: {
+      mp4: `${CINE_CLINICAS}/consultas.mp4`,
+      poster: `${CINE_CLINICAS}/consultas.webp`,
+      rotulo: "Clínica Áurea y Dental Norte",
+    },
     escenas: [
       {
         id: "panel",
@@ -159,8 +164,8 @@ export const RUBROS: Record<RubroId, RubroDemo> = {
         titulo: "Medicina estética",
         linea: "La misma base con el idioma de una clínica estética.",
         destino: { tipo: "oficio", rubro: "clinic" },
-        poster: `${CLINICAS}/estetica.webp`,
-        clip: `${CLINICAS}/estetica.mp4`,
+        poster: `${CINE_CLINICAS}/clinica-aurea.webp`,
+        clip: `${CINE_CLINICAS}/clinica-aurea.mp4`,
       },
     ],
     paraSocios: {

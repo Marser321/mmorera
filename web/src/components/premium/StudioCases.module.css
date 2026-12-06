@@ -170,6 +170,12 @@
 .collectionItems a:hover span { text-decoration:underline; text-underline-offset:.24em; }
 .collectionImage { background:#181915; }
 .collectionImage img { display:block; width:100%; height:auto; object-fit:contain; }
+.collectionFilm {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #181915;
+}
 .product[data-product=sobremesa] .collectionItems { grid-template-columns:1.1fr .8fr 1.1fr; align-items:center; }
 .product[data-product=gimnasio-premium] .collectionItems li:nth-child(2) { margin-top:2.5rem; }
 .product[data-product=te-cargo] .collectionImage { background:#edf2ed; }
@@ -211,6 +217,11 @@
   .product { padding-top:4.3rem; }
   .collectionItems, .product[data-product=sobremesa] .collectionItems { display:flex; gap:.85rem; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:.55rem; }
   .collectionItems li { flex:0 0 75%; scroll-snap-align:start; min-width:0; }
+  .product[data-product=sobremesa] .collectionItems[data-cinema] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
   .product[data-product=te-cargo] .collectionImage img { height:15rem; }
   .caseChapters { gap:0 1rem; }
   .notesGrid { grid-template-columns:1fr; }
