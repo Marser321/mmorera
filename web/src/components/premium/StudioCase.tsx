@@ -172,6 +172,20 @@ function SceneExplorer({ showcase, edition, language }: { showcase: ProjectShowc
   </section>;
 }
 
+function ChargePlanning({ language }: { language: Language }) {
+  const es = language === "es";
+  const product = "https://tecargo.smorera.tech/producto";
+  return <aside className={styles.chargePlanning} aria-label={es ? "Preparar una carga" : "Plan a charge"}>
+    <div><h3>{es ? "Tu auto, tu cable, tu parada." : "Your car, your cable, your stop."}</h3>
+      <p>{es ? "Dos conectores similares pueden entregar potencias distintas. Entrá con el modelo del auto y compará cuánto demora en sumar 20 kWh." : "Similar-looking plugs can deliver different power. Choose a car model and compare the time it takes to add 20 kWh."}</p>
+    </div>
+    <div className={styles.planningLinks}>
+      <a href={product + "#compatibilidad"} target="_blank" rel="noopener noreferrer">{es ? "Comprobar la compatibilidad" : "Check car compatibility"} <ArrowUpRight size={16} aria-hidden/></a>
+      <a href={product + "#potencia"} target="_blank" rel="noopener noreferrer">{es ? "Comparar tiempos de carga" : "Compare charge times"} <ArrowUpRight size={16} aria-hidden/></a>
+    </div>
+  </aside>;
+}
+
 function FilmRoom({ project, showcase, language }: { project: ProjectCase; showcase: ProjectShowcase; language: Language }) {
   const es = language === "es";
   const narrow = useResolvedMediaQuery("(max-width: 640px) and (orientation: portrait)");
@@ -223,6 +237,7 @@ export function StudioCase({ project, showcase, underTheHood }: { project: Proje
                   <DemoLink project={project} showcase={showcase} language={language} />
                   <a href="#film" className={styles.textLink}><Play size={15} aria-hidden />{es ? "Ver la película" : "Watch the film"}</a>
                 </div>
+                {project.slug === "oficio" && <p className={styles.demoNote}>{es ? "Elegí un rubro y un rol para recorrer la demo con datos de ejemplo." : "Choose a trade and a role to explore the Spanish-language demo with sample data."}</p>}
                 <a href={contact.href} className={styles.landing} target="_blank" rel="noopener noreferrer">{contact.label}<ArrowUpRight size={14} aria-hidden/></a>
               </div>
               <BrandScene project={project} edition={edition} language={language}/>
@@ -243,12 +258,22 @@ export function StudioCase({ project, showcase, underTheHood }: { project: Proje
           <FilmRoom project={project} showcase={showcase} language={language}/>
           <ProductCollection edition={edition} language={language}/>
           <SceneExplorer edition={edition} showcase={showcase} language={language}/>
+          {project.slug === "te-cargo" && <ChargePlanning language={language}/>}
           {gallery && <div id="pantallas" className={styles.screenArchive}><CaseGallery gallery={gallery} name={title} language={language}/></div>}
-          {project.slug === "oficio" && <SocialContent language={language} />}
+          {project.slug === "oficio" && <>
+            <aside className={styles.relatedCase}>
+              <p>{es ? "En una barbería real" : "Inside a real barbershop"}</p>
+              <h3>New Brothers</h3>
+              <span>{es ? "Otro trabajo del estudio permite seguir la reserva del cliente y la jornada del barbero en su propio sistema." : "A separate studio project follows a customer’s appointment and a barber’s working day in the shop’s own system."}</span>
+              <Link className={styles.textLink} href={localePath(language, "/casos-de-exito/new-brothers-barberia")}>{es ? "Ver el caso de New Brothers" : "Explore the New Brothers case"} <ArrowRight size={16} aria-hidden/></Link>
+            </aside>
+            <SocialContent language={language} />
+          </>}
           <details className={styles.details}>
             <summary>{es ? "Ver documentación del proyecto" : "View project documentation"}</summary>
             <div className={styles.notesGrid}>
               <div><h3>{es ? "El encargo" : "The brief"}</h3><p>{project.challenge[language]}</p></div>
+              <div><h3>{es ? "Qué necesitaba el equipo" : "What the team needed"}</h3>{project.constraints.map(detail => <p key={detail.es}>{detail[language]}</p>)}</div>
               <div><h3>{es ? "Cómo se resolvió" : "How we approached it"}</h3>{project.decisions.map(detail=><p key={detail.es}>{detail[language]}</p>)}</div>
               <div><h3>{es ? "Qué se puede comprobar" : "What you can verify"}</h3><p>{project.result[language]}</p></div>
             </div>

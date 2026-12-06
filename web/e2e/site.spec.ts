@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 
 const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3100";
 
-const OFICIO_DEMO = "https://oficio.mmorera.agency/?rubro=barber";
+const OFICIO_DEMO = "https://oficio.mmorera.agency/";
 const FEATURED_PROJECTS = [
   { slug: "sobremesa", demo: "https://mesa.mmorera.agency/#locales" },
   { slug: "oficio", demo: OFICIO_DEMO },
@@ -976,8 +976,8 @@ test("mantiene posters estaticos sin montar videos con movimiento reducido", asy
   const page = await context.newPage();
 
   await page.goto("/");
-  const stage = page.locator('[data-hero-stage="sobremesa"]');
-  await expect(stage.locator("picture img")).toBeVisible();
+  const stage = page.locator("[data-hero-stage]");
+  await expect(stage.locator("[data-stage-screen] img")).toBeVisible();
   await expect(stage.locator("video")).toHaveCount(0);
 
   await page.goto("/aplicar");
@@ -994,10 +994,10 @@ test("mantiene posters estaticos sin montar videos con movimiento reducido", asy
 
 test("pausa la apertura al salir del viewport", async ({ page }) => {
   await page.goto("/");
-  const video = page.locator('[data-hero-stage="sobremesa"] video');
+  const video = page.locator("[data-hero-stage] video");
   await expect.poll(() => video.evaluate((el: HTMLVideoElement) => !el.paused)).toBe(true);
   await page.locator("#contacto").scrollIntoViewIfNeeded();
-  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
+  await expect.poll(() => video.evaluateAll(nodes => nodes.every(el => (el as HTMLVideoElement).paused))).toBe(true);
 });
 
 test("usa Camera solo para Apertura móvil", async ({ browser }) => {
@@ -1123,7 +1123,7 @@ test("las ramas largas se recorren por capítulos desde la barra flotante", asyn
   for (const { path, chapters, jump } of [
     // /sistemas suma «Cómo lo construyo» desde el PR #33: ahí vive lo técnico.
     { path: "/sistemas", chapters: ["Para quién", "Cómo funciona", "Casos", "Contratar", "Hablemos", "Cómo lo construyo"], jump: { name: "Contratar", id: "contratar" } },
-    { path: "/", chapters: ["Inicio", "Proyectos", "El estudio", "Contacto"], jump: { name: "Proyectos", id: "proyectos" } },
+    { path: "/", chapters: ["Inicio", "Servicios", "Proyectos", "El estudio", "Contacto"], jump: { name: "Proyectos", id: "proyectos" } },
   ]) {
     await page.goto(path);
     const dock = page.getByRole("navigation", { name: "Barra de navegación flotante" });
@@ -1170,7 +1170,7 @@ test("el CV vive en «Sobre mí», con la película de autor arriba", async ({ p
 
 test("la cinemática de apertura se reproduce, se pausa y se puede retomar", async ({ page }) => {
   await page.goto("/");
-  const stage = page.locator('[data-hero-stage="sobremesa"]');
+  const stage = page.locator("[data-hero-stage]");
   const video = stage.locator("video");
   await expect.poll(() => video.evaluate((el: HTMLVideoElement) => !el.paused && el.currentTime > 0)).toBe(true);
   await stage.getByRole("button", { name: /pausar/i }).click();
@@ -1182,7 +1182,7 @@ test("la cinemática de apertura se reproduce, se pausa y se puede retomar", asy
 test("el póster de la apertura conserva el espacio de la película en móvil", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const stage = page.locator('[data-hero-stage="sobremesa"]');
+  const stage = page.locator("[data-stage-screen]");
   await expect(stage).toBeVisible();
   const dimensions = () => stage.evaluate(el => {
     const { height, width } = el.getBoundingClientRect();

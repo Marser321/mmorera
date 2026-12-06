@@ -1,3 +1,4 @@
+import { RUBROS } from "./demos";
 import type { LocalizedText } from "@/types/site";
 
 type Destination = { href: string; label: LocalizedText };
@@ -13,7 +14,9 @@ export interface ProductEdition {
 const t = (es: string, en: string) => ({ es, en });
 const mesa = "https://mesa.mmorera.agency";
 const oficio = "https://oficio.mmorera.agency";
-const gym = "https://premium.smorera.tech";
+const shop = "https://srv1803764.hstgr.cloud:8443";
+const gymBrand = new URLSearchParams({ demo: JSON.stringify(RUBROS.gimnasios.marca), desde: "mmorera" });
+const gym = (route: string) => `https://premium.smorera.tech${route}?${gymBrand}`;
 const cargo = "https://tecargo.smorera.tech";
 
 export const productEditions: Record<string, ProductEdition> = {
@@ -43,16 +46,16 @@ export const productEditions: Record<string, ProductEdition> = {
       title:t("Cada oficio tiene su ritmo.", "Each trade has its rhythm."),
       description:t("Un lavadero organiza puestos. Una barbería coordina sillas. Un salón combina tiempos y tratamientos. Cada demo usa las palabras y la agenda del negocio.", "A car wash allocates bays. A barbershop schedules chairs. A salon coordinates times and treatments. Each demo uses that business’s vocabulary and schedule."),
       items:[
-        {label:t("Lavadero","Car wash"),href:oficio+"/?rubro=car_wash",image:"/portfolio/oficio/rubro-car-wash.webp",alt:t("Escena de la web de un lavadero","A scene from the car wash website")},
-        {label:t("Barbería","Barbershop"),href:oficio+"/?rubro=barber",image:"/portfolio/oficio/rubro-barber.webp",alt:t("Escena de la web de una barbería","A scene from the barbershop website")},
-        {label:t("Estética","Beauty salon"),href:oficio+"/?rubro=beauty",image:"/portfolio/oficio/rubro-beauty.webp",alt:t("Escena de la web de estética","A scene from the beauty salon website")},
+        {label:t("Lavadero","Car wash"),href:shop+"/atlantico",image:"/portfolio/oficio/rubro-car-wash.webp",alt:t("Escena de la web de un lavadero","A scene from the car wash website")},
+        {label:t("Barbería","Barbershop"),href:shop+"/barberia",image:"/portfolio/oficio/rubro-barber.webp",alt:t("Escena de la web de una barbería","A scene from the barbershop website")},
+        {label:t("Estética","Beauty salon"),href:shop+"/estetica",image:"/portfolio/oficio/rubro-beauty.webp",alt:t("Escena de la web de estética","A scene from the beauty salon website")},
       ],
     },
     story:t("Una jornada en el mostrador.", "A day at the front desk."),
     steps:[
-      {href:oficio+"/?rubro=barber",label:t("Ver la demo de barbería","Open the barbershop demo")},
-      {href:oficio+"/?rubro=car_wash",label:t("Explorar el lavadero","Explore the car wash")},
-      {href:oficio+"/?rubro=beauty",label:t("Ver la gestión del salón","Explore salon management")},
+      {href:shop+"/barberia",label:t("Abrir la web de reservas","Open the booking website")},
+      {href:oficio+"/#demo-car_wash",label:t("Elegir un rol en el lavadero","Choose a role at the car wash")},
+      {href:oficio+"/",label:t("Elegir un rubro y un rol","Choose a trade and a role")},
     ],
   },
   "gimnasio-premium":{
@@ -62,16 +65,16 @@ export const productEditions: Record<string, ProductEdition> = {
       title:t("Una sesión, tres miradas.", "One session, three perspectives."),
       description:t("El pase de la socia, las indicaciones del entrenador y el turno de recepción comparten la misma sesión. Podés cambiar de rol en la demo.", "The member’s pass, the coach’s instructions and the front desk booking refer to the same session. Switch roles in the demo."),
       items:[
-        {label:t("El socio","The member"),href:gym+"/app",image:"/portfolio/gimnasio-premium/sala.webp",alt:t("Entrenamiento en la sala privada","Training in the private studio")},
-        {label:t("El entrenador","The coach"),href:gym+"/entrenador",image:"/portfolio/gimnasio-premium/equipo.webp",alt:t("Dos personas en la sala después de entrenar","Two people in the studio after training")},
-        {label:t("La recepción","Reception"),href:gym+"/panel",image:"/portfolio/gimnasio-premium/noche.webp",alt:t("Una socia descansa al terminar su sesión","A member rests after the session")},
+        {label:t("El socio","The member"),href:gym("/app"),image:"/portfolio/gimnasio-premium/sala.webp",alt:t("Entrenamiento en la sala privada","Training in the private studio")},
+        {label:t("El entrenador","The coach"),href:gym("/entrenador"),image:"/portfolio/gimnasio-premium/equipo.webp",alt:t("Dos personas en la sala después de entrenar","Two people in the studio after training")},
+        {label:t("La recepción","Reception"),href:gym("/panel"),image:"/portfolio/gimnasio-premium/noche.webp",alt:t("Una socia descansa al terminar su sesión","A member rests after the session")},
       ],
     },
     story:t("Desde la entrada hasta la última serie.", "From check-in to the last set."),
     steps:[
-      {href:gym+"/app/reservar",label:t("Probar la reserva del socio","Try member booking")},
-      {href:gym+"/app/rutina",label:t("Explorar la rutina 3D","Explore the 3D workout")},
-      {href:gym+"/panel/agenda",label:t("Ver la agenda de recepción","View the reception schedule")},
+      {href:gym("/app/reservar"),label:t("Probar la reserva del socio","Try member booking")},
+      {href:gym("/app/rutina"),label:t("Explorar la rutina 3D","Explore the 3D workout")},
+      {href:gym("/panel/agenda"),label:t("Ver la agenda de recepción","View the reception schedule")},
     ],
   },
   "te-cargo":{
@@ -89,7 +92,7 @@ export const productEditions: Record<string, ProductEdition> = {
     story:t("Del mapa al enchufe.", "From the map to the plug."),
     steps:[
       {href:cargo+"/directorio/uy?mapa=1",label:t("Explorar el mapa","Explore the map")},
-      {href:cargo+"/producto#demo",label:t("Probar el perfil conductor","Try the driver demo")},
+      {href:cargo+"/producto#demo",label:t("Elegir un perfil de prueba","Choose a demo profile")},
       {href:cargo+"/producto#equipos",label:t("Ver la placa de carga","See the charger plate")},
     ],
   },

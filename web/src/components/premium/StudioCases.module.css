@@ -215,3 +215,17 @@
   .caseChapters { gap:0 1rem; }
   .notesGrid { grid-template-columns:1fr; }
 }
+.chargePlanning { margin-top:clamp(1.5rem,4vw,3.8rem); padding:clamp(1.1rem,3vw,3rem); display:grid; grid-template-columns:1fr auto; gap:1.25rem 3rem; align-items:center; border:1px solid #719181; background:var(--edition-paper); color:var(--edition-ink); }
+.chargePlanning h3, .relatedCase h3 { font-size:clamp(1.7rem,3vw,3rem); letter-spacing:-.045em; line-height:1.08; font-weight:550; }
+.chargePlanning p { margin-top:.65rem; max-width:57ch; color:var(--edition-muted); line-height:1.55; }
+.planningLinks { display:flex; align-items:flex-start; flex-direction:column; }
+.planningLinks a { min-height:44px; display:inline-flex; align-items:center; gap:.45rem; text-decoration:underline; text-underline-offset:.3em; }
+.relatedCase { margin-top:clamp(2.5rem,5.5vw,6rem); padding:1.3rem 0; border-block:1px solid var(--line); display:grid; grid-template-columns:1fr 1.2fr; align-items:baseline; gap:.6rem 2rem; }
+.relatedCase p { font:500 .8rem/1.5 var(--font-mono,monospace); color:var(--color-muted-foreground); grid-column:1/-1; }
+.relatedCase span { max-width:47ch; color:var(--color-muted-foreground); line-height:1.55; }
+.relatedCase a { justify-self:start; }
+.notesGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:700px) {
+  .chargePlanning, .relatedCase, .notesGrid { grid-template-columns:1fr; }
+}
+.demoNote { color:var(--edition-muted); font-size:.85rem; line-height:1.45; max-width:42ch; margin-top:.5rem; }

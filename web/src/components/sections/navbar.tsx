@@ -109,7 +109,10 @@ export function Navbar() {
   const profileLink: NavLink = { label: copy.profile, href: localePath(language, "/sobre-mi") };
   const projectsLink: NavLink = { label: copy.projects, href: localePath(language, "/casos-de-exito") };
   const solutionsLabel = language === "es" ? "Soluciones" : "Solutions";
-  const solutionLinks = SERVICE_LINKS.map((item) => ({ label: item.label[language], href: localePath(language, item.path) }));
+  const solutionLinks: NavLink[] = [
+    ...SERVICE_LINKS.map((item) => ({ label: item.label[language], href: localePath(language, item.path) })),
+    { label: language === "es" ? "Ver muestras en video" : "Watch studio demos", href: localePath(language, "/") + "#muestras" },
+  ];
   const contact = consultationContact(language);
   const [tucked, setTucked] = useState(false);
 
