@@ -42,7 +42,7 @@ function Screens({ views, device, active, loaded, name, deviceName, language }: 
             aria-hidden={index === active ? undefined : true}
             loading="lazy"
             decoding="async"
-            className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500 motion-reduce:transition-none ${index === active ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 h-full w-full object-contain object-top transition-opacity duration-500 motion-reduce:transition-none ${index === active ? "opacity-100" : "opacity-0"}`}
           />
         );
       })}

@@ -9,13 +9,8 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronDown, Mail, MessageCir
 import { consultationContact } from "@/config/consultation";
 import { localePath, SITE_IDENTITY } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
-import { useActiveTech } from "@/context/ActiveTechContext";
-import { BRAND_GLYPHS } from "@/data/brandGlyphs";
 import { FEATURED_CASES } from "@/data/projectCases";
 import { particleScatter } from "@/lib/particleScatter";
-import { particleStage, STAGE_FRAME_NAME } from "@/lib/particleStage";
-import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
-import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { MonogramaFundido } from "@/components/marca/MonogramaFundido";
 import { ChapterDock, type DockChapter } from "@/components/layout/IslandBar";
@@ -23,11 +18,15 @@ import { HeroStage } from "./home/HeroStage";
 import styles from "./home/PortfolioHome.module.css";
 
 const ProjectIndex = dynamic(() => import("./ProjectIndex").then((m) => m.ProjectIndex));
+const ServicesStage = dynamic(() => import("./home/ServicesStage").then((m) => m.ServicesStage));
+const WorkReel = dynamic(() => import("./WorkReel").then((m) => m.WorkReel));
+const StudioScreenings = dynamic(() => import("./StudioScreenings").then((m) => m.StudioScreenings));
 const AuthorTrailer = dynamic(() => import("./home/AuthorTrailer").then((m) => m.AuthorTrailer));
 const AplicarOS = dynamic(() => import("@/components/portfolio-isolated/AplicarOS").then((m) => m.AplicarOS));
 
 const CHAPTERS: DockChapter[] = [
   { id: "hero", icon: "home", es: "Inicio", en: "Home" },
+  { id: "servicios", icon: "layers", es: "Servicios", en: "Services" },
   { id: "proyectos", icon: "briefcase", es: "Proyectos", en: "Projects" },
   { id: "perfil", icon: "user", es: "El estudio", en: "The studio" },
   { id: "contacto", icon: "message", es: "Contacto", en: "Contact" },
@@ -70,11 +69,6 @@ export function HomeExperience() {
   const briefRef = useRef<HTMLDivElement>(null);
   const [briefOpen, setBriefOpen] = useState(false);
   const [briefVisited, setBriefVisited] = useState(false);
-  const { setFocusTechName, activeTechName } = useActiveTech();
-  const [framed, setFramed] = useState(false);
-  const reduced = useReducedMotionSafe();
-  const monogramReady = activeTechName === BRAND_GLYPHS.monogram.name;
-
   useEffect(() => {
     const fromHash = () => {
       if (window.location.hash === "#brief") { setBriefVisited(true); setBriefOpen(true); }
@@ -97,23 +91,6 @@ export function HomeExperience() {
     return () => observer.disconnect();
   }, [briefOpen]);
 
-  useEffect(() => {
-    if (reduced || framed) return;
-    let seen = false;
-    try { seen = window.sessionStorage.getItem("mm-obertura") === "1"; } catch { /* La obertura corre en esta visita. */ }
-    const timer = window.setTimeout(() => setFramed(true), seen ? 0 : monogramReady ? 1600 : 14000);
-    return () => window.clearTimeout(timer);
-  }, [framed, monogramReady, reduced]);
-
-  useEffect(() => {
-    particleStage.set({ morph: framed && !reduced, warm: reduced ? [] : [STAGE_FRAME_NAME] });
-    setFocusTechName(framed && !reduced ? STAGE_FRAME_NAME : null);
-    return () => {
-      setFocusTechName(null);
-      particleStage.set({ morph: false, warm: [] });
-    };
-  }, [framed, reduced, setFocusTechName]);
-
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   useMotionValueEvent(scrollYProgress, "change", (value) => particleScatter.set(value * 1.6));
   useEffect(() => () => particleScatter.set(0), []);
@@ -123,30 +100,36 @@ export function HomeExperience() {
       <section id="hero" ref={heroRef} data-home-section="hero" className={styles.hero}>
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <SplitReveal as="h1" text={c.title} mode="load" className={styles.heroTitle} />
+            <h1 aria-label={c.title} className={styles.heroTitle}>
+              <span>{language === "es" ? "Software" : "Custom"}</span>{" "}
+              <span>{language === "es" ? "a medida." : "software."}</span>
+            </h1>
             <p className={styles.intro}>{c.intro}</p>
             <div className={styles.actions}>
               <Magnetic><a href="#proyectos" className={styles.primary}>{c.projects}<ArrowDownRight size={18} /></a></Magnetic>
               <a href={consult.href} target={consult.external ? "_blank" : undefined} rel={consult.external ? "noopener noreferrer" : undefined} className={styles.textAction}>{consult.label}<ArrowUpRight size={16} /></a>
             </div>
           </div>
-          <HeroStage language={language} framed={framed} />
+          <HeroStage language={language} />
         </div>
       </section>
 
+      <ServicesStage />
+
       <section id="proyectos" data-home-section="proyectos" className={styles.projects}>
         <span id="casos" className={styles.anchor} aria-hidden="true" />
-        <span id="servicios" className={styles.anchor} aria-hidden="true" />
         <div className={styles.sectionInner}>
           <div className={styles.sectionHead}>
             <h2>{c.casesTitle}</h2>
             <Link href={localePath(language, "/casos-de-exito")} className={styles.textAction}>{c.archive}<ArrowRight size={17} /></Link>
           </div>
-          <ProjectIndex projects={FEATURED_CASES} />
         </div>
+        <div className={styles.desktopReel}><WorkReel projects={FEATURED_CASES} /></div>
+        <div className={styles.sectionInner}><ProjectIndex projects={FEATURED_CASES} /></div>
       </section>
 
       <AuthorTrailer />
+      <StudioScreenings />
 
       <aside className={styles.creative}>
         <div className={styles.creativeInner}>

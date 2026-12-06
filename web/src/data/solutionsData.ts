@@ -28,8 +28,8 @@ export const SERVICE_SOLUTIONS: ServiceSolution[] = [
     path: "/estudio",
     headline: t("Una web que explica lo que haces y hace que te escriban.", "A website that explains what you do and gets people to reach out."),
     description: t(
-      "Desarrollo a medida con Next.js, TypeScript y Tailwind: diseño propio, versión bilingüe y SEO técnico cuidado. Lo diseño y lo programo yo.",
-      "Custom development with Next.js, TypeScript and Tailwind: original design, bilingual versions and careful technical SEO. I design it and I build it."
+      "Desde el teléfono, tu cliente puede ver qué ofrecés, elegir un servicio y pedir una reserva. Vos podés actualizar la carta, el catálogo o los horarios.",
+      "From their phone, customers can see what you offer, choose a service and request a booking. You can update the menu, catalogue or opening hours."
     ),
     deliverables: [
       t("Diseño a medida, sin plantillas genéricas", "Custom design, no generic templates"),
@@ -51,8 +51,8 @@ export const SERVICE_SOLUTIONS: ServiceSolution[] = [
     path: "/agentes",
     headline: t("Tu negocio responde al instante, de día y de noche. Cuando hace falta, pasa a una persona.", "Your business answers instantly, day and night. When it matters, it hands off to a person."),
     description: t(
-      "Instalo y configuro agentes con Claude, GPT u OpenClaw conectados a WhatsApp, a tu web o a tu agenda. Las cuentas quedan a tu nombre, con documentación y traspaso a tu equipo cuando el agente no puede resolver.",
-      "I install and configure agents built on Claude, GPT or OpenClaw, connected to WhatsApp, your website or your calendar. Accounts stay in your name, with documentation and a handoff to your team when the agent can't resolve something."
+      "Un asistente responde preguntas frecuentes por WhatsApp o en tu web usando la información de tu negocio. Cuando alguien necesita atención personal, tu equipo recibe la conversación con su contexto.",
+      "An assistant answers common questions on WhatsApp or your website using your business information. When someone needs personal attention, your team gets the conversation and its context."
     ),
     deliverables: [
       t("Respuestas desde tus datos, que puedes editar sin programar", "Answers from your own data, editable without code"),
@@ -74,8 +74,8 @@ export const SERVICE_SOLUTIONS: ServiceSolution[] = [
     path: "/sistemas",
     headline: t("Cada consulta llega a quien corresponde y el seguimiento sale solo.", "Every enquiry reaches the right person and the follow-up goes out on its own."),
     description: t(
-      "Flujos con n8n, Make o GoHighLevel según tu proceso: cada consulta entra al CRM, se avisa a quien corresponde y el seguimiento sale solo. Para flujos livianos, también construyo herramientas a medida.",
-      "Workflows with n8n, Make or GoHighLevel shaped around your process: every enquiry lands in the CRM, the right person is notified and follow-up goes out on its own. For lighter flows, I also build custom tools."
+      "Cada consulta queda en una ficha con su responsable, el último contacto y el próximo paso. Conectamos los avisos y la agenda con las herramientas que usa tu equipo.",
+      "Each enquiry has a record with an owner, the last conversation and the next step. We connect reminders and bookings to the tools your team already uses."
     ),
     deliverables: [
       t("Seguimiento automático de cada consulta", "Automatic follow-up on every enquiry"),
@@ -97,8 +97,8 @@ export const SERVICE_SOLUTIONS: ServiceSolution[] = [
     path: "/fabricas",
     headline: t("Contenido constante con tu voz. Tú apruebas cada pieza.", "Steady content in your voice. You approve every piece."),
     description: t(
-      "Conecto modelos de lenguaje, generación de imagen y video y edición por código en un flujo que convierte un brief en posts, carruseles y reels. Una persona revisa cada pieza antes de publicarla.",
-      "I connect language models, image and video generation and code-based editing into a flow that turns a brief into posts, carousels and reels. A person reviews every piece before it's published."
+      "Partimos de una idea de tu negocio. El equipo trabaja el guion, prepara las imágenes y adapta la historia a un reel o a un carrusel. Vos revisás las piezas antes de publicar.",
+      "We start with an idea from your business. The team develops the script, prepares the visuals and adapts the story for a reel or a carousel. You review each piece before it goes out."
     ),
     deliverables: [
       t("Guiones, carruseles y piezas de video a partir de un brief", "Scripts, carousels and video pieces from a single brief"),

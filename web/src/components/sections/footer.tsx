@@ -9,13 +9,8 @@ import { consultationContact } from "@/config/consultation";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { MonogramaFundido } from "@/components/marca/MonogramaFundido";
 
-const SERVICE_LINKS = [
-  { path: "/estudio", label: { es: "Webs y landings", en: "Websites & landing pages" } },
-  { path: "/agentes", label: { es: "Agentes de IA", en: "AI agents" } },
-  { path: "/sistemas", label: { es: "Automatización y CRM", en: "Automation & CRM" } },
-  { path: "/fabricas", label: { es: "Contenido con IA", en: "AI content" } },
-  { path: "/campanas", label: { es: "Campañas con IA", en: "AI campaigns" } },
-];
+import { SERVICE_LINKS } from "@/data/navigation";
+
 const EXPLORE_LINKS = [
   { path: "/casos-de-exito", label: { es: "Proyectos", en: "Projects" } },
   { path: "/casos-de-uso", label: { es: "Casos de uso", en: "Use cases" } },

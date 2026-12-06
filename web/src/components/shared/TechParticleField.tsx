@@ -586,7 +586,7 @@ function StaticTechnologyMark({ scene, tech }: { scene: ParticleSceneDefinition;
   const Icon = tech.Icon;
   const mist = (pct: number) => `color-mix(in srgb, var(--color-background) ${pct}%, transparent)`;
   return (
-    <div className="absolute inset-0 opacity-45">
+    <div data-static-particle-mark className="absolute inset-0 opacity-45">
       <div className="absolute bottom-[10vh] left-1/2 grid h-[30vh] w-[84vw] -translate-x-1/2 place-items-center text-foreground sm:bottom-auto sm:left-auto sm:right-[5vw] sm:top-[17vh] sm:h-[62vh] sm:w-[40vw] sm:translate-x-0">
         {Icon ? <Icon className="h-full max-h-[54vh] w-full max-w-[35vw]" /> : <span className="font-heading text-[clamp(5rem,18vw,15rem)] font-black tracking-[-.1em]">{tech.fallback}</span>}
       </div>

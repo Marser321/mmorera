@@ -2,14 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode, type PointerEvent } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useResolvedMediaQuery } from "@/hooks/useMediaQuery";
+import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
+import { useSaveData } from "./home/useSaveData";
 import { localePath } from "@/config/site";
 import { consultationContact, projectWhatsApp } from "@/config/consultation";
 import type { LocalizedText, ProjectCase, ProjectShowcase } from "@/types/site";
 import { getCaseGallery } from "@/data/caseGallery";
+import { productEditions, type ProductEdition } from "@/data/productEditions";
 import { CaseGallery } from "./CaseGallery";
 import styles from "./StudioCases.module.css";
 
@@ -82,68 +85,208 @@ function DemoLink({ project, showcase, language }: { project: ProjectCase; showc
   </>;
 }
 
+function BrandScene({ project, edition, language }: { project: ProjectCase; edition: ProductEdition; language: Language }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const clip = useRef<HTMLVideoElement>(null);
+  const fine = useResolvedMediaQuery("(hover: hover) and (pointer: fine)");
+  const reduce = useReducedMotionSafe();
+  const saveData = useSaveData();
+  const [visible, setVisible] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const canPlay = project.slug !== "oficio" && fine && !reduce && !saveData;
+  const preview = project.showcase?.preview;
+  useEffect(() => {
+    const el = frame.current;
+    if (!el || !canPlay) return;
+    let inView = false;
+    const refresh = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .3;
+      refresh();
+    }, { threshold: [0, .3] });
+    observer.observe(el);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [canPlay]);
+  useEffect(() => {
+    const el = clip.current;
+    if (!el) return;
+    if (canPlay && visible && !paused) void el.play().catch(() => {});
+    else el.pause();
+  }, [canPlay, visible, paused]);
+  function move(event: PointerEvent<HTMLDivElement>) {
+    if (project.slug !== "oficio" || event.pointerType !== "mouse") return;
+    const el = frame.current;
+    if (!el) return;
+    const box = el.getBoundingClientRect();
+    el.style.setProperty("--spot-x", `${event.clientX - box.left}px`);
+    el.style.setProperty("--spot-y", `${event.clientY - box.top}px`);
+  }
+  return <div className={styles.brandScene} ref={frame} onPointerMove={move}>
+    <Image src={edition.hero} width={1440} height={810} sizes="(min-width: 1100px) 65vw, 100vw" alt={edition.heroAlt[language]} priority />
+    {canPlay && visible && preview && <>
+      <video ref={clip} src={preview.mp4} poster={edition.hero} muted playsInline loop preload="none" aria-hidden="true" />
+      <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? (language === "es" ? "Reproducir escena" : "Play scene") : (language === "es" ? "Pausar escena" : "Pause scene")}>
+        {paused ? <Play size={16} aria-hidden/> : <Pause size={16} aria-hidden/>}
+      </button>
+    </>}
+    {project.slug === "oficio" && <Image className={styles.shutters} src="/portfolio/oficio/fachada-cerrada.webp" alt="" aria-hidden="true" width={1280} height={720} sizes="(min-width: 1100px) 65vw, 100vw" />}
+  </div>;
+}
+
+function ProductCollection({ edition, language }: { edition: ProductEdition; language: Language }) {
+  return <section className={styles.collection} aria-labelledby="collection-title">
+    <header className={styles.sectionHeading}><h2 id="collection-title">{edition.collection.title[language]}</h2><p>{edition.collection.description[language]}</p></header>
+    <ul className={styles.collectionItems}>
+      {edition.collection.items.map(item => <li key={item.label.es}><a href={item.href} target="_blank" rel="noopener noreferrer">
+        <div className={styles.collectionImage}><Image src={item.image} width={800} height={450} sizes="(max-width: 650px) 76vw, 30vw" alt={item.alt[language]} /></div>
+        <span>{item.label[language]} <ArrowUpRight size={17} aria-hidden /></span>
+      </a></li>)}
+    </ul>
+  </section>;
+}
+
+function SceneExplorer({ showcase, edition, language }: { showcase: ProjectShowcase; edition: ProductEdition; language: Language }) {
+  const [selected, setSelected] = useState(0);
+  const scene = showcase.scenes[selected];
+  const destination = edition.steps[selected];
+  return <section id="escenas" className={styles.scenes} aria-labelledby="scenes-title">
+    <h2 className={styles.storyTitle} id="scenes-title">{edition.story[language]}</h2>
+    <div className={styles.explorer}>
+      <ol className={styles.sceneSelection}>
+        {showcase.scenes.map((step,index) => <li key={step.image}>
+          <button type="button" onClick={()=>setSelected(index)} aria-pressed={index===selected} aria-controls="escena-activa">
+            <span className={styles.stepIndex} aria-hidden>{String(index+1).padStart(2,"0")}</span><span>{step.title[language]}</span><ArrowRight size={17} aria-hidden />
+          </button>
+          {index===selected && <p>{step.description[language]}</p>}
+        </li>)}
+      </ol>
+      <figure id="escena-activa" className={styles.screen}>
+        <Image key={scene.image} width={1200} height={750} src={scene.image} alt={scene.alt[language]} sizes="(min-width: 850px) 55vw, 92vw" />
+        <figcaption><a href={destination.href} target="_blank" rel="noopener noreferrer">{destination.label[language]} <ArrowUpRight size={15} aria-hidden /></a></figcaption>
+      </figure>
+    </div>
+  </section>;
+}
+
+function ChargePlanning({ language }: { language: Language }) {
+  const es = language === "es";
+  const product = "https://tecargo.smorera.tech/producto";
+  return <aside className={styles.chargePlanning} aria-label={es ? "Preparar una carga" : "Plan a charge"}>
+    <div><h3>{es ? "Tu auto, tu cable, tu parada." : "Your car, your cable, your stop."}</h3>
+      <p>{es ? "Dos conectores similares pueden entregar potencias distintas. Entrá con el modelo del auto y compará cuánto demora en sumar 20 kWh." : "Similar-looking plugs can deliver different power. Choose a car model and compare the time it takes to add 20 kWh."}</p>
+    </div>
+    <div className={styles.planningLinks}>
+      <a href={product + "#compatibilidad"} target="_blank" rel="noopener noreferrer">{es ? "Comprobar la compatibilidad" : "Check car compatibility"} <ArrowUpRight size={16} aria-hidden/></a>
+      <a href={product + "#potencia"} target="_blank" rel="noopener noreferrer">{es ? "Comparar tiempos de carga" : "Compare charge times"} <ArrowUpRight size={16} aria-hidden/></a>
+    </div>
+  </aside>;
+}
+
+function FilmRoom({ project, showcase, language }: { project: ProjectCase; showcase: ProjectShowcase; language: Language }) {
+  const es = language === "es";
+  const narrow = useResolvedMediaQuery("(max-width: 640px) and (orientation: portrait)");
+  const portrait = narrow ? showcase.film.portrait : undefined;
+  const [restaurant,setRestaurant] = useState(false);
+  const secondary = project.slug === "sobremesa" && restaurant;
+  const src = secondary ? "/portfolio/sobremesa/film.mp4" : portrait?.mp4 ?? showcase.film.mp4;
+  const poster = secondary ? "/portfolio/sobremesa/poster.webp" : portrait?.poster ?? showcase.film.poster ?? showcase.preview.poster;
+  const vertical = !secondary && Boolean(portrait || showcase.film.aspect === "portrait");
+  const caption = secondary
+    ? (es ? "El relato de Casa Bruma, junto al mar." : "The story of Casa Bruma, by the sea.")
+    : showcase.film.caption[language];
+  return <section id="film" className={styles.filmRoom} data-orientation={vertical ? "portrait" : "landscape"} aria-labelledby="film-title">
+    <div className={styles.filmNotes}>
+      <h2 id="film-title">{es ? "La película" : "The film"}</h2>
+      <p>{caption}</p>
+      {project.slug==="sobremesa" && <div className={styles.filmSelect} aria-label={es ? "Elegir película" : "Choose a film"}>
+        <button type="button" aria-pressed={!restaurant} onClick={()=>setRestaurant(false)}>{es ? "Cada local, su película" : "A film for every restaurant"}</button>
+        <button type="button" aria-pressed={restaurant} onClick={()=>setRestaurant(true)}>Casa Bruma</button>
+      </div>}
+    </div>
+    <video key={src} className={styles.originalFilm} controls playsInline preload="none" poster={poster} aria-label={es ? `Película de ${project.title.es}` : `${project.title.en} film`}>
+      {!secondary && showcase.film.portrait && <source media="(max-width: 640px) and (orientation: portrait)" src={showcase.film.portrait.mp4} type="video/mp4" />}
+      <source src={secondary ? src : showcase.film.mp4} type="video/mp4" />
+      {!secondary && <Captions tracks={portrait?.subtitles ?? showcase.film.subtitles} language={language} />}
+    </video>
+  </section>;
+}
+
 export function StudioCase({ project, showcase, underTheHood }: { project: ProjectCase; showcase: ProjectShowcase; underTheHood?: ReactNode }) {
   const { language } = useLanguage();
   const es = language === "es";
   const title = project.title[language];
+  const edition = productEditions[project.slug];
   const contact = consultationContact(language);
-  const whatsApp = projectWhatsApp(language, title);
-  const phoneQuery = "(max-width: 640px) and (orientation: portrait)";
-  const narrow = useResolvedMediaQuery(phoneQuery);
-  const portrait = narrow ? showcase.film.portrait : undefined;
   const gallery = getCaseGallery(project.slug);
-  const [detailsOpen, setDetailsOpen] = useState(false);
   return (
-    <main id="contenido-principal" className={styles.page}>
-      <article className={styles.wrap}>
-        <Link href={localePath(language, "/casos-de-exito")} className={styles.back}><ArrowLeft size={16} aria-hidden />{es ? "Proyectos" : "Projects"}</Link>
-        <header className={styles.caseHero}>
-          <div className={styles.heroCopy}>
-            <p className={styles.context}>{showcase.sector[language]} <span aria-hidden> / </span> {project.kind?.[language]}</p>
-            <h1 className={styles.display}>{title}</h1>
-            <p className={styles.intro}>{project.summary[language]}</p>
-            <div className={styles.actions}>
-              <DemoLink project={project} showcase={showcase} language={language} />
-              <a href={contact.href} className={styles.textLink} target={contact.external ? "_blank" : undefined} rel={contact.external ? "noopener noreferrer" : undefined}>{contact.label}</a>
+    <main id="contenido-principal" className={`${styles.page} ${styles.product}`} data-product={project.slug}>
+      <article>
+        <header className={styles.editionHero}>
+          <div className={styles.editionInner}>
+            <Link href={localePath(language, "/casos-de-exito")} className={styles.back}><ArrowLeft size={16} aria-hidden />{es ? "Proyectos" : "Projects"}</Link>
+            <div className={styles.editionLead}>
+              <div className={styles.heroCopy}>
+                <p className={styles.context}>{showcase.sector[language]} <span aria-hidden>/</span> {project.kind?.[language]}</p>
+                <h1>{title}</h1>
+                <p className={styles.tagline}>{edition.line[language]}</p>
+                <div className={styles.actions}>
+                  <DemoLink project={project} showcase={showcase} language={language} />
+                  <a href="#film" className={styles.textLink}><Play size={15} aria-hidden />{es ? "Ver la película" : "Watch the film"}</a>
+                </div>
+                {project.slug === "oficio" && <p className={styles.demoNote}>{es ? "Elegí un rubro y un rol para recorrer la demo con datos de ejemplo." : "Choose a trade and a role to explore the Spanish-language demo with sample data."}</p>}
+                <a href={contact.href} className={styles.landing} target="_blank" rel="noopener noreferrer">{contact.label}<ArrowUpRight size={14} aria-hidden/></a>
+              </div>
+              <BrandScene project={project} edition={edition} language={language}/>
             </div>
-            {showcase.landing && <a href={showcase.landing.href} className={styles.landing} target="_blank" rel="noopener noreferrer">{showcase.landing.label[language]} <ArrowUpRight size={14} aria-hidden /></a>}
           </div>
-          <figure className={styles.caseFilm}>
-            <video key={portrait?.mp4 ?? showcase.film.mp4} data-portrait={showcase.film.portrait ? "" : undefined} controls playsInline preload="none" poster={portrait?.poster ?? showcase.preview.poster} aria-label={es ? `Película de ${title}` : `${title} film`}>
-              {showcase.film.portrait && <source media={phoneQuery} src={showcase.film.portrait.mp4} type="video/mp4" />}
-              <source src={showcase.film.mp4} type="video/mp4" />
-              <Captions tracks={portrait?.subtitles ?? showcase.film.subtitles} language={language} />
-            </video>
-            <figcaption>{showcase.film.caption[language]}</figcaption>
-          </figure>
         </header>
-
-        <section className={styles.scenes} aria-labelledby="scenes-title">
-          <div className={styles.sectionHeading}><h2 id="scenes-title">{es ? "Cómo se usa" : "How it works"}</h2></div>
-          <ol className={styles.sceneGrid}>
-            {showcase.scenes.map(scene => <li key={scene.image}>
-              <div className={styles.sceneImage}><Image src={scene.image} alt={scene.alt[language]} fill sizes="(min-width: 900px) 30vw, (min-width: 600px) 46vw, 92vw" /></div>
-              <h3>{scene.title[language]}</h3><p>{scene.description[language]}</p>
-            </li>)}
-          </ol>
-        </section>
-
-        {project.slug === "oficio" && <SocialContent language={language} />}
-        {(underTheHood || gallery) && <details className={styles.details} onToggle={event => setDetailsOpen(event.currentTarget.open)}>
-          <summary>{es ? "Ver documentación del proyecto" : "View project documentation"}</summary>
-          {detailsOpen && <>
-            {project.stack.length > 0 && <p className={styles.technologies}>{project.stack.map(item => typeof item === "string" ? item : item[language]).join(" · ")}</p>}
-            {underTheHood}
-            {gallery && <CaseGallery gallery={gallery} name={title} language={language} />}
+        <div className={styles.wrap}>
+          <section className={styles.productIntro} aria-label={es ? "El producto" : "The product"}>
+            <p>{project.summary[language]}</p>
+            {showcase.landing && <a href={showcase.landing.href} className={styles.textLink} target="_blank" rel="noopener noreferrer">{showcase.landing.label[language]} <ArrowUpRight size={16} aria-hidden /></a>}
+          </section>
+          <nav className={styles.caseChapters} aria-label={es ? "Secciones del proyecto" : "Project sections"}>
+            <a href="#film">{es ? "Película" : "Film"}</a><a href="#escenas">{es ? "Cómo se usa" : "How it works"}</a>
+            {gallery && <a href="#pantallas">{es ? "Pantallas" : "Screens"}</a>}
+            {project.slug==="oficio" && <a href="#contenido-estudio">{es ? "Contenido para redes" : "Social content"}</a>}
+            <a href="#consulta">{es ? "Contacto" : "Contact"}</a>
+          </nav>
+          <FilmRoom project={project} showcase={showcase} language={language}/>
+          <ProductCollection edition={edition} language={language}/>
+          <SceneExplorer edition={edition} showcase={showcase} language={language}/>
+          {project.slug === "te-cargo" && <ChargePlanning language={language}/>}
+          {gallery && <div id="pantallas" className={styles.screenArchive}><CaseGallery gallery={gallery} name={title} language={language}/></div>}
+          {project.slug === "oficio" && <>
+            <aside className={styles.relatedCase}>
+              <p>{es ? "En una barbería real" : "Inside a real barbershop"}</p>
+              <h3>New Brothers</h3>
+              <span>{es ? "Otro trabajo del estudio permite seguir la reserva del cliente y la jornada del barbero en su propio sistema." : "A separate studio project follows a customer’s appointment and a barber’s working day in the shop’s own system."}</span>
+              <Link className={styles.textLink} href={localePath(language, "/casos-de-exito/new-brothers-barberia")}>{es ? "Ver el caso de New Brothers" : "Explore the New Brothers case"} <ArrowRight size={16} aria-hidden/></Link>
+            </aside>
+            <SocialContent language={language} />
           </>}
-        </details>}
+          <details className={styles.details}>
+            <summary>{es ? "Ver documentación del proyecto" : "View project documentation"}</summary>
+            <div className={styles.notesGrid}>
+              <div><h3>{es ? "El encargo" : "The brief"}</h3><p>{project.challenge[language]}</p></div>
+              <div><h3>{es ? "Qué necesitaba el equipo" : "What the team needed"}</h3>{project.constraints.map(detail => <p key={detail.es}>{detail[language]}</p>)}</div>
+              <div><h3>{es ? "Cómo se resolvió" : "How we approached it"}</h3>{project.decisions.map(detail=><p key={detail.es}>{detail[language]}</p>)}</div>
+              <div><h3>{es ? "Qué se puede comprobar" : "What you can verify"}</h3><p>{project.result[language]}</p></div>
+            </div>
+            {project.stack.length>0 && <p className={styles.technologies}>{project.stack.map(item=>typeof item==="string" ? item : item[language]).join(" · ")}</p>}
+            {underTheHood}
+          </details>
+        </div>
       </article>
-
-      <section className={styles.contact}>
+      <section className={styles.contact} id="consulta">
         <h2>{es ? "¿Te serviría algo así en tu negocio?" : "Would something like this work for your business?"}</h2>
         <div className={styles.actions}>
-          <a href={contact.href} className={styles.primary} target={contact.external ? "_blank" : undefined} rel={contact.external ? "noopener noreferrer" : undefined}>{contact.label}<ArrowUpRight size={16} aria-hidden /></a>
-          {contact.href !== whatsApp && <a href={whatsApp} className={styles.textLink} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
+          <a href={contact.href} className={styles.primary} target="_blank" rel="noopener noreferrer">{contact.label}<ArrowUpRight size={16} aria-hidden /></a>
+          <a href={projectWhatsApp(language,title)} className={styles.textLink} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <Link className={styles.textLink} href={localePath(language, "/casos-de-exito")}>{es ? "Ver otros proyectos" : "More projects"}</Link>
         </div>
       </section>
