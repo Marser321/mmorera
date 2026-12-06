@@ -26,14 +26,13 @@ describe("premium site experience", () => {
     assert.deepEqual(Object.values(TRACK_MODE_QUERY), ["crear", "construir", "escalar"]);
   });
 
-  // Nueve destacados desde el 16/11: Mario sumó sus productos Oficio y te_Cargo, y la demo de viajes Vespera.
-  test("curates nine featured demos ahead of the archive, Fenix first", () => {
-    assert.equal(FEATURED_CASES.length, 9);
-    assert.equal(ARCHIVE_CASES.length, 9);
-    assert.equal(PROJECT_CASES.length, 18);
-    assert.equal(PROJECT_CASES[0].slug, "fenix-medical-center");
-    assert.deepEqual(PROJECT_CASES.slice(0, 9).map(({ status }) => status), Array(9).fill("featured"));
-    assert.ok(!FEATURED_CASES.some(({ slug }) => slug === "ad-media-solution"));
+  test("opens with the four studio products and preserves the archive", () => {
+    assert.deepEqual(FEATURED_CASES.map(project => project.slug), ["sobremesa", "oficio", "gimnasio-premium", "te-cargo"]);
+    assert.equal(ARCHIVE_CASES.length, 16);
+    assert.equal(PROJECT_CASES.length, 20);
+    for (const slug of ["fenix-medical-center", "rangel-oviedo-group", "lb-elite-wash-detail"]) {
+      assert.ok(ARCHIVE_CASES.some(project => project.slug === slug), slug);
+    }
   });
 
   test("keeps case slugs unique and every case evidence-backed", () => {
@@ -41,11 +40,11 @@ describe("premium site experience", () => {
     assert.ok(PROJECT_CASES.every((project) => project.evidence.length > 0 && project.media.length > 0));
   });
 
-  // te_Cargo no está publicada: se muestra con su film y capturas, y dice que falta (ficha `pending`).
-  const UNPUBLISHED = new Set(["te-cargo"]);
-
-  test("keeps every featured demo openable in the live viewer", () => {
-    assert.ok(FEATURED_CASES.every((project) => Boolean(project.liveUrl) || (UNPUBLISHED.has(project.slug) && project.proof?.pending)));
+  test("offers a published demo and three illustrated scenes for each featured product", () => {
+    for (const project of FEATURED_CASES) {
+      assert.ok(project.showcase.demo.es && project.showcase.demo.en && project.liveUrl, project.slug);
+      assert.equal(project.showcase.scenes.length, 3);
+    }
     assert.ok(FEATURED_CASES.every((project) => Boolean(project.accent)));
     assert.ok(
       PROJECT_CASES.filter((project) => project.embeddable === false).every((project) => project.media.length > 0),

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { localePath } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 import {
@@ -12,6 +12,7 @@ import {
   type PersonalFilmStage,
 } from "@/data/personalFilmSequence";
 import { useResolvedMediaQuery } from "@/hooks/useMediaQuery";
+import { useSaveData } from "./useSaveData";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 
 /**
@@ -24,31 +25,31 @@ import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 
 const copy = {
   es: {
-    eyebrow: "04 — Cómo trabajo",
+
     film: "Película de autor",
     photoAlt: "Mario Morera frente a una interfaz de diseño en su pantalla",
-    title: "Hablas conmigo y lo construyo yo.",
-    body: "Las cuentas y los accesos quedan a tu nombre. Te entrego el sistema documentado y explicado. Si algo falla, me escribes a mí.",
+    title: "Soy Mario Morera.",
+    body: "Dirijo MMORERA. Me siento con vos para entender cómo trabajás, construyo el sistema y te acompaño cuando tu equipo empieza a usarlo.",
     filmLink: "Ver la película completa",
     verbs: { create: "Crear", build: "Construir", scale: "Escalar" },
     steps: [
-      { title: "Diagnóstico", body: "Entiendo cómo trabajas hoy y acordamos qué conviene construir primero, y qué no." },
-      { title: "Construcción", body: "Diseño, programo y conecto las piezas. Ves avances reales durante el trabajo." },
-      { title: "Traspaso y mantenimiento", body: "Te dejo el sistema funcionando, a tu nombre. Si quieres, sigo a cargo." },
+      { title: "Diagnóstico", body: "Elegimos un problema concreto y acordamos cómo reconocer una buena solución." },
+      { title: "Construcción", body: "Probás una primera versión con tu equipo y la ajustamos juntos." },
+      { title: "Puesta en marcha", body: "El sistema y sus accesos quedan a tu nombre. Te muestro cómo usarlo." },
     ],
   },
   en: {
-    eyebrow: "04 — How I work",
+
     film: "Author film",
     photoAlt: "Mario Morera in front of a design interface on his screen",
-    title: "You talk to me, and I build it.",
-    body: "Accounts and access stay in your name. You get the system documented and explained. If something breaks, you write to me.",
+    title: "I’m Mario Morera.",
+    body: "I run MMORERA. We sit down to understand how you work, I build the software, and I stay involved as your team starts using it.",
     filmLink: "Watch the full film",
     verbs: { create: "Create", build: "Build", scale: "Scale" },
     steps: [
-      { title: "Diagnosis", body: "I learn how you work today and we agree on what to build first, and what not to." },
-      { title: "Build", body: "I design, build and connect the pieces. You see real progress along the way." },
-      { title: "Handover and maintenance", body: "I hand over a working system, in your name. If you want, I stay on." },
+      { title: "Diagnosis", body: "We choose a specific problem and agree on what a good solution would look like." },
+      { title: "Build", body: "Your team tries an early version and we refine it together." },
+      { title: "Launch", body: "The system and its accounts are yours. I show your team how to use them." },
     ],
   },
 };
@@ -58,12 +59,6 @@ const VERB_COLORS: Partial<Record<PersonalFilmStage, string>> = {
   build: "#55D8FF",
   scale: "#71F3A2",
 };
-
-// Con «ahorro de datos» activado, la película queda en su póster.
-const subscribeNothing = () => () => {};
-function readSaveData() {
-  return Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
-}
 
 function formatTime(seconds: number) {
   const whole = Math.max(0, Math.floor(seconds));
@@ -80,7 +75,8 @@ export function AuthorTrailer() {
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
   const [ready, setReady] = useState(false);
-  const saveData = useSyncExternalStore(subscribeNothing, readSaveData, () => false);
+  const [paused, setPaused] = useState(false);
+  const saveData = useSaveData();
   const [stage, setStage] = useState<PersonalFilmStage>("introduction");
   const [time, setTime] = useState(0);
   const source = resolvePersonalFilmSource(PERSONAL_FILM_SEQUENCE, desktop === true);
@@ -103,9 +99,14 @@ export function AuthorTrailer() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !canPlay) return;
-    if (visible && !document.hidden) void video.play().catch(() => {});
-    else video.pause();
-  }, [canPlay, visible, ready, sourceKey]);
+    const sync = () => {
+      if (visible && !paused && !document.hidden) void video.play().catch(() => {});
+      else video.pause();
+    };
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, [canPlay, paused, visible, ready, sourceKey]);
 
   const onTimeUpdate = (video: HTMLVideoElement) => {
     const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : PERSONAL_FILM_SEQUENCE.duration;
@@ -161,6 +162,17 @@ export function AuthorTrailer() {
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,10,.35)_0%,rgba(11,11,10,0)_30%,rgba(11,11,10,.15)_62%,#0B0B0A_100%)] lg:bg-[linear-gradient(90deg,rgba(11,11,10,.96)_0%,rgba(11,11,10,.78)_32%,rgba(11,11,10,.18)_62%,rgba(11,11,10,.05)_100%)]" />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 hidden h-[46%] bg-[linear-gradient(180deg,transparent,rgba(11,11,10,.92))] lg:block" />
 
+          {canPlay && (
+            <button
+              type="button" aria-pressed={paused}
+              aria-label={paused ? (language === "es" ? "Reproducir la película de Mario" : "Play Mario’s film") : (language === "es" ? "Pausar la película de Mario" : "Pause Mario’s film")}
+              onClick={() => setPaused(!paused)}
+              className="absolute right-5 top-5 z-20 grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/65 text-white hover:bg-black/85 lg:right-12 lg:top-28"
+            >
+              {paused ? <Play size={16} /> : <Pause size={16} />}
+            </button>
+          )}
+
           {/* El verbo del tramo, en su color, sincronizado con el metraje */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-5 bottom-6 sm:inset-x-8 lg:inset-x-12 lg:bottom-auto lg:top-[20%]">
             <div className="relative mx-auto h-[clamp(3.6rem,10vw,9.5rem)] max-w-[1480px]">
@@ -179,7 +191,7 @@ export function AuthorTrailer() {
           {/* Rótulo de la película y su tiempo */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-5 top-5 sm:inset-x-8 lg:inset-x-12 lg:top-28">
             <div className="mx-auto flex max-w-[1480px] items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#ECE7DD]/60">
-              <span className="hidden lg:inline">{c.eyebrow}</span>
+
               <span className="flex items-center gap-2">
                 <span className={`h-1.5 w-1.5 rounded-full ${canPlay && ready ? "animate-pulse bg-[#71F3A2]" : "bg-[#ECE7DD]/40"}`} />
                 {c.film}
@@ -194,7 +206,7 @@ export function AuthorTrailer() {
         <div className="relative z-10 px-5 pb-16 pt-8 sm:px-8 lg:mt-auto lg:px-12 lg:pb-32 lg:pt-[42svh]">
           <div className="mx-auto grid max-w-[1480px] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
             <div className="max-w-2xl">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#71F3A2] lg:hidden">{c.eyebrow}</p>
+
               <h2 id="perfil-titulo" className="mt-3 text-[clamp(2.2rem,4.4vw,4.4rem)] font-medium leading-[0.98] tracking-[-0.05em] text-[#ECE7DD] lg:mt-0">
                 {c.title}
               </h2>

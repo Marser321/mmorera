@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Familjen_Grotesk, Space_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
-import { SITE_IDENTITY } from "@/config/site";
+import { SITE_IDENTITY, STUDIO_NAME } from "@/config/site";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { GlobalBackground } from "@/components/shared/GlobalBackground";
 import { Navbar } from "@/components/sections/navbar";
@@ -19,11 +18,16 @@ const displayFont = localFont({
   src: [{ path: "./fonts/unbounded-latin.woff2", weight: "200 900", style: "normal" }],
   display: "swap", variable: "--ff-display",
 });
-const bodyFont = Familjen_Grotesk({
-  subsets: ["latin"], display: "swap", variable: "--ff-body", weight: ["400", "500", "600", "700"],
+const bodyFont = localFont({
+  src: "../remotion/fuentes/familjen-grotesk.woff2", weight: "400 700",
+  display: "swap", variable: "--ff-body",
 });
-const monoFont = Space_Mono({
-  subsets: ["latin"], display: "swap", variable: "--ff-mono", weight: ["400", "700"],
+const monoFont = localFont({
+  src: [
+    { path: "../remotion/fuentes/space-mono-400.woff2", weight: "400" },
+    { path: "../remotion/fuentes/space-mono-700.woff2", weight: "700" },
+  ],
+  display: "swap", variable: "--ff-mono",
 });
 
 const { canonical } = SITE_IDENTITY;
@@ -36,10 +40,10 @@ export const metadata: Metadata = {
   ...inicio,
   metadataBase: new URL(canonical),
   title: { default: (inicio.title as { absolute: string }).absolute, template: "%s — Mario Morera" },
-  applicationName: SITE_IDENTITY.brand,
+  applicationName: STUDIO_NAME,
   authors: [{ name: SITE_IDENTITY.brand, url: canonical }],
   creator: SITE_IDENTITY.brand,
-  publisher: SITE_IDENTITY.brand,
+  publisher: STUDIO_NAME,
   formatDetection: { telephone: false, email: false, address: false },
 };
 

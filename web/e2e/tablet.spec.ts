@@ -13,44 +13,23 @@ test.describe("Safari en iPad", () => {
     test.skip(browserName !== "webkit", "estas fallas son propias de Safari con pantalla táctil");
   });
 
-  const menus = [
-    { menu: "Servicios", link: "Webs y landings", path: "/estudio" },
-    { menu: "Servicios", link: "Agentes de IA", path: "/agentes" },
-    { menu: "Servicios", link: "Automatización y CRM", path: "/sistemas" },
-    { menu: "Servicios", link: "Contenido con IA", path: "/fabricas" },
-    { menu: "Servicios", link: "Campañas con IA", path: "/campanas" },
-    { menu: "Casos", link: "Casos de éxito", path: "/casos-de-exito" },
-    { menu: "Casos", link: "Casos de uso", path: "/casos-de-uso" },
-  ];
-
-  for (const { menu, link, path } of menus) {
-    test(`el menú ${menu} lleva a ${link} con un toque`, async ({ page }) => {
-      await page.goto("/capacidades");
+  for (const [title, path] of [["Proyectos", "/casos-de-exito"], ["El estudio", "/sobre-mi"]]) {
+    test(`la cabecera lleva a ${title} con un toque`, async ({ page }) => {
+      await page.goto("/");
       const nav = page.getByRole("navigation", { name: "Navegación principal" });
-      const item = nav.getByRole("link", { name: link });
-      await expect(async () => {
-        await tap(page, nav.getByRole("button", { name: menu }));
-        await expect(item).toBeVisible({ timeout: 1_000 });
-      }).toPass({ timeout: 20_000 });
-      await tap(page, item);
+      await tap(page, nav.getByRole("link", { name: title, exact: true }));
       await expect(page).toHaveURL(new RegExp(`${path}$`));
     });
   }
 
-  const doors = [
-    { id: "web-ecommerce", path: "/estudio" },
-    { id: "booking-payments", path: "/agentes" },
-    { id: "crm-automation", path: "/sistemas" },
-    { id: "ai-software", path: "/fabricas" },
-  ];
-
-  for (const { id, path } of doors) {
-    test(`la puerta ${id} del home lleva a su servicio con un toque`, async ({ page }) => {
+  for (const slug of ["sobremesa", "oficio", "gimnasio-premium", "te-cargo"]) {
+    test(`la tarjeta de ${slug} abre su ficha con un toque`, async ({ page }) => {
       await page.goto("/");
-      await page.waitForLoadState("load");
-      await page.locator("#servicios").scrollIntoViewIfNeeded();
-      await tap(page, page.locator(`[data-door="${id}"]`));
+      const path = `/casos-de-exito/${slug}`;
+      const project = page.locator(`#proyectos a[href="${path}"]`).first();
+      await tap(page, project);
       await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expect(page.getByRole("main").getByRole("link", { name: "Explorar la demo", exact: true }).first()).toBeVisible();
     });
   }
 });

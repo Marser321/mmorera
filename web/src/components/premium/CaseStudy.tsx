@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState, type ReactNode } from "react";
 import Image from "next/image";
+import { StudioCase } from "./StudioCase";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, MessageCircle } from "lucide-react";
@@ -140,6 +141,11 @@ export function ArchitectureDisclosure({ language, children }: { language: "es" 
  * arquitectura del caso), si el caso la tiene. Va después del film.
  */
 export function CaseStudy({ project, underTheHood }: { project: ProjectCase; underTheHood?: ReactNode }) {
+  if (project.showcase) return <StudioCase project={project} showcase={project.showcase} underTheHood={underTheHood} />;
+  return <ArchiveCase project={project} underTheHood={underTheHood} />;
+}
+
+function ArchiveCase({ project, underTheHood }: { project: ProjectCase; underTheHood?: ReactNode }) {
   const { language } = useLanguage();
   const isEs = language === "es";
   const media = getCaseMedia(project.slug);
