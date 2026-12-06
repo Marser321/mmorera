@@ -44,6 +44,8 @@ export interface ProjectShowcase {
   preview: { mp4: string; poster: string };
   film: {
     mp4: string;
+    poster?: string;
+    aspect?: "portrait";
     caption: LocalizedText;
     subtitles?: LocalizedText;
     portrait?: { mp4: string; poster: string; subtitles: LocalizedText };

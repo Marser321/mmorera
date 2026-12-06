@@ -26,7 +26,7 @@ test.describe("Safari en iPad", () => {
     test(`la tarjeta de ${slug} abre su ficha con un toque`, async ({ page }) => {
       await page.goto("/");
       const path = `/casos-de-exito/${slug}`;
-      const project = page.locator(`#proyectos a[href="${path}"]`).first();
+      const project = page.locator(`[data-project-rail] a[href="${path}"]`);
       await tap(page, project);
       await expect(page).toHaveURL(new RegExp(`${path}$`));
       await expect(page.getByRole("main").getByRole("link", { name: "Explorar la demo", exact: true }).first()).toBeVisible();

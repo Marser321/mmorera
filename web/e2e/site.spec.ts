@@ -3,12 +3,12 @@ import { resolve } from "node:path";
 
 const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3100";
 
-const OFICIO_DEMO = "https://oficio.mmorera.agency/";
+const OFICIO_DEMO = "https://oficio.mmorera.agency/?rubro=barber";
 const FEATURED_PROJECTS = [
-  { slug: "sobremesa", demo: "https://mesa.mmorera.agency/" },
+  { slug: "sobremesa", demo: "https://mesa.mmorera.agency/#locales" },
   { slug: "oficio", demo: OFICIO_DEMO },
+  { slug: "te-cargo", demo: "https://tecargo.smorera.tech/producto#demo" },
   { slug: "gimnasio-premium", demo: "/demos/gimnasios" },
-  { slug: "te-cargo", demo: "https://tecargo.smorera.tech/producto" },
 ];
 const FEATURED_SLUGS = FEATURED_PROJECTS.map(project => project.slug);
 const ARCHIVE_ONLY = ["fenix-medical-center", "rangel-oviedo-group", "lb-elite-wash-detail"];
@@ -53,7 +53,9 @@ test("navega por la cabecera y conserva un único canvas", async ({ page }) => {
   await page.goto("/");
   const field = page.locator('[data-particle-canvas="global"]');
   await expect(field.locator("canvas")).toHaveCount(1, { timeout: 15_000 });
-  await expect(field).toHaveAttribute("data-particle-confirmed", "stage:frame", { timeout: 26_000 });
+  await page.locator("#hero").getByRole("button", { name: "Pausar el recorrido" }).click();
+  await page.locator('[data-stage-select="oficio"]').click();
+  await expect(field).toHaveAttribute("data-particle-confirmed", "PostgreSQL", { timeout: 15_000 });
   await field.locator("canvas").evaluate((canvas) => { canvas.dataset.e2ePersistent = "true"; });
   await expect(page.locator("a button")).toHaveCount(0);
   const projects = page.getByRole("navigation", { name: "Navegación principal" }).getByRole("link", { name: "Proyectos", exact: true });
@@ -73,6 +75,13 @@ test("la cabecera lleva al portfolio, al estudio y a una consulta en ambos idiom
     const header = page.getByRole("banner").first();
     const nav = header.getByRole("navigation");
     await expect(nav.getByRole("link", { name: language === "es" ? "Proyectos" : "Projects", exact: true })).toHaveAttribute("href", `${prefix}/casos-de-exito`);
+    const solutions = nav.getByRole("button", { name: language === "es" ? "Soluciones" : "Solutions" });
+    await solutions.focus();
+    await solutions.press("ArrowDown");
+    await expect(nav.locator(`a[href="${prefix}/estudio"]`)).toBeFocused();
+    await expect(nav.locator(`a[href="${prefix}/fabricas"]`)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(solutions).toBeFocused();
     const studio = nav.locator(`a[href="${prefix}/sobre-mi"]`);
     await expect(studio).toHaveAccessibleName(language === "es" ? "El estudio" : /studio/i);
     await expectConsultation(header, language);
@@ -96,6 +105,8 @@ test("ofrece un único menú móvil con rutas, idioma, tema y CTA", async ({ bro
   const projects = nav.getByRole("link", { name: "Proyectos", exact: true });
   await expect(projects).toHaveAttribute("href", "/casos-de-exito");
   await expect(nav.getByRole("link", { name: "El estudio", exact: true })).toHaveAttribute("href", "/sobre-mi");
+  await nav.getByRole("button", { name: "Soluciones" }).click();
+  await expect(nav.getByRole("link", { name: "Fábrica de contenido" })).toHaveAttribute("href", "/fabricas");
   await expectConsultation(menu);
   await expect(menu.getByRole("button", { name: "English" })).toBeVisible();
   await expect(menu.getByRole("button", { name: /modo claro|modo oscuro/ })).toBeVisible();
@@ -117,17 +128,63 @@ test("el enlace Ver proyectos lleva al trabajo seleccionado con teclado", async 
   await expect(page.locator("#proyectos h2")).toBeInViewport();
 });
 
-test("al enfocar un proyecto se reproduce su cinemática y se detiene la anterior", async ({ page }) => {
+test("el video de la lista sigue el puntero, cambia de proyecto y responde al foco", async ({ page }) => {
   await page.goto("/");
-  const section = page.locator("#proyectos");
+  const rail = page.locator("[data-project-rail]");
   for (const slug of ["oficio", "te-cargo"]) {
-    const link = section.locator(`a[href="/casos-de-exito/${slug}"]`).first();
-    await link.scrollIntoViewIfNeeded();
+    const link = rail.locator(`a[href="/casos-de-exito/${slug}"]`);
+    await link.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
     await link.focus();
-    await expect.poll(() => section.locator("video").evaluateAll((videos: HTMLVideoElement[]) =>
-      videos.filter(video => !video.paused).map(video => video.currentSrc)),
-    { timeout: 15_000 }).toEqual([expect.stringContaining(slug)]);
+    const preview = page.locator(`[data-project-preview="${slug}"]`);
+    await expect(preview).toBeVisible();
+    await expect.poll(() => preview.locator("video").evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBeTruthy();
+    const box = (await link.boundingBox())!;
+    const y = box.y + box.height / 2;
+    const x = box.x + box.width * .27;
+    await page.mouse.move(x, y);
+    await expect.poll(async () => { const p = await preview.boundingBox(); return p ? Math.abs(p.x + p.width / 2 - x) : Infinity; }).toBeLessThan(40);
+    await page.mouse.move(x + 180, y);
+    await expect.poll(async () => { const p = await preview.boundingBox(); return p ? Math.abs(p.x + p.width / 2 - x - 180) : Infinity; }).toBeLessThan(40);
   }
+  await page.mouse.move(0, 0);
+  await expect(page.locator("[data-project-preview]")).toHaveCount(0);
+});
+
+test("el recorrido lateral avanza físicamente con el scroll y abre la presentación", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/casos-de-exito");
+  const reel = page.locator('[data-reel-mode="pin"]');
+  await expect(reel).toBeAttached();
+  const panels = reel.locator("article");
+  const count = await panels.count();
+  expect(count).toBeGreaterThanOrEqual(3);
+  await reel.evaluate(el => window.scrollTo({top: el.getBoundingClientRect().top + scrollY, behavior: "instant"}));
+  const first = await panels.first().boundingBox();
+  expect(first).not.toBeNull();
+  await reel.evaluate((el, count) => window.scrollBy({ top: (el.getBoundingClientRect().height - innerHeight) / (count - 1), behavior: "instant" }), count);
+  await expect.poll(async () => (await panels.first().boundingBox())!.x).toBeLessThan(first!.x - 700);
+  await expect(panels.nth(1)).toBeInViewport({ratio:.5});
+  const story = panels.nth(1).getByRole("link", { name: "Ver el caso", exact: true });
+  const href = await story.getAttribute("href");
+  await story.click();
+  await expect(page).toHaveURL(new RegExp(href + "$"));
+});
+
+test("la muestra del estudio cambia de película y conserva el encuadre", async ({ page }) => {
+  await page.goto("/#muestras");
+  const program = page.locator("#muestras");
+  const films = program.locator("button[data-screening]");
+  await expect(films.nth(2)).toBeAttached();
+  for (const i of [0, 1, 2]) {
+    await films.nth(i).click();
+    await program.getByRole("button", { name: /^Reproducir/ }).click();
+    const player = program.locator("video");
+    await expect.poll(() => player.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+    expect(await player.evaluate(v => getComputedStyle(v).objectFit)).toBe("contain");
+  }
+  await program.getByRole("link", { name: "Explorar la fábrica de contenido" }).click();
+  await expect(page).toHaveURL(/\/fabricas$/);
+  await expect(page.locator("#muestras button[data-screening]").first()).toBeAttached();
 });
 
 test("cada página de servicio abre con su film y se puede pausar", async ({ page }) => {
@@ -358,10 +415,18 @@ test("las fichas destacadas ofrecen demo y una consulta sobre el proyecto en amb
       }).first();
       await expect(action).toBeVisible();
       await expect(action).toHaveAttribute("href", demo);
-      const film = page.locator("article header video").first();
+      const film = page.locator("#film video").first();
       await expect(film).toBeVisible();
       await expect(film).toHaveAttribute("controls", "");
       await expect(film).toHaveAttribute("poster", /\.(webp|jpg)$/);
+      const scenes = page.locator("#escenas");
+      const options = scenes.locator('button[aria-controls="escena-activa"]');
+      await expect(options).toHaveCount(3);
+      const first = await scenes.locator("figure img").getAttribute("src");
+      await options.nth(1).click();
+      await expect(options.nth(1)).toHaveAttribute("aria-pressed", "true");
+      await expect(scenes.locator("figure img")).not.toHaveAttribute("src", first!);
+      await expect(scenes.locator("figure a")).toHaveAttribute("href", /^https?:/);
       const conversation = page.getByRole("main").getByRole("link", { name: "WhatsApp", exact: true });
       const title = await page.locator("main h1").innerText();
       const message = new URL((await conversation.getAttribute("href"))!);
@@ -381,7 +446,7 @@ test("Te Cargo reproduce el film y los subtítulos del formato elegido", async (
   ] as const) {
     await page.setViewportSize({ width, height });
     await page.goto(`${language === "es" ? "" : "/en"}/casos-de-exito/te-cargo`);
-    const film = page.locator("article header video");
+    const film = page.locator("#film video");
     await expect(film.locator(`track[srclang="${language}"][default]`)).toHaveAttribute("src", `/portfolio/te-cargo/${captions}`);
     await film.evaluate(async (video: HTMLVideoElement) => { video.muted = true; await video.play(); });
     await expect.poll(() => film.evaluate((video: HTMLVideoElement) => video.currentSrc)).toContain(`/portfolio/te-cargo/${file}`);
@@ -393,6 +458,26 @@ test("Te Cargo reproduce el film y los subtítulos del formato elegido", async (
     expect(response.ok()).toBeTruthy();
     expect(await response.text()).toMatch(/^WEBVTT/);
     await expectConsultation(page.getByRole("main"), language);
+  }
+});
+
+test("la sala de Sobremesa conserva el encuadre de las dos películas en móvil y escritorio", async ({ page }) => {
+  for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(size);
+    await page.goto("/casos-de-exito/sobremesa#film");
+    const room = page.locator("#film");
+    for (const [name, ratio] of [["Cada local, su película", 9/16], ["Casa Bruma", 16/9]] as const) {
+      await room.getByRole("button", { name, exact: true }).click();
+      const player = room.locator("video");
+      await player.evaluate(async (v: HTMLVideoElement) => { v.muted = true; await v.play(); });
+      await expect.poll(() => player.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+      const media = await player.evaluate((v: HTMLVideoElement) => ({
+        fit: getComputedStyle(v).objectFit, native: v.videoWidth/v.videoHeight, box: v.clientWidth/v.clientHeight,
+      }));
+      expect(media.fit).toBe("contain");
+      expect(media.native).toBeCloseTo(ratio, 1);
+      expect(media.box).toBeCloseTo(media.native, 1);
+    }
   }
 });
 
@@ -778,7 +863,7 @@ test("presenta el perfil y los proyectos con movimiento reducido en escritorio",
   const page = await context.newPage(); await page.goto("/#perfil");
   await expect(page.locator("#perfil ol > li")).toHaveCount(3);
   for (const slug of FEATURED_SLUGS) {
-    await expect(page.locator(`#proyectos a[href="/casos-de-exito/${slug}"]`).first()).toBeVisible();
+    await expect(page.locator(`[data-project-rail] a[href="/casos-de-exito/${slug}"]`)).toBeVisible();
   }
   await expect(page.locator("#proyectos video")).toHaveCount(0);
   await expect(page.locator("#brief")).toBeHidden();

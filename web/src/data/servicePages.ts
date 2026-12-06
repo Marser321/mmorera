@@ -17,22 +17,22 @@ const HIRING: ServicePageContent["hiring"] = {
     {
       title: t("Diagnóstico", "Diagnosis"),
       body: t(
-        "Entiendo cómo trabajas hoy y dónde se pierde tiempo. Acordamos qué conviene construir primero, y qué no.",
-        "I learn how you work today and where time gets lost. We agree on what to build first, and what not to."
+        "Me mostrás cómo trabaja tu equipo. Elegimos el primer problema que vale la pena resolver y acordamos cómo vas a probar la solución.",
+        "You show me how your team works. We agree on the first problem worth solving and how you will test the solution."
       ),
     },
     {
       title: t("Construcción", "Build"),
       body: t(
-        "Diseño, programo y conecto las piezas. Ves avances reales durante el trabajo.",
-        "I design, build and connect the pieces. You see real progress along the way."
+        "Probás el sistema con situaciones de tu negocio. Ajustamos juntos lo que tu equipo necesita para usarlo todos los días.",
+        "You try the system on situations from your business. Together we refine what your team needs to use it every day."
       ),
     },
     {
       title: t("Traspaso y mantenimiento", "Handover and maintenance"),
       body: t(
-        "Te dejo el sistema funcionando, con las cuentas a tu nombre. Si quieres, sigo a cargo del mantenimiento.",
-        "I hand over a working system, with accounts in your name. If you want, I stay on for maintenance."
+        "Tu equipo recibe el sistema, las cuentas a tu nombre y una guía de uso. También podés contar conmigo para el mantenimiento.",
+        "Your team receives the working system, accounts in your name and a user guide. I can also look after maintenance."
       ),
     },
   ],
@@ -73,8 +73,8 @@ export const SERVICE_PAGES = {
     deliverables: deliverablesOf("crm-automation"),
     // Las herramientas y la arquitectura bajan a «Cómo lo construyo» (#como-lo-construyo, C3/C4).
     proof: {
-      title: t("Pruebas, no promesas", "Proof, not promises"),
-      slugs: ["lb-elite-wash-detail", "new-brothers-barberia", "fenix-medical-center", "oficio", "te-cargo"],
+      title: t("Sistemas en funcionamiento", "Systems in use"),
+      slugs: ["oficio", "te-cargo", "gimnasio-premium", "lb-elite-wash-detail", "new-brothers-barberia", "fenix-medical-center"],
     },
     hiring: HIRING,
     closing: {
@@ -121,7 +121,7 @@ export const SERVICE_PAGES = {
     },
     proof: {
       title: t("Webs que ya construí", "Websites I've already built"),
-      slugs: ["lb-elite-wash-detail", "mr-studio-tattoo", "truckers-choice", "fenix-medical-center", "rangel-oviedo-group", "vespera"],
+      slugs: ["sobremesa", "oficio", "lb-elite-wash-detail", "mr-studio-tattoo", "truckers-choice", "fenix-medical-center", "rangel-oviedo-group", "vespera"],
     },
     hiring: HIRING,
     closing: {

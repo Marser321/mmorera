@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Moon, MoreHorizontal, Sun, X } from "lucide-react";
+import { SERVICE_LINKS } from "@/data/navigation";
 import { LogoMM } from "@/components/shared/LogoMM";
 import { consultationContact } from "@/config/consultation";
 import { localePath, STUDIO_NAME } from "@/config/site";
@@ -23,6 +24,65 @@ const labels = {
 
 type NavLink = { label: string; href: string };
 
+/** Desplegable del menú de escritorio: flechas, Home/End y Escape, como un menú de navegación. */
+function NavDropdown({ id, label, links, active, open, setOpen }: { id: string; label: string; links: NavLink[]; active: boolean; open: boolean; setOpen: (value: boolean) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  function openMenu(last = false) {
+    setOpen(true);
+    requestAnimationFrame(() => {
+      const items = ref.current?.querySelectorAll<HTMLAnchorElement>("a");
+      items?.[last ? items.length - 1 : 0]?.focus();
+    });
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: PointerEvent) => {
+      if (!ref.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open, setOpen]);
+
+  return (
+    <div ref={ref} className="relative" onBlur={(event) => {
+      // Safari no enfoca el enlace que se toca: el foco se pierde sin destino
+      // (relatedTarget null). Cerrar ahí quitaría el enlace antes del clic. Solo se
+      // cierra si el foco fue a otro lado; los toques afuera los cierra el pointerdown.
+      const next = event.relatedTarget as Node | null;
+      if (next && !event.currentTarget.contains(next)) setOpen(false);
+    }} onKeyDown={(event) => {
+      const items = [...event.currentTarget.querySelectorAll<HTMLAnchorElement>("a")];
+      const index = items.indexOf(document.activeElement as HTMLAnchorElement);
+      if (index < 0 || !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : (index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+      items[next]?.focus();
+    }}>
+      <button ref={buttonRef} type="button" aria-expanded={open} aria-controls={id} onClick={() => open ? setOpen(false) : openMenu()} onKeyDown={(event) => {
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); openMenu(event.key === "ArrowUp"); }
+      }} className={`flex min-h-11 items-center gap-1 rounded-md text-sm hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "text-foreground" : "text-foreground/75"}`}>
+        {label}<span aria-hidden="true">▾</span>
+      </button>
+      {open && <div id={id} className="absolute left-0 top-full w-72 rounded-xl border border-foreground/15 bg-popover p-2 shadow-lg">
+        {links.map((item) => <Link key={item.label} href={item.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-lg px-3 py-2 text-sm text-foreground/80 hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{item.label}</Link>)}
+      </div>}
+    </div>
+  );
+}
+
 function PrimaryLink({ item, active }: { item: NavLink; active: boolean }) {
   return (
     <Link href={item.href} aria-current={active ? "page" : undefined} className={`relative rounded-md py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "text-foreground" : "text-foreground/58 hover:text-foreground"}`}>
@@ -36,7 +96,9 @@ export function Navbar() {
   const pathname = usePathname();
   const { language, setLanguage } = useLanguage();
   const { theme, toggle: toggleTheme } = useTheme();
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSolutions, setMobileSolutions] = useState(false);
   const [utilityOpen, setUtilityOpen] = useState(false);
   const utilityRef = useRef<HTMLDivElement>(null);
   const utilityButtonRef = useRef<HTMLButtonElement>(null);
@@ -45,10 +107,9 @@ export function Navbar() {
   const copy = labels[language];
   const themeLabel = theme === "light" ? copy.toDark : copy.toLight;
   const profileLink: NavLink = { label: copy.profile, href: localePath(language, "/sobre-mi") };
-  const mainLinks: NavLink[] = [
-    { label: copy.projects, href: localePath(language, "/casos-de-exito") },
-    profileLink,
-  ];
+  const projectsLink: NavLink = { label: copy.projects, href: localePath(language, "/casos-de-exito") };
+  const solutionsLabel = language === "es" ? "Soluciones" : "Solutions";
+  const solutionLinks = SERVICE_LINKS.map((item) => ({ label: item.label[language], href: localePath(language, item.path) }));
   const contact = consultationContact(language);
   const [tucked, setTucked] = useState(false);
 
@@ -75,7 +136,7 @@ export function Navbar() {
       window.cancelAnimationFrame(frame);
     };
   }, []);
-  const hidden = tucked && !mobileOpen && !utilityOpen;
+  const hidden = tucked && !solutionsOpen && !mobileOpen && !utilityOpen;
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -145,7 +206,9 @@ export function Navbar() {
 
         {/* Centrado Absoluto en Escritorio */}
         <nav className="absolute left-1/2 -translate-x-1/2 hidden items-center gap-8 lg:flex" aria-label={language === "es" ? "Navegación principal" : "Main navigation"}>
-          {mainLinks.map((item) => <PrimaryLink key={item.href} item={item} active={isActive(item.href)} />)}
+          <PrimaryLink item={projectsLink} active={isActive(projectsLink.href)} />
+          <NavDropdown id="solutions-menu" label={solutionsLabel} links={solutionLinks} active={solutionLinks.some((item) => isActive(item.href))} open={solutionsOpen} setOpen={setSolutionsOpen} />
+          <PrimaryLink item={profileLink} active={isActive(profileLink.href)} />
         </nav>
 
         <div className="flex items-center gap-2">
@@ -184,11 +247,16 @@ export function Navbar() {
       {mobileOpen && (
         <div id="mobile-menu" className="fixed inset-0 -z-10 flex h-[100dvh] flex-col overflow-y-auto overscroll-contain bg-background px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-28 lg:hidden">
           <nav className="flex flex-1 flex-col items-center gap-1 text-center" aria-label={language === "es" ? "Navegación móvil" : "Mobile navigation"}>
-            {mainLinks.map((item, index) => (
-              <Link ref={index === 0 ? firstMobileLinkRef : undefined} key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} onClick={() => setMobileOpen(false)} className="w-full border-b border-foreground/15 py-5 text-left text-4xl font-medium tracking-[-0.035em] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                {item.label}
-              </Link>
-            ))}
+            <Link ref={firstMobileLinkRef} href={projectsLink.href} aria-current={isActive(projectsLink.href) ? "page" : undefined} onClick={() => setMobileOpen(false)} className="w-full border-b border-foreground/15 py-5 text-left text-4xl font-medium tracking-[-.035em]">
+              {projectsLink.label}
+            </Link>
+            <button aria-expanded={mobileSolutions} aria-controls="mobile-solutions" type="button" onClick={() => setMobileSolutions(!mobileSolutions)} className="flex w-full items-center justify-between border-b border-foreground/15 py-5 text-left text-4xl font-medium tracking-[-.035em]">
+              {solutionsLabel}<span aria-hidden="true" className="text-xl">{mobileSolutions ? "−" : "+"}</span>
+            </button>
+            {mobileSolutions && <div id="mobile-solutions" className="grid w-full gap-1 text-left">
+              {solutionLinks.map((item) => <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className="min-h-11 px-2 py-2 text-lg">{item.label}</Link>)}
+            </div>}
+            <Link href={profileLink.href} onClick={() => setMobileOpen(false)} className="w-full border-b border-foreground/15 py-5 text-left text-4xl font-medium tracking-[-.035em]">{profileLink.label}</Link>
           </nav>
           <div className="mt-8 flex flex-wrap items-center justify-center sm:justify-between gap-4">
             <div className="flex items-center gap-2">

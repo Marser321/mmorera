@@ -1,6 +1,7 @@
 import { localePath } from "@/config/site";
 import { ServicePage } from "@/components/service/ServicePage";
 import { SideDoor } from "@/components/branches/SideDoor";
+import { StudioScreenings } from "@/components/premium/StudioScreenings";
 import { BriefToPiece } from "@/components/premium/fabricas/BriefToPiece";
 import { StyleShowcase } from "@/components/premium/fabricas/StyleShowcase";
 import { VideoGallery, type VideoGalleryItem } from "@/components/premium/fabricas/VideoGallery";
@@ -37,6 +38,7 @@ export function FabricasDocument({ language }: { language: "es" | "en" }) {
     { id: "campanas", title: SERVICE_PAGES.campanas.hero.eyebrow?.[language] ?? "", href: localePath(language, "/campanas"), film: getFilmOfDoor("campanas", language) },
   ];
   return <ServicePage content={content} language={language} heroFilm={getServiceHeroFilm("fabricas", language)} howItWorks={<>
+    <StudioScreenings inFactory />
     <BriefToPiece pieces={BRIEF_TO_PIECE} language={language} label={content.howItWorks?.title?.[language]} />
     <VideoGallery videos={videos} language={language} />
     <ServiceFilms films={serviceFilms} language={language} />
