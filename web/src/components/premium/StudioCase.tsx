@@ -14,6 +14,7 @@ import type { LocalizedText, ProjectCase, ProjectShowcase } from "@/types/site";
 import { getCaseGallery } from "@/data/caseGallery";
 import { productEditions, type ProductEdition } from "@/data/productEditions";
 import { CaseGallery } from "./CaseGallery";
+import { ClinicasEnEscena } from "../demos/ClinicasEnEscena";
 import styles from "./StudioCases.module.css";
 
 type Language = "es" | "en";
@@ -140,11 +141,35 @@ function BrandScene({ project, edition, language }: { project: ProjectCase; edit
 function ProductCollection({ edition, language }: { edition: ProductEdition; language: Language }) {
   return <section className={styles.collection} aria-labelledby="collection-title">
     <header className={styles.sectionHeading}><h2 id="collection-title">{edition.collection.title[language]}</h2><p>{edition.collection.description[language]}</p></header>
-    <ul className={styles.collectionItems}>
-      {edition.collection.items.map(item => <li key={item.label.es}><a href={item.href} target="_blank" rel="noopener noreferrer">
-        <div className={styles.collectionImage}><Image src={item.image} width={800} height={450} sizes="(max-width: 650px) 76vw, 30vw" alt={item.alt[language]} /></div>
-        <span>{item.label[language]} <ArrowUpRight size={17} aria-hidden /></span>
-      </a></li>)}
+    <ul className={styles.collectionItems} data-cinema={edition.collection.items.some((item) => item.clip) || undefined}>
+      {edition.collection.items.map((item) => {
+        const label = <span>{item.label[language]} <ArrowUpRight size={17} aria-hidden /></span>;
+        return (
+          <li key={item.label.es}>
+            {item.clip ? (
+              <>
+                <video
+                  className={styles.collectionFilm}
+                  src={item.clip}
+                  poster={item.image}
+                  controls
+                  playsInline
+                  preload="none"
+                  aria-label={language === "es" ? `Cinemática de ${item.label.es}` : `${item.label.en} film`}
+                />
+                <a href={item.href} target="_blank" rel="noopener noreferrer">{label}</a>
+              </>
+            ) : (
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                <div className={styles.collectionImage}>
+                  <Image src={item.image} width={800} height={450} sizes="(max-width: 650px) 76vw, 30vw" alt={item.alt[language]} />
+                </div>
+                {label}
+              </a>
+            )}
+          </li>
+        );
+      })}
     </ul>
   </section>;
 }
@@ -251,12 +276,14 @@ export function StudioCase({ project, showcase, underTheHood }: { project: Proje
           </section>
           <nav className={styles.caseChapters} aria-label={es ? "Secciones del proyecto" : "Project sections"}>
             <a href="#film">{es ? "Película" : "Film"}</a><a href="#escenas">{es ? "Cómo se usa" : "How it works"}</a>
+            {project.slug === "oficio" && <a href="#clinicas-en-escena">{es ? "Clínicas" : "Clinics"}</a>}
             {gallery && <a href="#pantallas">{es ? "Pantallas" : "Screens"}</a>}
             {project.slug==="oficio" && <a href="#contenido-estudio">{es ? "Contenido para redes" : "Social content"}</a>}
             <a href="#consulta">{es ? "Contacto" : "Contact"}</a>
           </nav>
           <FilmRoom project={project} showcase={showcase} language={language}/>
           <ProductCollection edition={edition} language={language}/>
+          {project.slug === "oficio" && <ClinicasEnEscena language={language} />}
           <SceneExplorer edition={edition} showcase={showcase} language={language}/>
           {project.slug === "te-cargo" && <ChargePlanning language={language}/>}
           {gallery && <div id="pantallas" className={styles.screenArchive}><CaseGallery gallery={gallery} name={title} language={language}/></div>}

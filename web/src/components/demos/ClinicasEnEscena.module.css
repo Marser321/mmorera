@@ -1,0 +1,61 @@
+.section {
+  margin-block: clamp(3rem, 7vw, 6.5rem);
+  scroll-margin-top: 6rem;
+}
+
+.section h2 {
+  margin-bottom: clamp(1.25rem, 3vw, 2.3rem);
+  font-size: clamp(1.9rem, 4vw, 3.7rem);
+  font-weight: 550;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.films {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.3rem);
+}
+
+.film {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.55rem;
+  background: #171713;
+}
+
+.film h3 {
+  font-size: clamp(1.35rem, 2.6vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.film p {
+  max-width: 48ch;
+  color: var(--color-muted-foreground);
+  line-height: 1.55;
+}
+
+.film a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-self: start;
+  gap: 0.4rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 650px) {
+  .films {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
