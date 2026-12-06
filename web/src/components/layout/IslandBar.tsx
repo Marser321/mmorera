@@ -1,5 +1,6 @@
 "use client";
 
+import { projectWhatsApp } from "@/config/consultation";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import {
@@ -83,7 +84,7 @@ export function ChapterDock({ chapters, language }: { chapters: DockChapter[]; l
     }
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
       setActiveSection(id);
     }
   };
@@ -189,7 +190,7 @@ export function ChapterDock({ chapters, language }: { chapters: DockChapter[]; l
 
           {/* Botón WhatsApp directo con efecto pulse */}
           <motion.a
-            href="https://wa.me/59892323675?text=Hola%20Mario,%20estuve%20viendo%20tu%20web%20y%20quiero%20conversar%20sobre%20un%20proyecto"
+            href={projectWhatsApp(language)}
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ y: -3, scale: 1.04 }}

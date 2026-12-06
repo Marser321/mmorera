@@ -104,8 +104,8 @@ export const ABOUT_MANIFESTO = {
   es: {
     eyebrow: "Sobre mí",
     convergence: "Crear, construir, escalar",
-    headline: "Diseño, código e IA, coordinados de la idea a la entrega.",
-    body: "Llevo seis años construyendo webs, automatizaciones y sistemas para negocios de servicios. Hoy coordino herramientas, modelos de IA y equipos para que trabajen juntos, y el código lo sigo escribiendo yo.",
+    headline: "Ves tu sistema tomar forma.",
+    body: "Me vas a ver diseñar, construir y probar el sistema. Durante el proyecto revisamos juntos las pantallas que va a usar tu equipo, con tiempo para ajustar lo que haga falta.",
     principleLabel: "Principio",
     principle: "Que lo que entrego se pueda usar, entender y mantener.",
     signature: "Mario Morera",
@@ -113,8 +113,8 @@ export const ABOUT_MANIFESTO = {
   en: {
     eyebrow: "About",
     convergence: "Create, build, scale",
-    headline: "Design, code and AI, coordinated from idea to delivery.",
-    body: "I've spent six years building websites, automations and systems for service businesses. Today I coordinate tools, AI models and teams so they work together, and I still write the code myself.",
+    headline: "Watch your system take shape.",
+    body: "I design, build and test the system myself. Along the way we review the screens your team will use, with time to adjust what needs to change.",
     principleLabel: "Principle",
     principle: "Work people can use, understand and maintain.",
     signature: "Mario Morera",

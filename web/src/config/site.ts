@@ -1,25 +1,28 @@
 import type { SiteIdentity } from "@/types/site";
 
+export const STUDIO_NAME = "MMORERA";
+
 export const SITE_IDENTITY: SiteIdentity = {
   brand: "Mario Morera",
   role: {
-    es: "AI Automation & Operations · Orquestador de tecnología",
-    en: "AI Automation & Operations · Technology orchestrator",
+    es: "Director del estudio MMORERA",
+    en: "Founder of the MMORERA software studio",
   },
   canonical: "https://mmorera.agency",
   locale: { default: "es", alternate: "en" },
   contact: {
     email: "mario@mmorera.agency",
     whatsapp: "https://wa.me/59892323675",
+    calendar: "https://calendar.app.google/9NE74YtYvPF2eV876",
   },
   metadata: {
     title: {
-      es: "Mario Morera — AI Automation & Operations",
-      en: "Mario Morera — AI Automation & Operations",
+      es: "Software a medida para tu negocio — MMORERA",
+      en: "Custom software for your business — MMORERA",
     },
     description: {
-      es: "Orquesto la tecnología de negocios y equipos: webs, automatizaciones, agentes de IA y contenido con IA. Trabajas directo conmigo, en remoto.",
-      en: "I orchestrate technology for businesses and teams: websites, automations, AI agents and AI content. You work directly with me, remotely.",
+      es: "Conocé el estudio de Mario Morera. Explorá software a medida para restaurantes, gimnasios y negocios de servicios, probá las demos y conversá sobre tu proyecto.",
+      en: "Explore Mario Morera’s custom software for restaurants, gyms and service businesses. Watch the films, try the demos and discuss a project for your business.",
     },
   },
 };

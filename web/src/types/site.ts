@@ -40,7 +40,23 @@ export interface TryItLink {
   note?: LocalizedText;
 }
 
+export interface ProjectShowcase {
+  preview: { mp4: string; poster: string };
+  film: {
+    mp4: string;
+    caption: LocalizedText;
+    subtitles?: LocalizedText;
+    portrait?: { mp4: string; poster: string; subtitles: LocalizedText };
+  };
+  shareImage: string;
+  sector: LocalizedText;
+  demo: LocalizedText;
+  landing?: { href: string; label: LocalizedText };
+  scenes: { title: LocalizedText; description: LocalizedText; image: string; alt: LocalizedText }[];
+}
+
 export interface ProjectCase {
+  showcase?: ProjectShowcase;
   slug: string;
   title: LocalizedText;
   summary: LocalizedText;
@@ -115,6 +131,7 @@ export interface SiteIdentity {
   contact: {
     email: string;
     whatsapp: string;
+    calendar: string;
   };
   metadata: {
     title: LocalizedText;

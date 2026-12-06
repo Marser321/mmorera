@@ -38,18 +38,18 @@ export const PAGINAS_SEO: Record<PaginaSeo, PaginaSeoData> = {
     path: "/",
     tituloAbsoluto: true,
     title: {
-      es: "Mario Morera — AI Automation & Operations",
-      en: "Mario Morera — AI Automation & Operations",
+      es: "Software a medida para tu negocio — MMORERA",
+      en: "Custom software for your business — MMORERA",
     },
     description: {
-      es: "Orquesto la tecnología de negocios y equipos: webs, automatizaciones, agentes de IA y contenido con IA. Trabajas directo conmigo, en remoto.",
-      en: "I orchestrate technology for businesses and teams: websites, automations, AI agents and AI content. You work directly with me, remotely.",
+      es: "Conocé el estudio de Mario Morera. Explorá software a medida para restaurantes, gimnasios y negocios de servicios, probá las demos y conversá sobre tu proyecto.",
+      en: "Explore Mario Morera’s custom software for restaurants, gyms and service businesses. Watch the films, try the demos and discuss a project for your business.",
     },
     portada: "inicio",
   },
   trabajo: {
     path: "/casos-de-exito",
-    title: { es: "Casos de éxito en web, CRM e IA", en: "Case studies in web, CRM and AI" },
+    title: { es: "Proyectos de software a medida", en: "Custom software projects" },
     description: {
       es: "Casos reales, implementaciones locales y demos de sitios web, CRM, automatizaciones e IA aplicada. Cada ficha deja claro en qué estado está.",
       en: "Real cases, local implementations and demos of websites, CRMs, automations and applied AI. Each page makes its current status clear.",
@@ -139,10 +139,10 @@ export const PAGINAS_SEO: Record<PaginaSeo, PaginaSeoData> = {
   },
   sobreMi: {
     path: "/sobre-mi",
-    title: { es: "Sobre mí y CV", en: "About me & resume" },
+    title: { es: "El estudio de Mario Morera", en: "The studio, led by Mario Morera" },
     description: {
-      es: "Mario Morera, AI Automation & Operations: la película de autor, cómo trabajo y el CV en PDF. Webs, automatizaciones, agentes de IA y contenido con IA.",
-      en: "Mario Morera, AI Automation & Operations: the author film, how I work and the PDF resume. Websites, automations, AI agents and AI content.",
+      es: "Conocé a Mario Morera, director de MMORERA. Mirá la película del estudio, descubrí cómo se construye un proyecto con tu equipo y consultá su trayectoria.",
+      en: "Meet Mario Morera, the founder of MMORERA. Watch the studio film, see how Mario works with your team and explore his experience building custom software.",
     },
     portada: "inicio",
   },
@@ -169,17 +169,17 @@ export const PAGINAS_SEO: Record<PaginaSeo, PaginaSeoData> = {
 export const PORTADAS_OG: Record<PaginaSeoData["portada"], PortadaOg> = {
   inicio: {
     eco: { es: "Morera", en: "Morera" },
-    rotulo: { es: "Mario Morera · AI Automation & Operations", en: "Mario Morera · AI Automation & Operations" },
+    rotulo: { es: "MMORERA · Estudio de Mario Morera", en: "MMORERA · A studio led by Mario Morera" },
     titular: {
-      es: "Orquesto la tecnología de tu negocio: web, agentes de IA y contenido.",
-      en: "I orchestrate your business technology: web, AI agents and content.",
+      es: "Software a medida para tu negocio.",
+      en: "Custom software for your business.",
     },
-    servicios: { es: "Web · Agentes de IA · Automatización · Contenido", en: "Web · AI agents · Automation · Content" },
+    servicios: { es: "Sobremesa · Oficio · Gimnasio Premium · Te Cargo", en: "Sobremesa · Oficio · Premium Gym · Te Cargo" },
   },
   trabajo: {
     eco: { es: "Trabajo", en: "Work" },
-    rotulo: { es: "Mario Morera · Casos de éxito", en: "Mario Morera · Case studies" },
-    titular: { es: "Trabajo que se puede abrir.", en: "Work you can open." },
+    rotulo: { es: "MMORERA · Proyectos", en: "MMORERA · Projects" },
+    titular: { es: "Proyectos de software a medida.", en: "Custom software in action." },
     servicios: { es: "Casos · Demos · Implementaciones", en: "Cases · Demos · Implementations" },
   },
   sistemas: {
@@ -204,8 +204,8 @@ export const PORTADAS_OG: Record<PaginaSeoData["portada"], PortadaOg> = {
 
 /** Palabras clave del sitio, por idioma (van en los metadatos de cada página fija). */
 export const KEYWORDS: Record<Language, string[]> = {
-  es: ["AI Automation", "AI Operations", "Agentes de IA", "Automatización", "CRM", "Contenido con IA", "Mario Morera"],
-  en: ["AI Automation", "AI Operations", "AI agents", "Automation", "CRM", "AI content", "Mario Morera"],
+  es: ["Software a medida", "MMORERA", "Agentes de IA", "Automatización", "CRM", "Contenido con IA", "Mario Morera"],
+  en: ["Custom software", "MMORERA", "AI agents", "Automation", "CRM", "AI content", "Mario Morera"],
 };
 
 /** Dónde vive cada portada (la generan con `scripts/og-images.ts`). */

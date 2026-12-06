@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_IDENTITY, localePath } from "@/config/site";
+import { SITE_IDENTITY, STUDIO_NAME, localePath } from "@/config/site";
 import { KEYWORDS, PAGINAS_SEO, PORTADAS_OG, portadaPath, type Language, type PaginaSeo } from "@/data/seo/paginas";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
@@ -43,7 +43,7 @@ export function pageMetadata(pagina: PaginaSeo, language: Language): Metadata {
     openGraph: {
       type: "website",
       url,
-      siteName: SITE_IDENTITY.brand,
+      siteName: STUDIO_NAME,
       title: fullTitle,
       description,
       locale: OG_LOCALE[language],
@@ -69,7 +69,7 @@ export function branchMetadata(path: string, language: Language, title: string, 
     description: text,
     keywords: KEYWORDS[language],
     alternates: { canonical: url, languages: idiomasDe(path) },
-    openGraph: { type: "website", url, siteName: SITE_IDENTITY.brand, title: fullTitle, description: text, locale: OG_LOCALE[language], alternateLocale: [OG_LOCALE[OTRO[language]]], images: [image] },
+    openGraph: { type: "website", url, siteName: STUDIO_NAME, title: fullTitle, description: text, locale: OG_LOCALE[language], alternateLocale: [OG_LOCALE[OTRO[language]]], images: [image] },
     twitter: { card: "summary_large_image", title: fullTitle, description: text, images: [{ url: image.url, alt: image.alt }] },
   };
 }
@@ -111,10 +111,10 @@ export function sitioJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${ORIGEN}/#sitio`,
-    name: SITE_IDENTITY.brand,
+    name: STUDIO_NAME,
     url: ORIGEN,
     inLanguage: ["es", "en"],
-    publisher: { "@id": PERSONA_ID },
+    publisher: { "@type": "Organization", name: STUDIO_NAME, url: ORIGEN, founder: { "@id": PERSONA_ID } },
   };
 }
 
