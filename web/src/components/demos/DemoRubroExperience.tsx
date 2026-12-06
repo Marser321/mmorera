@@ -99,7 +99,24 @@ export function DemoRubroExperience({ rubro, negocio }: { rubro: RubroDemo; nego
           </div>
         </div>
         <div className="mt-12 lg:mt-0">
-          <AdelantoFilm mp4={rubro.adelanto.mp4} poster={rubro.adelanto.poster} rotulo={rubro.adelanto.rotulo} conSonido={rubro.adelanto.conSonido} />
+          {rubro.id === "consulta" ? (
+            <video
+              className="block aspect-video w-full rounded-[1.6rem] bg-[#171713]"
+              src={rubro.adelanto.mp4}
+              poster={rubro.adelanto.poster}
+              aria-label={rubro.adelanto.rotulo}
+              controls
+              playsInline
+              preload="none"
+            />
+          ) : (
+            <AdelantoFilm
+              mp4={rubro.adelanto.mp4}
+              poster={rubro.adelanto.poster}
+              rotulo={rubro.adelanto.rotulo}
+              conSonido={rubro.adelanto.conSonido}
+            />
+          )}
         </div>
       </header>
 
