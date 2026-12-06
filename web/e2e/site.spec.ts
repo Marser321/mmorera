@@ -373,6 +373,29 @@ test("las fichas destacadas ofrecen demo y una consulta sobre el proyecto en amb
   }
 });
 
+test("Te Cargo reproduce el film y los subtítulos del formato elegido", async ({ page }) => {
+  test.setTimeout(60_000);
+  for (const { width, height, language, file, captions } of [
+    { width: 390, height: 844, language: "es", file: "film-mobile.mp4", captions: "mobile-es.vtt" },
+    { width: 1440, height: 900, language: "en", file: "film.mp4", captions: "en.vtt" },
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto(`${language === "es" ? "" : "/en"}/casos-de-exito/te-cargo`);
+    const film = page.locator("article header video");
+    await expect(film.locator(`track[srclang="${language}"][default]`)).toHaveAttribute("src", `/portfolio/te-cargo/${captions}`);
+    await film.evaluate(async (video: HTMLVideoElement) => { video.muted = true; await video.play(); });
+    await expect.poll(() => film.evaluate((video: HTMLVideoElement) => video.currentSrc)).toContain(`/portfolio/te-cargo/${file}`);
+    await expect.poll(() => film.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0);
+    const ratio = await film.evaluate((video: HTMLVideoElement) => video.videoWidth / video.videoHeight);
+    if (width < 640) expect(ratio).toBeLessThan(1);
+    else expect(ratio).toBeGreaterThan(1);
+    const response = await page.request.get(`/portfolio/te-cargo/${captions}`);
+    expect(response.ok()).toBeTruthy();
+    expect(await response.text()).toMatch(/^WEBVTT/);
+    await expectConsultation(page.getByRole("main"), language);
+  }
+});
+
 test("Oficio abre la demo por elección, la cierra y permite recorrer el carrusel", async ({ page }) => {
   await page.goto("/casos-de-exito/oficio");
   const article = page.locator("article");
