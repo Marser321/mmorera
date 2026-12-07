@@ -35,7 +35,7 @@ export const CAPABILITY_SERVICE: Record<Family, { path: string; label: Localized
   Backend: { path: "/sistemas", label: t("Automatización y CRM", "Automation & CRM") },
   Web: { path: "/estudio", label: t("Webs y landings", "Websites & landing pages") },
   Commerce: { path: "/estudio", label: t("Webs y landings", "Websites & landing pages") },
-  Marketing: { path: "/campanas", label: t("Campañas con IA", "AI campaigns") },
+  Marketing: { path: "/sistemas", label: t("Seguimiento de clientes", "Customer follow-up") },
   CRM: { path: "/sistemas", label: t("Automatización y CRM", "Automation & CRM") },
   Media: { path: "/fabricas", label: t("Contenido con IA", "AI content") },
   Infrastructure: { path: "/sistemas", label: t("Automatización y CRM", "Automation & CRM") },
@@ -138,7 +138,7 @@ export const LAB_PAGE = {
   demos: {
     tokens: {
       title: t("Estudio de identidad visual", "Visual identity studio"),
-      body: t("Cambia la paleta, las curvas y las superficies, y mira cómo cambia un componente en vivo.", "Change the palette, corners and surfaces, and watch a live component change."),
+      body: t("Mirá cómo cada marca se aplica en la web, en las pantallas de trabajo y fuera de ellas.", "See how each brand carries through to the website, the tools people use and beyond the screen."),
     },
     inbox: {
       title: t("Bandeja con agente", "Inbox with an agent"),

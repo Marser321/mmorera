@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import type { PlayerRef } from "@remotion/player";
 import { useLanguage } from "@/context/LanguageContext";
 import { localePath } from "@/config/site";
@@ -15,7 +16,11 @@ import { FilmStage, useFilmFormat } from "./FilmStage";
 import { NodeInspector } from "./NodeInspector";
 import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 
-const ADVANCE_DELAY_MS = 1400;
+const previews: Record<string, { image: string; pain: { es: string; en: string } }> = {
+  "barber-crm": { image: "/portfolio/nb-barber-cover.jpg", pain: { es: "Los turnos se pierden en el chat", en: "Bookings get lost in chat" } },
+  "after-hours-lead": { image: "/portfolio/oficio/fachada-cerrada.webp", pain: { es: "Escriben cuando ya cerraste", en: "People write after closing" } },
+  "cold-lead-revival": { image: "/portfolio/oficio/rubro-beauty.webp", pain: { es: "Quedan consultas sin retomar", en: "Enquiries go without follow-up" } },
+};
 
 function tap() {
   try {
@@ -25,8 +30,8 @@ function tap() {
 
 /**
  * Sala de casos de uso de /sistemas: un solo Player cuyo guion cambia con
- * las pestañas. Se reproduce al entrar en pantalla, pausa al salir, avanza
- * solo al siguiente caso y cada nodo del flujo abre su inspector.
+ * las pestañas. En Sistemas la lámina muestra el problema y el resultado
+ * desde el inicio. El recorrido técnico se monta cuando se pide.
  * En /casos-de-uso/<caso>, `only` deja un solo film y `showHeader={false}`
  * cede el encabezado a la página (su H1).
  */
@@ -35,13 +40,13 @@ export function UseCaseFilmRoom({ only, showHeader = true, allHref }: { only?: s
   const isEs = language === "es";
   const format = useFilmFormat();
   const reducedMotion = useReducedMotionSafe() === true;
+  const featured = Boolean(allHref);
+  const [walkthrough, setWalkthrough] = useState(!featured);
   const [player, setPlayer] = useState<PlayerRef | null>(null);
   const [active, setActive] = useState(0);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [visible, setVisible] = useState(false);
   const userPausedRef = useRef(false);
-  const visibleRef = useRef(false);
-  const advanceTimerRef = useRef<number | null>(null);
   /** Cuadro al que ir cuando el Player termine de cargar (un nodo tocado antes de tiempo). */
   const pendingSeekRef = useRef<number | null>(null);
 
@@ -61,59 +66,29 @@ export function UseCaseFilmRoom({ only, showHeader = true, allHref }: { only?: s
     return chapter.from + chapter.durationInFrames - 24;
   }, [film]);
 
-  const clearAdvance = useCallback(() => {
-    if (advanceTimerRef.current === null) return;
-    window.clearTimeout(advanceTimerRef.current);
-    advanceTimerRef.current = null;
-  }, []);
-
   const selectNode = useCallback((stageId: string) => {
     player?.pause();
     userPausedRef.current = true;
-    clearAdvance();
     setSelectedNodeId(stageId);
     tap();
-  }, [clearAdvance, player]);
+  }, [player]);
 
-  const selectFilm = useCallback((index: number, fromUser: boolean) => {
-    clearAdvance();
+  function selectFilm(index: number) {
+    if (index === active) return;
+    player?.pause();
     pendingSeekRef.current = null;
     setActive(index);
     setSelectedNodeId(null);
-    if (fromUser) {
-      userPausedRef.current = false;
-      tap();
-    }
-    if (!player) return;
-    if (reducedMotion) {
-      player.seekTo(films[index].chapters[2].from + films[index].chapters[2].durationInFrames - 24);
-      return;
-    }
-    player.seekTo(0);
-    if (visibleRef.current && !userPausedRef.current) player.play();
-  }, [clearAdvance, films, player, reducedMotion]);
+    userPausedRef.current = false;
+    setWalkthrough(false);
+  }
 
   // Reproduce solo mientras se ve; respeta la pausa manual y reduced-motion.
   useEffect(() => {
-    visibleRef.current = visible;
     if (!player) return;
     if (visible && !reducedMotion && !userPausedRef.current) player.play();
     else player.pause();
   }, [player, visible, reducedMotion]);
-
-  // Al terminar un caso, pasa al siguiente (salvo pausa manual).
-  useEffect(() => {
-    if (!player) return;
-    const onEnded = () => {
-      if (userPausedRef.current || reducedMotion || films.length < 2) return;
-      advanceTimerRef.current = window.setTimeout(() => selectFilm((active + 1) % films.length, false), ADVANCE_DELAY_MS);
-    };
-    player.addEventListener("ended", onEnded);
-    return () => {
-      player.removeEventListener("ended", onEnded);
-      clearAdvance();
-    };
-  }, [active, clearAdvance, films.length, player, reducedMotion, selectFilm]);
 
   useEffect(() => {
     const pauseHidden = () => {
@@ -125,7 +100,6 @@ export function UseCaseFilmRoom({ only, showHeader = true, allHref }: { only?: s
 
   const seekChapter = (index: number) => {
     setSelectedNodeId(null);
-    clearAdvance();
     tap();
     const frame = reducedMotion ? stillFrame(index) : film.chapters[index].from;
     if (!player) {
@@ -178,6 +152,7 @@ export function UseCaseFilmRoom({ only, showHeader = true, allHref }: { only?: s
   }), [badgeLabel, film, language, selectNode, selectedNodeId]);
 
   const selectedIndex = selectedNodeId ? film.stages.findIndex((stage) => stage.id === selectedNodeId) : -1;
+  const preview = previews[film.id];
   const inspector = selectedIndex >= 0 ? (
     <NodeInspector
       stage={film.stages[selectedIndex]}
@@ -195,9 +170,8 @@ export function UseCaseFilmRoom({ only, showHeader = true, allHref }: { only?: s
       <div className="mx-auto max-w-[1480px]">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           {showHeader && <div>
-            <p className="font-mono text-[10px] uppercase tracking-[.18em] text-foreground/55 light:text-muted-foreground/85">02 · {isEs ? "Casos de uso" : "Use cases"}</p>
-            <h2 id="use-cases-title" className="mt-4 text-3xl font-medium tracking-[-.04em] text-foreground sm:text-5xl">
-              {isEs ? "Del problema al sistema, paso a paso." : "From problem to system, step by step."}
+            <h2 id="use-cases-title" className="max-w-[24ch] font-heading text-[clamp(2rem,4vw,4rem)] font-medium leading-[1.08] tracking-[-.04em] text-foreground">
+              {isEs ? "Dónde se tranca el trabajo" : "Where the work gets stuck"}
             </h2>
             {allHref && (
               <Link href={allHref} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-signal underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal">
@@ -205,12 +179,19 @@ export function UseCaseFilmRoom({ only, showHeader = true, allHref }: { only?: s
               </Link>
             )}
           </div>}
-          <p className="font-mono text-[10px] uppercase tracking-widest text-foreground/55 light:text-muted-foreground/85">
+          {!featured && <p className="text-sm text-muted-foreground">
             {isEs ? "Toca un nodo para inspeccionarlo" : "Tap a node to inspect it"}
-          </p>
+          </p>}
         </div>
 
-        {films.length > 1 && <div role="tablist" aria-label={isEs ? "Casos de uso" : "Use cases"} className="mt-10 grid gap-2 md:grid-cols-3">
+        {films.length > 1 && <div role="tablist" aria-label={isEs ? "Casos de uso" : "Use cases"} className="mt-6 grid gap-x-6 md:grid-cols-3"
+          onKeyDown={event => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            const next = event.key === "Home" ? 0 : event.key === "End" ? films.length - 1 : (active + (event.key === "ArrowRight" ? 1 : -1) + films.length) % films.length;
+            selectFilm(next);
+            event.currentTarget.querySelectorAll<HTMLButtonElement>("button")[next]?.focus();
+          }}>
           {films.map((item, index) => {
             const selected = index === active;
             return (
@@ -221,27 +202,41 @@ export function UseCaseFilmRoom({ only, showHeader = true, allHref }: { only?: s
                 id={`use-case-tab-${item.id}`}
                 aria-selected={selected}
                 aria-controls="use-case-panel"
-                onClick={() => selectFilm(index, true)}
-                className={`pressable rounded-2xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal ${
-                  selected
-                    ? "border-signal/50 bg-signal/[.08]"
-                    : "border-white/8 bg-white/[.025] hover:border-white/20 light:border-[rgb(var(--ink-rgb)/0.08)] light:bg-[rgb(var(--ink-rgb)/0.025)] light:hover:border-[rgb(var(--ink-rgb)/0.2)]"
-                }`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => selectFilm(index)}
+                className={`min-h-11 border-b-2 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal ${selected ? "border-signal" : "border-foreground/20 hover:border-foreground/60"}`}
               >
-                <span className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[.16em]">
-                  <span className={selected ? "text-signal" : "text-foreground/55 light:text-muted-foreground/85"}>{item.category[language]}</span>
-                  <span className={item.kind === "real" ? "text-signal" : "text-accent"}>
-                    {item.kind === "real" ? (isEs ? "Caso real" : "Real case") : (isEs ? "Ejemplo" : "Example")}
-                  </span>
-                </span>
-                <span className="mt-4 block text-lg font-medium tracking-[-.02em] text-foreground">{item.title[language]}</span>
+                <span className="block text-base font-semibold text-foreground">{previews[item.id]?.pain[language] ?? item.category[language]}</span>
+                <span className="mt-1 block text-sm text-muted-foreground">{item.title[language]}</span>
               </button>
             );
           })}
         </div>}
 
-        {/* El film + capítulos entran en una pantalla de escritorio */}
-        <div id="use-case-panel" {...(films.length > 1 ? { role: "tabpanel", "aria-labelledby": `use-case-tab-${film.id}` } : {})} className="mx-auto mt-6" style={{ maxWidth: "min(100%, calc((100svh - 230px) * 16 / 9))" }}>
+        <div id="use-case-panel" {...(films.length > 1 ? { role: "tabpanel", "aria-labelledby": `use-case-tab-${film.id}` } : {})}>
+          {featured && preview && <div className="mt-6 grid items-center gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-12">
+            <div className="relative aspect-video overflow-hidden rounded-lg bg-background">
+              <Image key={preview.image} src={preview.image} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+            </div>
+            <div>
+              <p className="text-sm font-medium text-signal">{film.kind === "real" ? (isEs ? "Caso real" : "Real case") : (isEs ? "Flujo de ejemplo con datos de muestra" : "Example flow with sample data")}</p>
+              <h3 className="mt-3 max-w-[21ch] font-heading text-[clamp(1.65rem,3vw,3.2rem)] font-medium leading-[1.08] tracking-[-.04em]">{film.problem.headline[language]}</h3>
+              <p className="mt-3 max-w-[44ch] leading-relaxed text-muted-foreground">{film.result.headline[language]}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button type="button" aria-controls="use-case-walkthrough" aria-expanded={walkthrough}
+                  onClick={() => { if (walkthrough) player?.pause(); setWalkthrough(!walkthrough); }}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <Play size={15} aria-hidden />{walkthrough ? (isEs ? "Cerrar recorrido" : "Close walkthrough") : (isEs ? "Ver el recorrido" : "See the walkthrough")}
+                </button>
+                {film.caseSlug && caseTitle && <Link href={localePath(language, `/casos-de-exito/${film.caseSlug}`)} className="inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4 hover:text-signal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  {isEs ? `Ver el caso ${caseTitle}` : `See the ${caseTitle} case`}<ArrowUpRight size={15} aria-hidden />
+                </Link>}
+              </div>
+            </div>
+          </div>}
+
+          <div id="use-case-walkthrough" hidden={!walkthrough} className="mx-auto mt-6" style={{ maxWidth: "min(100%, calc((100svh - 230px) * 16 / 9))" }}>
+          {walkthrough && <>
           <FilmStage
             source={source}
             format={format}
@@ -290,16 +285,16 @@ export function UseCaseFilmRoom({ only, showHeader = true, allHref }: { only?: s
                 </li>
               ))}
             </ol>
-            {film.caseSlug && caseTitle ? (
+            {!featured && film.caseSlug && caseTitle ? (
               <Link href={localePath(language, `/casos-de-exito/${film.caseSlug}`)} className="inline-flex min-h-10 shrink-0 items-center gap-2 text-sm text-foreground hover:text-signal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal">
                 {isEs ? `Ver el caso ${caseTitle}` : `See the ${caseTitle} case`}
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
-            ) : (
+            ) : film.kind === "example" && (
               <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-                <p className="font-mono text-[10px] uppercase tracking-[.14em] text-foreground/55 light:text-muted-foreground/85">
+                {!featured && <p className="font-mono text-[10px] uppercase tracking-[.14em] text-foreground/55 light:text-muted-foreground/85">
                   {isEs ? "Flujo de ejemplo con datos de muestra" : "Example flow with sample data"}
-                </p>
+                </p>}
                 {/* Un caso real que resuelve algo parecido, directo al capítulo de su film. */}
                 {film.seenIn?.map((seen) => {
                   const title = PROJECT_CASES.find((project) => project.slug === seen.slug)?.title[language];
@@ -312,6 +307,8 @@ export function UseCaseFilmRoom({ only, showHeader = true, allHref }: { only?: s
                 })}
               </div>
             )}
+          </div>
+          </>}
           </div>
         </div>
       </div>

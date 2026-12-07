@@ -27,4 +27,4 @@ export const USE_CASE_CROP: Record<string, { x: number; y: number; width: number
 };
 
 /** El panel de cada demo del Lab. */
-export const LAB_PREVIEW_SELECTOR = { tokens: "#estudio-tokens-diseno", inbox: "#bandeja-unificada" } as const;
+export const LAB_PREVIEW_SELECTOR = { tokens: "#estudio-identidad", inbox: "#bandeja-unificada" } as const;

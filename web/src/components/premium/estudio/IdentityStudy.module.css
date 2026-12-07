@@ -1,0 +1,65 @@
+.studio {
+  --rule: color-mix(in srgb, var(--color-foreground) 21%, transparent);
+  display: grid;
+  gap: .85rem;
+}
+
+.projects, .applications {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(.8rem, 4vw, 2.8rem);
+}
+
+.projects { border-bottom: 1px solid var(--rule); }
+.studio button {
+  min-height: 44px;
+  padding: .35rem 0;
+  text-align: left;
+  color: var(--color-muted-foreground);
+}
+.projects button {
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-heading);
+  font-size: clamp(1.16rem, 2.5vw, 2.25rem);
+  letter-spacing: -.035em;
+}
+.studio button:is(:hover, [aria-pressed="true"]) { color: var(--color-foreground); }
+.projects button[aria-pressed="true"] { border-color: var(--color-signal); }
+.applications button { font-size: .93rem; }
+.applications button[aria-pressed="true"] { text-decoration: underline; text-decoration-color: var(--color-signal); text-underline-offset: .4em; }
+
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.plate {
+  position: relative;
+  aspect-ratio: 8 / 5;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-card);
+  border: 1px solid var(--rule);
+  border-radius: .5rem;
+}
+.plate img { object-fit: contain; }
+.plate[data-portrait] img { padding-block: .75rem; }
+
+.note h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 3.2vw, 3.1rem);
+  line-height: 1.06;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.note p { max-width: 36ch; margin-top: .8rem; color: var(--color-muted-foreground); line-height: 1.62; }
+.note a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: .7rem; text-decoration: underline; text-underline-offset: .25em; }
+.note a:hover { color: var(--color-signal); }
+.studio :is(a, button):focus-visible { outline: 2px solid var(--color-ring); outline-offset: 4px; }
+
+@media (max-width: 860px) {
+  .spread { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .note p { max-width: 58ch; }
+  .plate[data-portrait] { aspect-ratio: 1; }
+}

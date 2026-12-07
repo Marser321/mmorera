@@ -9,37 +9,57 @@ import {
   type UseCaseFilmScript,
 } from "./filmTypes";
 
-/* ──────────────────────────────────────────────────────────────────────────
- * Film de apertura de /sistemas: "De herramientas sueltas a un sistema".
- * Se recorre con el scroll; cada beat dura 5 s de timeline.
- * ────────────────────────────────────────────────────────────────────────── */
-
+/** Escenas de la historia que abre /sistemas. */
 export const OPENING_BEAT_FRAMES = 5 * FILM_FPS;
+export const OPENING_FILM_SRC = "/portfolio/sistemas/recorrido/reserva.mp4";
 
-const openingBeat = (index: number, id: string, label: Localized, caption: Localized): OpeningBeat => ({
-  id,
-  label,
-  caption,
+type OpeningScene = OpeningBeat & {
+  image: string;
+  alt: Localized;
+  title: Localized;
+  time: string;
+  record: Localized;
+};
+
+const openingBeat = (index: number, scene: Omit<OpeningScene, "from" | "durationInFrames">): OpeningScene => ({
+  ...scene,
+  image: `/portfolio/sistemas/recorrido/${scene.image}.webp`,
   from: index * OPENING_BEAT_FRAMES,
   durationInFrames: OPENING_BEAT_FRAMES,
 });
 
-export const OPENING_BEATS: OpeningBeat[] = [
-  openingBeat(0, "noise", { es: "Hoy", en: "Today" }, {
-    es: "WhatsApp, formularios, Instagram, planillas y email. Cada herramienta trabaja sola.",
-    en: "WhatsApp, forms, Instagram, spreadsheets and email. Each tool works alone.",
+export const OPENING_BEATS = [
+  openingBeat(0, {
+    id: "noise", image: "01-entrada", time: "19:58",
+    label: { es: "Entra una consulta", en: "A message arrives" },
+    title: { es: "«¿Tienen hora para mañana?»", en: "“Any appointments tomorrow?”" },
+    alt: { es: "Un móvil descansa junto a una agenda de papel mientras recepción atiende a una persona.", en: "A phone sits beside a paper appointment book while reception helps another customer." },
+    caption: { es: "Quedan dos minutos para cerrar. Recepción está cambiando un turno en la agenda de papel y entra otro mensaje por WhatsApp.", en: "Two minutes before closing, reception is moving a booking in the paper diary when another message comes in on WhatsApp." },
+    record: { es: "WhatsApp · Consulta nueva", en: "WhatsApp · New enquiry" },
   }),
-  openingBeat(1, "gap", { es: "La grieta", en: "The gap" }, {
-    es: "El prospecto salta de una herramienta a otra y se pierde en el medio.",
-    en: "The prospect jumps from one tool to another and gets lost in between.",
+  openingBeat(1, {
+    id: "gap", image: "02-espera", time: "20:02",
+    label: { es: "Queda sin respuesta", en: "It goes unanswered" },
+    title: { es: "La agenda nunca se entera", en: "The diary never sees it" },
+    alt: { es: "El teléfono queda encendido junto a la agenda cerrada con el salón vacío.", en: "The phone stays lit beside the closed diary in the empty studio." },
+    caption: { es: "El local cierra. La consulta quedó en el teléfono, el hueco quedó en el papel y nadie tiene asignado responder.", en: "The shop closes. The enquiry stays on the phone, the opening stays on paper, and nobody is assigned to reply." },
+    record: { es: "Sin respuesta · Sin responsable", en: "Unanswered · No one assigned" },
   }),
-  openingBeat(2, "connect", { es: "Conexión", en: "Connection" }, {
-    es: "Cada herramienta pasa a ser un paso de un mismo flujo.",
-    en: "Each tool becomes a step in one flow.",
+  openingBeat(2, {
+    id: "connect", image: "03-conexion", time: "09:02",
+    label: { es: "Encuentra un turno", en: "It finds a slot" },
+    title: { es: "El mensaje ya tiene turno", en: "The message now has a booking" },
+    alt: { es: "Recepción consulta un mensaje en el teléfono junto a la agenda digital abierta.", en: "Reception checks a message on the phone beside the open digital calendar." },
+    caption: { es: "Cuando el chat y la agenda están conectados, el pedido queda en una ficha. Al abrir, recepción ve el contexto, encuentra el hueco y confirma las diez.", en: "With chat and bookings connected, the request is saved to one record. When reception opens, they see the context, find the opening, and confirm ten o’clock." },
+    record: { es: "Agenda · Turno confirmado a las 10:00", en: "Calendar · 10:00 appointment confirmed" },
   }),
-  openingBeat(3, "system", { es: "Sistema", en: "System" }, {
-    es: "Un flujo, cinco estados visibles. El equipo ve dónde está cada persona.",
-    en: "One flow, five visible states. The team sees where every person is.",
+  openingBeat(3, {
+    id: "system", image: "04-llegada", time: "10:00",
+    label: { es: "El equipo la recibe", en: "The team welcomes her" },
+    title: { es: "Cuando llega, ya saben qué necesita", en: "When she arrives, the team knows what she needs" },
+    alt: { es: "Una clienta entra al salón y la recepcionista la saluda desde el mostrador.", en: "A customer walks in and the receptionist greets her from behind the counter." },
+    caption: { es: "La clienta llega a las diez. El equipo ve quién la atiende y qué pidió desde el primer mensaje.", en: "The customer arrives at ten. The team can see who will see her and what she asked for in the first message." },
+    record: { es: "Recepción · Solicitud y turno en la misma ficha", en: "Reception · Request and appointment on one record" },
   }),
 ];
 

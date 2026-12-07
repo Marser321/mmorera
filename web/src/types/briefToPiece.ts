@@ -4,18 +4,33 @@ import type { LocalizedText } from "./site";
 export type BriefToPieceStageId = "brief" | "guion" | "arte" | "revision" | "final";
 export type BriefToPieceWho = "ia" | "persona" | "herramienta";
 
+export interface BriefToPieceVideo {
+  src: string;
+  poster: string;
+  duration: number;
+  label: LocalizedText;
+  format?: "landscape";
+  aspectRatio?: number;
+}
+
 export interface BriefToPieceStage {
   stage: BriefToPieceStageId;
   who: BriefToPieceWho;
   label: LocalizedText;
   summary: LocalizedText;
-  image: { src: string; alt: LocalizedText };
+  headline?: LocalizedText;
+  beats?: { time: string; action: LocalizedText }[];
+  image: { src: string; alt: LocalizedText; width?: number; height?: number };
+  video?: BriefToPieceVideo;
 }
 
 export interface BriefToPieceItem {
   slug: string;
   title: LocalizedText;
   cover?: string;
+  ambient?: string;
+  category?: LocalizedText;
+  reel?: BriefToPieceVideo & { description: LocalizedText };
   stages: BriefToPieceStage[];
 }
 
@@ -24,12 +39,13 @@ export type BriefToPieceData = BriefToPieceItem[];
 /** Una pieza de la galería «Video y contenido con IA» (T09): datos en src/data/videoGallery.ts. */
 export interface VideoGalleryEntry {
   slug: string;
+  group: "fabrica" | "te-cargo" | "sobremesa" | "gimnasios" | "clinicas";
   title: LocalizedText;
-  /** Un archivo, o uno por idioma cuando la pieza lleva texto en pantalla. */
   src: string | LocalizedText;
   poster: string | LocalizedText;
-  /** Versión horizontal (16:9) para pantallas anchas; `src` es la vertical. */
-  landscape?: { src: string | LocalizedText; poster: string | LocalizedText };
+  format?: "portrait" | "landscape";
+  captions?: string;
+  landscape?: { src: string | LocalizedText; poster: string | LocalizedText; duration?: number; captions?: string };
   /** Duración en segundos. */
   duration: number;
   tools: LocalizedText;
