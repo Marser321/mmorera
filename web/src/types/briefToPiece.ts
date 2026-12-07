@@ -9,6 +9,8 @@ export interface BriefToPieceStage {
   who: BriefToPieceWho;
   label: LocalizedText;
   summary: LocalizedText;
+  headline?: LocalizedText;
+  beats?: { time: string; action: LocalizedText }[];
   image: { src: string; alt: LocalizedText; width?: number; height?: number };
 }
 
@@ -18,7 +20,7 @@ export interface BriefToPieceItem {
   cover?: string;
   ambient?: string;
   category?: LocalizedText;
-  reel?: { src: string; poster: string; duration: number; label: LocalizedText; description: LocalizedText; credit?: LocalizedText };
+  reel?: { src: string; poster: string; duration: number; label: LocalizedText; description: LocalizedText; format?: "landscape" };
   stages: BriefToPieceStage[];
 }
 

@@ -143,6 +143,12 @@
   gap: clamp(1.35rem, 6.5vw, 7rem);
   padding-top: clamp(1.3rem, 3.5vw, 3.2rem);
 }
+.brief-to-piece-panel[data-cinematic] {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr);
+  gap: clamp(1rem, 3.8vw, 4.5rem);
+}
+.brief-to-piece-panel[data-cinematic] h4 { font-size: clamp(2rem, 4vw, 4.2rem); }
+.brief-to-piece-panel[data-cinematic] .brief-to-piece-summary { margin-top: .85rem; }
 .brief-to-piece-story, .brief-to-piece-artwork {
   border: 1px solid rgb(245 242 235 / .35);
   border-radius: 1rem;
@@ -154,7 +160,20 @@
 .brief-to-piece-panel h4 { max-width: 15ch; font-size: clamp(2.1rem, 4.5vw, 4.8rem); }
 .brief-to-piece-panel .brief-to-piece-credit { margin-top: 1.1rem; color: #baf1c8; font-size: .87rem; font-weight: 650; }
 .brief-to-piece-summary { max-width: 42ch; margin-top: .45rem; color: #f5f2eb; line-height: 1.6; }
-.brief-to-piece-attribution { max-width: 48ch; margin-top: .85rem; color: #e3e3d8; font-size: .76rem; line-height: 1.45; }
+.brief-to-piece-beats {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .86rem;
+}
+.brief-to-piece-beats li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: .43rem;
+  border-top: 1px solid rgb(245 242 235 / .28);
+}
+.brief-to-piece-beats li span { font-variant-numeric: tabular-nums; color: #baf1c8; }
 .brief-to-piece-navigation { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.25rem; }
 
 .brief-to-piece-navigation button, .brief-to-piece-watch {
@@ -182,6 +201,7 @@
   background: linear-gradient(140deg, rgb(223 232 224 / .18), rgb(17 21 19 / .8) 55%);
 }
 .brief-to-piece-artwork[data-tall] { width: min(100%, 19.5rem); }
+.brief-to-piece-panel[data-cinematic] .brief-to-piece-artwork { width: 100%; }
 .brief-to-piece-preview {
   position: relative;
   width: 100%;
@@ -191,6 +211,7 @@
 }
 .brief-to-piece-preview :is(img, video) { display: block; width: 100%; height: auto; border-radius: inherit; }
 .brief-to-piece-preview video { aspect-ratio: 9 / 16; object-fit: contain; }
+.brief-to-piece-preview video[data-format="landscape"] { aspect-ratio: 16 / 9; }
 .brief-to-piece-open-artwork {
   position: absolute;
   right: .5rem;
@@ -216,7 +237,7 @@
 }
 
 @media (max-width: 767px) {
-  .brief-to-piece-panel { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .brief-to-piece-panel, .brief-to-piece-panel[data-cinematic] { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
   .brief-to-piece-panel h4 { max-width: 20ch; }
   .brief-to-piece-cover { object-position: 56% center; }
   .brief-to-piece-scrim { background: linear-gradient(180deg, rgb(9 12 10 / .56), transparent 33%, rgb(9 12 10 / .32)); }

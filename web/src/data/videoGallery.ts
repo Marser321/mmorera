@@ -31,7 +31,8 @@ const studioReels = BRIEF_TO_PIECE.map(({ slug, title, reel }): VideoGalleryEntr
   src: reel.src,
   duration: reel.duration,
   tools: reel.description,
-  label: reel.credit ? t(`${reel.label.es}. ${reel.credit.es}`, `${reel.label.en}. ${reel.credit.en}`) : reel.label,
+  label: reel.label,
+  format: reel.format,
 }));
 
 /**
