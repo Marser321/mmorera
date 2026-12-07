@@ -102,13 +102,19 @@ export const studioProducts: StudioProduct[] = [
     decisions: [t("Una app del socio, una del entrenador y un panel de recepción para el mismo gimnasio.", "A member app, a coach app and a reception desk for the same gym."), t("El mapa de la rutina muestra en el cuerpo las zonas que trabaja cada ejercicio. El socio puede seguir su entreno desde el teléfono.", "The workout map shows the areas each exercise targets on a body model. Members can follow the session on a phone.")],
     result: t("Un gimnasio de muestra que se puede recorrer desde los tres roles.", "An example gym you can explore from all three perspectives."),
     stack: [], evidence: [t("Simulador abierto y rutina de ejemplo en 3D.", "Public simulator and sample 3D routine.")],
-    media: [image("/demos/gimnasios/web.webp", "Una deportista entrenando en la web del gimnasio", "An athlete training on the gym website")],
+    media: [image("/portfolio/gimnasio-premium/comunidad.webp", "Dos socios conversan entre series en el gimnasio", "Two members talk between sets at the gym")],
     accent: "#986A41", liveUrl: "https://premium.smorera.tech/", status: "featured",
     showcase: {
       sector: t("Gimnasios y estudios", "Gyms and studios"), demo: url("/demos/gimnasios"),
       landing: { href: "https://premium.smorera.tech/?demo=%7B%22n%22%3A%22Atelier%22%2C%22m%22%3A%22A%22%2C%22a%22%3A%22nogal%22%2C%22r%22%3A%22gimnasio%22%7D&desde=mmorera", label: t("Ver la web del gimnasio", "Visit the gym website") },
-      preview: { mp4: "/portfolio/gimnasio-premium/recorrido.mp4", poster: "/portfolio/gimnasio-premium/recorrido.webp" }, shareImage: "/portfolio/gimnasio-premium/share.jpg",
-      film: { mp4: "/demos/gimnasios/film.mp4", subtitles: t("/portfolio/gimnasio-premium/es.vtt", "/portfolio/gimnasio-premium/en.vtt"), caption: t("Una mañana en el gimnasio desde la llegada de la socia.", "A morning at the gym, starting with the member’s arrival.") },
+      preview: { mp4: "/portfolio/gimnasio-premium/comunidad.mp4", poster: "/portfolio/gimnasio-premium/comunidad.webp" },
+      shareImage: "/portfolio/gimnasio-premium/comunidad-social.jpg",
+      film: {
+        mp4: "/portfolio/gimnasio-premium/quedate.mp4",
+        poster: "/portfolio/gimnasio-premium/comunidad.webp",
+        subtitles: t("/portfolio/gimnasio-premium/quedate-es.vtt", "/portfolio/gimnasio-premium/quedate-en.vtt"),
+        caption: t("Quedate un rato más. De un saludo entre series a la última charla cuando cae la noche.", "Stay a little longer. From a greeting between sets to one last conversation at dusk."),
+      },
       scenes: [
         { title: t("Llegar al gimnasio", "Arrive at the gym"), description: t("El socio reserva su sesión y lleva su pase de entrada en el teléfono.", "Members book a session and carry their entry pass on their phone."), image: "/demos/gimnasios/socio.webp", alt: t("App del socio del gimnasio", "Gym member app") },
         { title: t("Seguir la rutina", "Follow a routine"), description: t("El entrenador arma la sesión. El socio puede abrir cada ejercicio y ver en 3D qué músculos trabaja.", "Coaches build the session. Members can open each exercise and see the muscles involved in 3D."), image: "/portfolio/gimnasio-premium/rutina.webp", alt: t("Demostración en 3D de un ejercicio de gimnasio", "3D exercise demonstration") },

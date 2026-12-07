@@ -81,15 +81,16 @@ export const productEditions: Record<string, ProductEdition> = {
     ],
   },
   "gimnasio-premium":{
-    line:t("Una casa para entrenar en privado.", "A private place to train."),
-    hero:"/portfolio/gimnasio-premium/sala.webp",heroAlt:t("Una deportista prepara una repetición en la sala del gimnasio.","An athlete prepares for a repetition on the gym floor."),
+    line: t("Entrená en buena compañía.", "Train in good company."),
+    hero: "/portfolio/gimnasio-premium/comunidad.webp",
+    heroAlt: t("Dos socios conversan entre series en la sala del gimnasio.", "Two members talk between sets on the gym floor."),
     collection:{
       title:t("Una sesión, tres miradas.", "One session, three perspectives."),
       description:t("El pase de la socia, las indicaciones del entrenador y el turno de recepción comparten la misma sesión. Podés cambiar de rol en la demo.", "The member’s pass, the coach’s instructions and the front desk booking refer to the same session. Switch roles in the demo."),
       items:[
-        {label:t("El socio","The member"),href:gym("/app"),image:"/portfolio/gimnasio-premium/sala.webp",alt:t("Entrenamiento en la sala privada","Training in the private studio")},
-        {label:t("El entrenador","The coach"),href:gym("/entrenador"),image:"/portfolio/gimnasio-premium/equipo.webp",alt:t("Dos personas en la sala después de entrenar","Two people in the studio after training")},
-        {label:t("La recepción","Reception"),href:gym("/panel"),image:"/portfolio/gimnasio-premium/noche.webp",alt:t("Una socia descansa al terminar su sesión","A member rests after the session")},
+        { label: t("El socio", "The member"), href: gym("/app"), image: "/portfolio/gimnasio-premium/portada-socio.webp", alt: t("Pase de la socia en el teléfono", "The member’s entry pass on her phone") },
+        { label: t("El entrenador", "The coach"), href: gym("/entrenador"), image: "/portfolio/gimnasio-premium/portada-entrenador.webp", alt: t("Agenda y sesiones en la vista del entrenador", "Schedule and workouts in the coach’s view") },
+        { label: t("La recepción", "Reception"), href: gym("/panel"), image: "/portfolio/gimnasio-premium/portada-recepcion.webp", alt: t("Panel de recepción sobre la sala al anochecer", "Reception dashboard over the gym floor at dusk") },
       ],
     },
     story:t("Desde la entrada hasta la última serie.", "From check-in to the last set."),

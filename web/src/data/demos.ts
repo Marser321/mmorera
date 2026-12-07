@@ -106,8 +106,8 @@ export const RUBROS: Record<RubroId, RubroDemo> = {
         titulo: "La web del negocio",
         linea: "La cara pública, con el mismo cuidado que la app.",
         destino: { tipo: "sitio", ruta: "/" },
-        poster: `${MEDIOS}/web.webp`,
-        clip: `${MEDIOS}/web.mp4`,
+        poster: "/portfolio/gimnasio-premium/comunidad.webp",
+        clip: "/portfolio/gimnasio-premium/comunidad.mp4",
       },
     ],
     paraSocios: {
