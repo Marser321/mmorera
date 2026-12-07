@@ -20,8 +20,8 @@ type PuertaDemo = { href: string; etiqueta: string; puerta: string; previa?: boo
 const PUERTAS: PuertaDemo[] = [
   ...RUBRO_IDS.map((id): PuertaDemo => ({
     href: `/demos/${id}`, etiqueta: RUBROS[id].etiqueta, puerta: RUBROS[id].puerta, previa: RUBROS[id].estado === "previa",
-    poster: id === "gimnasios" ? "/demos/gimnasios/panel.webp" : "/demos/gimnasios/entrenador.webp",
-    clip: id === "gimnasios" ? "/demos/gimnasios/adelanto.mp4" : "/demos/gimnasios/entrenador.mp4",
+    poster: id === "gimnasios" ? "/portfolio/gimnasio-premium/comunidad.webp" : "/demos/gimnasios/entrenador.webp",
+    clip: id === "gimnasios" ? "/portfolio/gimnasio-premium/comunidad.mp4" : "/demos/gimnasios/entrenador.mp4",
   })),
 ];
 
