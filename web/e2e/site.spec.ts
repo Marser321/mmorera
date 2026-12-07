@@ -128,7 +128,24 @@ test("el enlace Ver proyectos lleva al trabajo seleccionado con teclado", async 
   await expect(page.locator("#proyectos h2")).toBeInViewport();
 });
 
-test("el video de la lista sigue el puntero, cambia de proyecto y responde al foco", async ({ page }) => {
+test("en la portada el scroll y la lista mueven un mismo escenario", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const showcase = page.locator("[data-project-showcase]");
+  await expect(showcase).toBeAttached();
+  const card = (slug: string) => showcase.locator(`[data-showcase-card="${slug}"]`);
+  await showcase.evaluate(el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: "instant" }));
+  await expect(card("sobremesa")).toHaveAttribute("data-active", "true");
+  await showcase.evaluate(el => window.scrollBy({ top: (el.getBoundingClientRect().height - innerHeight) / 3, behavior: "instant" }));
+  await expect(card("oficio")).toHaveAttribute("data-active", "true");
+  await showcase.locator('[data-project-rail] a[href="/casos-de-exito/te-cargo"]').hover();
+  await expect(card("te-cargo")).toHaveAttribute("data-active", "true");
+  await expect.poll(() => card("te-cargo").locator("video").evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBeTruthy();
+  await expect(showcase.locator("video")).toHaveCount(1);
+});
+
+test("en una ventana baja el video de la lista sigue el puntero y responde al foco", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 600 });
   await page.goto("/");
   const rail = page.locator("[data-project-rail]");
   for (const slug of ["oficio", "te-cargo"]) {
