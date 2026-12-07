@@ -13,7 +13,7 @@ import { getServiceHeroFilm } from "@/data/serviceHeroFilms";
 import { getDoorFilm } from "@/data/doorFilms";
 import { SERVICE_SOLUTIONS } from "@/data/solutionsData";
 import { BRIEF_TO_PIECE } from "@/data/briefToPiece";
-import { VIDEO_GALLERY, VIDEO_GROUPS, galleryMedia } from "@/data/videoGallery";
+import { VIDEO_GALLERY, VIDEO_GROUPS, VIDEO_GROUP_COVERS, galleryMedia } from "@/data/videoGallery";
 import { RECORRIDOS_PAGE, RECORRIDOS_PATH } from "@/data/recorridos";
 
 /** m:ss, como en un reproductor. */
@@ -24,7 +24,7 @@ export function FabricasDocument({ language }: { language: "es" | "en" }) {
   const videos: VideoGalleryItem[] = VIDEO_GALLERY.map((item) => ({
     slug: item.slug,
     title: item.title,
-    group: { id: item.group, label: VIDEO_GROUPS[item.group] },
+    group: { id: item.group, label: VIDEO_GROUPS[item.group], cover: VIDEO_GROUP_COVERS[item.group] },
     poster: { src: galleryMedia(item.poster, language), alt: item.title },
     src: galleryMedia(item.src, language),
     format: item.format,
@@ -45,7 +45,7 @@ export function FabricasDocument({ language }: { language: "es" | "en" }) {
   });
   return <ServicePage content={content} language={language} heroFilm={getServiceHeroFilm("fabricas", language)} howItWorks={<>
     <StudioScreenings inFactory />
-    <BriefToPiece pieces={BRIEF_TO_PIECE} language={language} label={content.howItWorks?.title?.[language]} />
+    <BriefToPiece pieces={BRIEF_TO_PIECE} language={language} />
     <VideoGallery videos={videos} language={language} />
     <ServiceFilms films={serviceFilms} language={language} />
     <StyleShowcase language={language} />

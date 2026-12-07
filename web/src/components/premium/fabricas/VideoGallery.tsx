@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Play } from "lucide-react";
 import type { LocalizedText } from "@/types/site";
 import { useResolvedMediaQuery } from "@/hooks/useMediaQuery";
 
@@ -13,7 +13,7 @@ type Media = { src: string; poster: string; duration: string; captions?: string 
 export interface VideoGalleryItem {
   slug: string;
   title: LocalizedText;
-  group?: { id: string; label: LocalizedText };
+  group?: { id: string; label: LocalizedText; cover?: string };
   poster: { src: string; alt: LocalizedText };
   src: string;
   duration: string;
@@ -26,24 +26,24 @@ export interface VideoGalleryItem {
 
 const copy = {
   es: {
-    title: "Piezas hechas con este sistema", projects: "Elegir un proyecto", pieces: "Videos del proyecto",
-    format: "Formato del video", portrait: "Vertical", landscape: "Horizontal", watch: "Ver el video",
+    title: "Piezas hechas con este sistema", projects: "Elegí un proyecto", pieces: "Videos del proyecto",
+    play: "Reproducir", clips: "videos", clip: "video", format: "Formato del video", portrait: "Vertical", landscape: "Horizontal", watch: "Ver el video",
     previous: "Video anterior", next: "Video siguiente", failed: "No se pudo reproducir en esta página.", open: "Abrir el video",
   },
   en: {
     title: "Pieces made with this system", projects: "Choose a project", pieces: "Project videos",
-    format: "Video format", portrait: "Portrait", landscape: "Landscape", watch: "Watch the video",
+    play: "Play", clips: "videos", clip: "video", format: "Video format", portrait: "Portrait", landscape: "Landscape", watch: "Watch the video",
     previous: "Previous video", next: "Next video", failed: "The video could not play here.", open: "Open the video",
   },
 };
 
 function groupVideos(videos: VideoGalleryItem[]) {
-  const groups = new Map<string, { id: string; label?: LocalizedText; videos: VideoGalleryItem[] }>();
+  const groups = new Map<string, { id: string; label?: LocalizedText; cover?: string; videos: VideoGalleryItem[] }>();
   for (const item of videos) {
     const id = item.group?.id ?? "all";
     const group = groups.get(id);
     if (group) group.videos.push(item);
-    else groups.set(id, { id, label: item.group?.label, videos: [item] });
+    else groups.set(id, { id, label: item.group?.label, cover: item.group?.cover, videos: [item] });
   }
   return Array.from(groups.values());
 }
@@ -98,11 +98,27 @@ export function VideoGallery({ videos, language, demo = false }: { videos: Video
 
   return (
     <section data-video-gallery aria-labelledby={`${id}-title`} className="video-gallery">
-      <h2 id={`${id}-title`}>{c.title}</h2>
+      <header className="video-gallery-heading">
+        <h2 id={`${id}-title`}>{c.title}</h2>
+        {groups.length > 1 && <p>{c.projects}</p>}
+      </header>
       {groups.length > 1 && <div role="group" aria-label={c.projects} className="video-gallery-groups">
-        {groups.map((entry, index) => <button key={entry.id} type="button" aria-pressed={selection.group === index} onClick={() => choose(index, 0)}>{entry.label?.[language]}</button>)}
+        {groups.map((entry, index) => {
+          const first = entry.videos[0];
+          const cover = entry.cover ?? first.landscape?.poster ?? first.poster.src;
+          const active = selection.group === index;
+          return <button key={entry.id} type="button" aria-pressed={active} aria-controls={`${id}-player`}
+            onClick={() => { if (!active) choose(index, 0); }}>
+            <Image src={cover} alt="" fill sizes="(min-width: 768px) 20vw, 40vw" unoptimized={cover.startsWith("data:")} />
+            <span className="video-gallery-group-name">
+              <strong>{entry.label?.[language]}</strong>
+              <small>{entry.videos.length} {entry.videos.length === 1 ? c.clip : c.clips}</small>
+            </span>
+            <span className="video-gallery-group-icon" aria-hidden="true">{active ? <Check size={14} /> : <ArrowRight size={14} />}</span>
+          </button>;
+        })}
       </div>}
-      <div className="video-gallery-spread">
+      <div className="video-gallery-spread" id={`${id}-player`}>
         <div className="video-gallery-stage" data-gallery-format={media.format} data-playing={playing || undefined}
           onPointerDown={event => { if (!playing && event.pointerType === "touch") gesture.current = { x: event.clientX, y: event.clientY }; }}
           onPointerUp={finishSwipe} onPointerCancel={() => { gesture.current = null; }}>
@@ -119,9 +135,17 @@ export function VideoGallery({ videos, language, demo = false }: { videos: Video
                   {media.captions && <track kind="captions" srcLang="es" label="Español" src={media.captions} />}
                 </video> : <Image src={source.poster} alt={active ? preview.poster.alt[language] : ""} fill sizes="(min-width: 1024px) 55vw, 90vw"
                   unoptimized={source.poster.startsWith("data:")} />}
+                {active && !playing && <button type="button" className="video-gallery-stage-play" aria-label={`${c.play} ${item.title[language]}`}
+                  onClick={() => { setFailed(false); setPlaying(true); }}><Play size={22} aria-hidden /></button>}
               </div>
             );
           })}
+          {group.videos.length > 1 && !playing && <>
+            <button type="button" className="video-gallery-edge video-gallery-edge-prev" aria-label={c.previous}
+              disabled={selection.film === 0} onClick={() => choose(selection.group, selection.film - 1)}><ArrowLeft size={18} aria-hidden /></button>
+            <button type="button" className="video-gallery-edge video-gallery-edge-next" aria-label={c.next}
+              disabled={selection.film === group.videos.length - 1} onClick={() => choose(selection.group, selection.film + 1)}><ArrowRight size={18} aria-hidden /></button>
+          </>}
         </div>
         <article className="video-gallery-details" aria-labelledby={`${id}-film`}>
           <div aria-live="polite">
@@ -139,14 +163,13 @@ export function VideoGallery({ videos, language, demo = false }: { videos: Video
           </button>
           {failed && <p role="status" className="video-gallery-note">{c.failed} <a href={media.src}>{c.open}</a></p>}
           {group.videos.length > 1 && <div className="video-gallery-others">
-            <div className="video-gallery-arrows">
-              <button type="button" aria-label={c.previous} disabled={selection.film === 0} onClick={() => choose(selection.group, selection.film - 1)}><ArrowLeft size={18} aria-hidden /></button>
+            <div className="video-gallery-others-heading">
+              <span>{c.pieces}</span>
               <span aria-live="polite">{selection.film + 1} / {group.videos.length}</span>
-              <button type="button" aria-label={c.next} disabled={selection.film === group.videos.length - 1} onClick={() => choose(selection.group, selection.film + 1)}><ArrowRight size={18} aria-hidden /></button>
             </div>
             <ul aria-label={c.pieces} className="video-gallery-list">
               {group.videos.map((entry, index) => <li key={entry.slug}><button type="button" aria-current={index === selection.film ? "true" : undefined}
-                onClick={() => choose(selection.group, index)}>{entry.title[language]}</button></li>)}
+                onClick={() => choose(selection.group, index)}>{entry.title[language]}{index === selection.film ? <Check size={15} aria-hidden /> : <ArrowRight size={15} aria-hidden />}</button></li>)}
             </ul>
           </div>}
         </article>

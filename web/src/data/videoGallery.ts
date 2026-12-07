@@ -1,5 +1,6 @@
 import type { LocalizedText } from "@/types/site";
 import type { VideoGalleryEntry } from "@/types/briefToPiece";
+import { BRIEF_TO_PIECE } from "./briefToPiece";
 
 const t = (es: string, en: string): LocalizedText => ({ es, en });
 
@@ -11,10 +12,27 @@ export const VIDEO_GROUPS: Record<VideoGalleryEntry["group"], LocalizedText> = {
   "te-cargo": t("Te Cargo", "Te Cargo"),
   sobremesa: t("Sobremesa", "Sobremesa"),
   gimnasios: t("Gimnasios", "Gyms"),
+  clinicas: t("Clínicas", "Clinics"),
+};
+
+export const VIDEO_GROUP_COVERS: Partial<Record<VideoGalleryEntry["group"], string>> = {
+  "te-cargo": "/portfolio/te-cargo/poster.webp",
+  ...Object.fromEntries(BRIEF_TO_PIECE.map(({ slug, cover }) => [slug, cover])),
 };
 
 const newMedia = "/portfolio/video-ia/nuevas";
 const mesa = "/portfolio/sobremesa";
+
+const studioReels = BRIEF_TO_PIECE.map(({ slug, title, reel }): VideoGalleryEntry => ({
+  slug: `${slug}-reel`,
+  group: slug,
+  title,
+  poster: reel.poster,
+  src: reel.src,
+  duration: reel.duration,
+  tools: reel.description,
+  label: reel.credit ? t(`${reel.label.es}. ${reel.credit.es}`, `${reel.label.en}. ${reel.credit.en}`) : reel.label,
+}));
 
 /**
  * Galería «Piezas hechas con este sistema» de /fabricas (T09): piezas sin voseo ni
@@ -110,6 +128,7 @@ export const VIDEO_GALLERY: VideoGalleryEntry[] = [
     tools: t("El recorrido del anfitrión para poner su cargador a disposición.", "The host’s process for making a charger available."),
     label: t("Tutorial con narración", "Tutorial narrated in Spanish"),
   },
+  ...studioReels,
   {
     slug: "sobremesa-cada-local",
     group: "sobremesa",

@@ -9,13 +9,16 @@ export interface BriefToPieceStage {
   who: BriefToPieceWho;
   label: LocalizedText;
   summary: LocalizedText;
-  image: { src: string; alt: LocalizedText };
+  image: { src: string; alt: LocalizedText; width?: number; height?: number };
 }
 
 export interface BriefToPieceItem {
   slug: string;
   title: LocalizedText;
   cover?: string;
+  ambient?: string;
+  category?: LocalizedText;
+  reel?: { src: string; poster: string; duration: number; label: LocalizedText; description: LocalizedText; credit?: LocalizedText };
   stages: BriefToPieceStage[];
 }
 
@@ -24,7 +27,7 @@ export type BriefToPieceData = BriefToPieceItem[];
 /** Una pieza de la galería «Video y contenido con IA» (T09): datos en src/data/videoGallery.ts. */
 export interface VideoGalleryEntry {
   slug: string;
-  group: "fabrica" | "te-cargo" | "sobremesa" | "gimnasios";
+  group: "fabrica" | "te-cargo" | "sobremesa" | "gimnasios" | "clinicas";
   title: LocalizedText;
   src: string | LocalizedText;
   poster: string | LocalizedText;
