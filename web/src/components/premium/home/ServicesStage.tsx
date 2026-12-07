@@ -66,35 +66,37 @@ export function ServicesStage() {
             {paused ? (es ? "Reanudar las películas" : "Resume films") : (es ? "Pausar las películas" : "Pause films")}
           </button>}
         </div>
-        <ul className={styles.doors}>
-          {doors.map((door, i) => {
-            const media = door.film === "webs"
-              ? { poster: "/portfolio/sobremesa/puerta.webp", mp4: "/portfolio/sobremesa/puerta.mp4", webm: undefined, tone: "#78ADBA" }
-              : getFilmOfDoor(door.film, language);
-            const selected = active === i;
-            return <li key={door.id} data-door={door.id} data-active={selected || undefined} className={styles.door}
-              style={{ "--door-color": media.tone } as React.CSSProperties}
-              onPointerEnter={event => { if (event.pointerType === "mouse") open(i); }}>
-              <button type="button" className={styles.doorToggle} aria-expanded={selected} aria-controls={`prueba-${door.id}`} onFocus={() => open(i)} onClick={() => open(i)}>
-                <span>{door.title[language]}</span><ArrowUpRight size={18} />
-              </button>
-              <div className={styles.doorImage} aria-hidden="true">
-                <Image src={media.poster} alt="" fill sizes="(min-width: 900px) 44vw, 91vw" />
-                {selected && visible && !reduced && !saving && <video ref={videoRef} key={media.mp4} muted playsInline loop preload="none" poster={media.poster}>
-                  {media.webm && <source src={media.webm} type='video/webm; codecs="av01.0.05M.08"' />}
-                  <source src={media.mp4} type="video/mp4" />
-                </video>}
+      </div>
+      <ul className={styles.doors}>
+        {doors.map((door, i) => {
+          const media = door.film === "webs"
+            ? { poster: "/portfolio/sobremesa/fuegos.webp", mp4: "/portfolio/sobremesa/fuegos.mp4", webm: undefined, tone: "#78ADBA" }
+            : getFilmOfDoor(door.film, language);
+          const selected = active === i;
+          return <li key={door.id} data-door={door.id} data-active={selected || undefined} className={styles.door}
+            style={{ "--door-color": media.tone } as React.CSSProperties}
+            onPointerEnter={event => { if (event.pointerType === "mouse") open(i); }}>
+            <button type="button" className={styles.doorToggle} aria-expanded={selected} aria-controls={`prueba-${door.id}`} onFocus={() => open(i)} onClick={() => open(i)}>
+              <span>{door.title[language]}</span><ArrowUpRight size={18} />
+            </button>
+            <div className={styles.doorImage} aria-hidden="true">
+              <Image src={media.poster} alt="" fill sizes="(min-width: 900px) 56vw, 100vw" />
+              {selected && visible && !reduced && !saving && <video ref={videoRef} key={media.mp4} muted playsInline loop preload="none" poster={media.poster}>
+                {media.webm && <source src={media.webm} type='video/webm; codecs="av01.0.05M.08"' />}
+                <source src={media.mp4} type="video/mp4" />
+              </video>}
+            </div>
+            <div className={styles.doorDetail} hidden={!selected} id={`prueba-${door.id}`}>
+              <p>{door.body[language]}</p>
+              <div>
+                <Link href={localePath(language, door.href)}>{es ? "Ver el servicio" : "Explore the service"}<ArrowUpRight size={14} /></Link>
+                {door.example && <Link href={localePath(language, door.proof)} data-door-case={door.proof.split("/").pop()}>{door.example}<ArrowUpRight size={14} /></Link>}
               </div>
-              <div className={styles.doorDetail} hidden={!selected} id={`prueba-${door.id}`}>
-                <p>{door.body[language]}</p>
-                <div>
-                  <Link href={localePath(language, door.href)}>{es ? "Ver el servicio" : "Explore the service"}<ArrowUpRight size={14} /></Link>
-                  {door.example && <Link href={localePath(language, door.proof)} data-door-case={door.proof.split("/").pop()}>{door.example}<ArrowUpRight size={14} /></Link>}
-                </div>
-              </div>
-            </li>;
-          })}
-        </ul>
+            </div>
+          </li>;
+        })}
+      </ul>
+      <div className={styles.sectionInner}>
         <Link className={styles.textAction} href={localePath(language, "/capacidades")} data-explore-door="capacidades">{es ? "Explorar las capacidades del estudio" : "Explore the studio’s capabilities"}<ArrowUpRight size={16} /></Link>
       </div>
     </section>

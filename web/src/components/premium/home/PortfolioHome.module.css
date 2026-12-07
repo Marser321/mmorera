@@ -195,26 +195,27 @@
 }
 
 .serviceDoors { background: var(--color-background); border-top: 1px solid var(--color-border); padding: clamp(3rem,6.8vw,7rem) 0; }
-.doors { list-style: none; display: flex; gap: clamp(.4rem,1vw,1.15rem); margin: 0 0 1rem; padding: 0; }
-.door { position: relative; isolation: isolate; min-width: 0; flex: 1 1 0; display: flex; flex-direction: column; min-height: clamp(22rem,32vw,33rem); overflow: hidden; border-radius: .8rem; background: #111210; color: #f4eee5; border: 1px solid #464743; transition: flex-grow .65s cubic-bezier(.2,.82,.25,1), border-color .4s; }
-.door[data-active] { flex-grow: 3.2; border-color: var(--door-color); }
-.doorToggle { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 44px; width: 100%; padding: 1.1rem 1rem; text-align: left; font-size: clamp(1rem,1.65vw,1.65rem); font-weight: 560; line-height: 1.05; }
+.doors { list-style: none; display: flex; gap: 2px; width: 100%; margin: 0 0 1rem; padding: 0; }
+.door { position: relative; isolation: isolate; min-width: 0; flex: 1 1 0; display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(30rem,78svh,52rem); overflow: hidden; background: #111210; color: #f4eee5; transition: flex-grow .65s cubic-bezier(.2,.82,.25,1); }
+.door[data-active] { flex-grow: 3.2; }
+.doorToggle { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 44px; width: 100%; padding: clamp(1.1rem,2.2vw,2.2rem); text-align: left; font-size: clamp(1rem,2.4vw,2.6rem); font-weight: 560; line-height: 1.05; letter-spacing: -.03em; }
 .doorToggle svg { flex-shrink: 0; }
-.door:not([data-active]) .doorToggle { font-size: clamp(1rem,1.2vw,1.25rem); }
-.doorImage { flex: 1; position: relative; min-height: 0; }
-.doorImage img, .doorImage video { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: contain; }
-.door:not([data-active]) .doorImage img { object-fit: cover; opacity: .8; }
-.doorDetail { padding: .9rem 1rem 1rem; }
+.door:not([data-active]) .doorToggle { font-size: clamp(1rem,1.3vw,1.35rem); letter-spacing: normal; padding-inline: clamp(.9rem,1.4vw,1.4rem); }
+.doorImage { position: absolute; inset: 0; z-index: -1; transition: filter .5s; }
+.doorImage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(8 9 8 / .74), rgb(8 9 8 / 0) 30%, rgb(8 9 8 / 0) 52%, rgb(8 9 8 / .88)); }
+.doorImage img, .doorImage video { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; }
+.door:not([data-active]) .doorImage { filter: brightness(.55) saturate(.8); }
+.doorDetail { padding: clamp(1rem,2.2vw,2.2rem); max-width: 40rem; }
 .doorDetail p { font-size: 1.04rem; line-height: 1.43; color: #ece7dd; }
 .doorDetail > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.3rem; }
 .doorDetail a { display: inline-flex; min-height: 44px; align-items: center; gap: .4rem; font-size: .9rem; color: #f1ebda; text-decoration: underline; text-underline-offset: .3rem; }
 @media (max-width: 899px) {
-  .doors { display: grid; gap: .7rem; }
-  .door { min-height: 0; }
-  .doorToggle { padding-inline: 1rem; height: 3.35rem; font-size: 1.15rem; }
-  .door:not([data-active]) .doorToggle { font-size: 1.12rem; }
+  .doors { display: grid; gap: 2px; }
+  .door { min-height: 0; justify-content: flex-start; }
+  .doorToggle, .door:not([data-active]) .doorToggle { min-height: 3.35rem; padding: .8rem 1.25rem; font-size: 1.15rem; letter-spacing: normal; }
   .doorImage { display: none; }
-  .door[data-active] .doorImage { display: block; flex: none; width: 100%; aspect-ratio: 16/9; }
+  .door[data-active] .doorImage { display: block; position: relative; inset: auto; z-index: 0; flex: none; width: 100%; aspect-ratio: 4/3; }
+  .doorImage::after { display: none; }
   .doorDetail { padding-top: .75rem; }
 }
 @media (prefers-reduced-motion: reduce) { .door { transition: none; } }

@@ -19,6 +19,6 @@ describe("escenario de cine y partículas", () => {
       for (const language of ["es", "en"] as const) assert.ok(title[language] && chapter.line[language]);
       for (const src of [reel.mp4, reel.poster]) assert.ok(existsSync(path.join(process.cwd(), "public", src)), src);
     }
-    assert.equal(heroProject(HERO_CHAPTERS[0]).reel.mp4, "/portfolio/sobremesa/teaser.mp4");
+    assert.equal(heroProject(HERO_CHAPTERS[0]).reel.mp4, "/portfolio/sobremesa/mesas.mp4");
   });
 });

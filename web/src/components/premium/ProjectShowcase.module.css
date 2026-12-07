@@ -2,7 +2,7 @@
 .stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: minmax(0,1fr) auto; grid-template-columns: minmax(0,1fr); gap: clamp(1rem,2.5svh,2rem); padding: clamp(1rem,3svh,2.5rem) 0 clamp(5.5rem,10svh,7rem); }
 .reel { position: relative; overflow: clip; container-type: size; perspective: 1600px; }
 /* --offset: cuántos lugares está del centro. --distance: lo mismo, de 0 a 1. */
-.card { --width: min(68cqw, 100cqh * 16 / 9); position: absolute; left: 50%; top: 50%; width: var(--width); aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid color-mix(in srgb,var(--color-foreground) 14%,transparent); border-radius: .8rem; background: #131311; box-shadow: 0 30px 70px -34px #000c; transform: translate(calc(-50% + var(--offset) * 101%), -50%) scale(calc(1 - var(--distance) * .16)) rotateY(calc(var(--offset) * -16deg)); opacity: calc(1 - var(--distance) * .62); z-index: 1; }
+.card { --width: min(68cqw, 100cqh * 16 / 9); position: absolute; left: 50%; top: 50%; width: var(--width); aspect-ratio: 16 / 9; overflow: hidden; border-radius: .3rem; background: #131311; box-shadow: 0 30px 70px -34px #000c; transform: translate(calc(-50% + var(--offset) * 101%), -50%) scale(calc(1 - var(--distance) * .16)) rotateY(calc(var(--offset) * -16deg)); opacity: calc(1 - var(--distance) * .62); z-index: 1; }
 .card[data-active] { z-index: 2; }
 .card a { position: absolute; inset: 0; }
 .card img, .card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
