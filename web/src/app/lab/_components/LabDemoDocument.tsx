@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { localePath } from "@/config/site";
 import { LAB_PAGE, LAB_SLUGS } from "@/data/branchPages";
 import { BranchHeader } from "@/components/branches/BranchHeader";
+import { IdentityStudy } from "@/components/premium/estudio/IdentityStudy";
 import { InteractiveDesignTokenStudio } from "@/components/premium/estudio/InteractiveDesignTokenStudio";
 import { OmnichannelInboxSimulator } from "@/components/premium/systems/OmnichannelInboxSimulator";
 
@@ -23,7 +24,13 @@ export function LabDemoDocument({ demo, language }: { demo: LabDemo; language: "
       />
       {demo === "tokens" ? (
         <div className="mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12">
-          <InteractiveDesignTokenStudio showHeader={false} />
+          <IdentityStudy language={language} />
+          <details className="mt-12 border-y border-foreground/20">
+            <summary className="cursor-pointer py-4 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {language === "es" ? "Probar estilos y exportar código" : "Try styles and export code"}
+            </summary>
+            <InteractiveDesignTokenStudio showHeader={false} />
+          </details>
         </div>
       ) : (
         <OmnichannelInboxSimulator showHeader={false} />

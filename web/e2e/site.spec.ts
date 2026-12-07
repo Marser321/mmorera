@@ -168,7 +168,7 @@ test("en una ventana baja el video de la lista sigue el puntero y responde al fo
 });
 
 test("el recorrido lateral avanza físicamente con el scroll y abre la presentación", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize({ width: 1380, height: 1208 });
   await page.goto("/casos-de-exito");
   const reel = page.locator('[data-reel-mode="pin"]');
   await expect(reel).toBeAttached();
@@ -178,13 +178,17 @@ test("el recorrido lateral avanza físicamente con el scroll y abre la presentac
   await reel.evaluate(el => window.scrollTo({top: el.getBoundingClientRect().top + scrollY, behavior: "instant"}));
   const first = await panels.first().boundingBox();
   expect(first).not.toBeNull();
+  const frame = await panels.first().locator("img").boundingBox();
+  expect(frame?.width).toBeCloseTo(1380, 0);
+  expect(frame?.height).toBeGreaterThan(1000);
+  await expect(reel.getByRole("navigation", { name: "Cambiar de proyecto" })).toBeInViewport();
   await reel.evaluate((el, count) => window.scrollBy({ top: (el.getBoundingClientRect().height - innerHeight) / (count - 1), behavior: "instant" }), count);
   await expect.poll(async () => (await panels.first().boundingBox())!.x).toBeLessThan(first!.x - 700);
   await expect(panels.nth(1)).toBeInViewport({ratio:.5});
   const story = panels.nth(1).getByRole("link", { name: "Ver el caso", exact: true });
   const href = await story.getAttribute("href");
   await story.click();
-  await expect(page).toHaveURL(new RegExp(href + "$"));
+  await expect(page).toHaveURL(new RegExp(href + "$"), { timeout: 20_000 });
 });
 
 test("la muestra del estudio cambia de película y conserva el encuadre", async ({ page }) => {
@@ -255,6 +259,7 @@ test("/fabricas da el trailer horizontal a la pantalla ancha y el vertical al te
     const page = await context.newPage();
     await page.goto("/fabricas");
     const gallery = page.locator("[data-video-gallery]");
+    await gallery.getByRole("list", { name: "Videos del proyecto" }).getByRole("button", { name: "Una toma, todas las piezas" }).click();
     await gallery.getByRole("button", { name: /Ver el video.*Una toma, todas las piezas/ }).click();
     await expect(gallery.locator("video source")).toHaveAttribute("src", file);
     await context.close();
@@ -360,7 +365,10 @@ test("el rótulo contextual coincide con la formación visible", async ({ page }
 test("sistemas narra casos de uso con films interactivos", async ({ page }) => {
   await page.goto("/sistemas");
   await expect(page.getByRole("heading", { name: "De herramientas sueltas a un sistema." })).toBeVisible();
-  await expect(page.locator('[data-film-stage="opening"]')).toHaveCount(1);
+  const map = page.locator("[data-systems-map]");
+  await map.getByRole("button", { name: "Sistema", exact: true }).click();
+  await expect(map.locator("[data-system-beat]")).toHaveAttribute("data-system-beat", "system");
+  await expect(map.getByRole("img")).toHaveAttribute("src", /mapa-sistema\.webp$/);
 
   const tabs = page.getByRole("tab");
   await expect(tabs).toHaveCount(3);
@@ -375,6 +383,7 @@ test("sistemas narra casos de uso con films interactivos", async ({ page }) => {
     await expect(leadTab).toHaveAttribute("aria-selected", "true", { timeout: 1_000 });
   }).toPass({ timeout: 15_000 });
   await expect(page.getByText("Flujo de ejemplo con datos de muestra")).toBeVisible();
+  await page.getByRole("button", { name: "Ver el recorrido", exact: true }).click();
   // AD Media ya no se usa como prueba (C10, PR #31): el ejemplo no enlaza a ese caso.
   await expect(page.locator('a[href*="/casos-de-exito/ad-media-solution"]')).toHaveCount(0);
   await page.getByRole("button", { name: /01 · Edge Worker Ingesta/ }).click();

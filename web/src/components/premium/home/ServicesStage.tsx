@@ -15,7 +15,7 @@ const doors = [
   { id: "web-ecommerce", film: "webs", title: { es: "Webs que reservan", en: "Booking websites" }, body: { es: "De ver el menú a elegir una mesa, sin salir del sitio.", en: "From browsing the menu to booking a table, on one website." }, href: "/estudio", proof: "/casos-de-exito/sobremesa", example: "Sobremesa" },
   { id: "booking-payments", film: "agentes", title: { es: "Atención al cliente", en: "Customer support" }, body: { es: "Un asistente contesta la consulta y le pasa el contexto a quien la atiende.", en: "An assistant answers the question and briefs the person taking over." }, href: "/agentes", proof: "/agentes", example: "" },
   { id: "crm-automation", film: "sistemas", title: { es: "Reservas y cobros", en: "Bookings and payments" }, body: { es: "El equipo sigue cada reserva y sabe qué queda por cobrar.", en: "The team can follow each booking and see which payments are due." }, href: "/sistemas", proof: "/casos-de-exito/te-cargo", example: "Te Cargo" },
-  { id: "ai-software", film: "contenido", title: { es: "Cine y contenido", en: "Film and content" }, body: { es: "Una escena se convierte en un film para la web y piezas para redes.", en: "One scene becomes a website film and a series of social posts." }, href: "/fabricas", proof: "/casos-de-exito/vespera", example: "Vespera" },
+  { id: "ai-software", film: "contenido", title: { es: "Video y contenido", en: "Video and content" }, body: { es: "Una escena se convierte en un video para la web y piezas para redes.", en: "One scene becomes a website video and a series of social posts." }, href: "/fabricas", proof: "/casos-de-exito/vespera", example: "Vespera" },
 ] as const;
 
 export function ServicesStage() {

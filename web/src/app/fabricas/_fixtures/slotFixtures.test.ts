@@ -24,7 +24,7 @@ test("gallery renders posters and request buttons without mounting or preloading
     const html = renderToStaticMarkup(createElement(VideoGallery, { videos: VIDEO_GALLERY_FIXTURES, language, demo: true }));
     assert.doesNotMatch(html, /<video|<source|author-film-mobile\.mp4/);
     assert.equal((html.match(/<img /g) ?? []).length, 2);
-    assert.equal((html.match(/<button /g) ?? []).length, 2);
+    assert.equal((html.match(/class="video-gallery-watch"/g) ?? []).length, 1);
     assert.match(html, language === "es" ? /Ver el video · 0:14/ : /Watch the video · 0:14/);
     assert.match(html, /Demo/);
   }

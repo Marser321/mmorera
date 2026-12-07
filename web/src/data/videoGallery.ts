@@ -6,6 +6,16 @@ const t = (es: string, en: string): LocalizedText => ({ es, en });
 /** El archivo de una pieza en el idioma de la página. */
 export const galleryMedia = (value: string | LocalizedText, language: keyof LocalizedText) => (typeof value === "string" ? value : value[language]);
 
+export const VIDEO_GROUPS: Record<VideoGalleryEntry["group"], LocalizedText> = {
+  fabrica: t("Fábrica", "Content production"),
+  "te-cargo": t("Te Cargo", "Te Cargo"),
+  sobremesa: t("Sobremesa", "Sobremesa"),
+  gimnasios: t("Gimnasios", "Gyms"),
+};
+
+const newMedia = "/portfolio/video-ia/nuevas";
+const mesa = "/portfolio/sobremesa";
+
 /**
  * Galería «Piezas hechas con este sistema» de /fabricas (T09): piezas sin voseo ni
  * datos de clientes. Videos comprimidos a 720p en public/portfolio/video-ia/.
@@ -23,6 +33,7 @@ export const galleryMedia = (value: string | LocalizedText, language: keyof Loca
 export const VIDEO_GALLERY: VideoGalleryEntry[] = [
   {
     slug: "fabrica-una-toma",
+    group: "fabrica",
     title: t("Fábrica · una toma, todo tu contenido", "Fábrica · one take, all your content"),
     src: "/portfolio/video-ia/fabrica-una-toma.mp4",
     poster: "/portfolio/video-ia/fabrica-una-toma-poster.webp",
@@ -33,6 +44,7 @@ export const VIDEO_GALLERY: VideoGalleryEntry[] = [
   },
   {
     slug: "fabrica-trailer",
+    group: "fabrica",
     title: t("Una toma, todas las piezas", "One take, every piece"),
     src: t("/portfolio/video-ia/fabrica-trailer-es.mp4", "/portfolio/video-ia/fabrica-trailer-en.mp4"),
     poster: t("/portfolio/video-ia/fabrica-trailer-es-poster.webp", "/portfolio/video-ia/fabrica-trailer-en-poster.webp"),
@@ -45,7 +57,20 @@ export const VIDEO_GALLERY: VideoGalleryEntry[] = [
     label: t("Pieza propia · editada en código", "Own piece · edited in code"),
   },
   {
+    slug: "te-cargo-trailer",
+    group: "te-cargo",
+    title: t("Te Cargo · Tráiler de producto", "Te Cargo · Product trailer"),
+    src: `${newMedia}/te-cargo-trailer-v.mp4`,
+    poster: `${newMedia}/te-cargo-trailer-v.webp`,
+    captions: `${newMedia}/te-cargo-trailer-v.vtt`,
+    duration: 38,
+    landscape: { src: `${newMedia}/te-cargo-trailer-h.mp4`, poster: `${newMedia}/te-cargo-trailer-h.webp`, duration: 70, captions: `${newMedia}/te-cargo-trailer-h.vtt` },
+    tools: t("La red de carga, el directorio y los recorridos del conductor y del anfitrión.", "The charging network, directory, and driver and host journeys."),
+    label: t("Tráiler con narración", "Trailer narrated in Spanish"),
+  },
+  {
     slug: "te-cargo-por-dentro",
+    group: "te-cargo",
     title: t("te_Cargo, por dentro", "te_Cargo, inside"),
     src: "/portfolio/video-ia/te-cargo-por-dentro.mp4",
     poster: "/portfolio/video-ia/te-cargo-por-dentro-poster.webp",
@@ -56,6 +81,7 @@ export const VIDEO_GALLERY: VideoGalleryEntry[] = [
   },
   {
     slug: "te-cargo-inversores",
+    group: "te-cargo",
     title: t("te_Cargo, para inversores", "te_Cargo, for investors"),
     src: "/portfolio/video-ia/te-cargo-inversores.mp4",
     poster: "/portfolio/video-ia/te-cargo-inversores-poster.webp",
@@ -65,7 +91,73 @@ export const VIDEO_GALLERY: VideoGalleryEntry[] = [
     label: t("Film de producto · te_Cargo", "Product film · te_Cargo · narrated in Spanish"),
   },
   {
+    slug: "te-cargo-reservar",
+    group: "te-cargo",
+    title: t("Reservar un cargador", "Book a charger"),
+    src: `${newMedia}/te-cargo-reservar.mp4`,
+    poster: `${newMedia}/te-cargo-reservar.webp`,
+    duration: 62,
+    tools: t("Buscar un punto compatible, elegir el horario y confirmar la reserva.", "Find a compatible charge point, choose a time, and confirm the booking."),
+    label: t("Tutorial con narración", "Tutorial narrated in Spanish"),
+  },
+  {
+    slug: "te-cargo-publicar",
+    group: "te-cargo",
+    title: t("Publicar un punto de carga", "List a charge point"),
+    src: `${newMedia}/te-cargo-publicar.mp4`,
+    poster: `${newMedia}/te-cargo-publicar.webp`,
+    duration: 63,
+    tools: t("El recorrido del anfitrión para poner su cargador a disposición.", "The host’s process for making a charger available."),
+    label: t("Tutorial con narración", "Tutorial narrated in Spanish"),
+  },
+  {
+    slug: "sobremesa-cada-local",
+    group: "sobremesa",
+    title: t("Sobremesa · Cada local, su película", "Sobremesa · A film for every venue"),
+    src: `${mesa}/cada-local.mp4`,
+    poster: `${mesa}/cada-local.webp`,
+    duration: 25,
+    tools: t("Once conceptos de restaurante con su propia carta, ambiente y puesta en escena.", "Eleven restaurant concepts with their own menus, settings, and visual direction."),
+    label: t("Montaje de las demos", "Demo montage"),
+  },
+  ...[
+    { slug: "casa-bruma", name: "Casa Bruma", duration: 6.83, note: t("La pesca y la cocina de un local sobre la costa.", "Seafood and cooking at a coastal restaurant.") },
+    { slug: "fuegos", name: "Fuegos del Puerto", duration: 3.42, note: t("El fuego y la parrilla marcan el ritmo de la portada.", "Fire and the grill set the pace for the restaurant website.") },
+    { slug: "salvia", name: "Salvia", duration: 3.42, note: t("Una escena de la portada del local.", "A scene from the restaurant website.") },
+  ].map<VideoGalleryEntry>(({ slug, name, duration, note }) => ({
+    slug: `sobremesa-${slug}`,
+    group: "sobremesa",
+    title: t(`${name} · La cinemática`, `${name} · The short film`),
+    src: `${mesa}/cine/restaurante-${slug}.mp4`,
+    poster: `${mesa}/cine/restaurante-${slug}.webp`,
+    format: "landscape",
+    duration,
+    tools: note,
+    label: t("Cinemática del local de ejemplo", "Short film for a demo restaurant"),
+  })),
+  {
+    slug: "sobremesa-fuegos-reserva",
+    group: "sobremesa",
+    title: t("Fuegos del Puerto · Una mesa para seis", "Fuegos del Puerto · A table for six"),
+    src: `${newMedia}/mesa-fuegos-reserva.mp4`,
+    poster: `${newMedia}/mesa-fuegos-reserva.webp`,
+    duration: 30,
+    tools: t("Recepción comprueba si hay sitio para una mesa de seis.", "The front desk checks availability for a table of six."),
+    label: t("Reel de Sobremesa · datos de ejemplo", "Sobremesa reel · sample data"),
+  },
+  {
+    slug: "sobremesa-bruma-recepcion",
+    group: "sobremesa",
+    title: t("Casa Bruma · ¿Quién sigue por llegar?", "Casa Bruma · Who’s arriving next?"),
+    src: `${newMedia}/mesa-bruma-recepcion.mp4`,
+    poster: `${newMedia}/mesa-bruma-recepcion.webp`,
+    duration: 30,
+    tools: t("Recepción distingue quién llegó y qué reservas todavía espera.", "The front desk sees who has arrived and which bookings are still due."),
+    label: t("Reel de Sobremesa · datos de ejemplo", "Sobremesa reel · sample data"),
+  },
+  {
     slug: "una-sola-casa",
+    group: "gimnasios",
     title: t("Una sola casa · gimnasios", "One home · gyms"),
     src: "/portfolio/video-ia/una-sola-casa.mp4",
     poster: "/portfolio/video-ia/una-sola-casa-poster.webp",
@@ -73,14 +165,5 @@ export const VIDEO_GALLERY: VideoGalleryEntry[] = [
     duration: 88,
     tools: t("Remotion: la plataforma para gimnasios contada por dentro, con narrador y música", "Remotion: the gym platform told from the inside, with narration and music"),
     label: t("Demo de marca blanca · datos de ejemplo", "White-label demo · sample data · narrated in Spanish"),
-  },
-  {
-    slug: "ai-pizza-spec",
-    title: t("Luna Forno · anuncio de prueba", "Luna Forno · spec ad"),
-    src: "/portfolio/video-ia/ai-pizza-spec.mp4",
-    poster: "/portfolio/video-ia/ai-pizza-spec-poster.webp",
-    duration: 8,
-    tools: t("Remotion, imagen generada con IA y FFmpeg", "Remotion, AI-generated images and FFmpeg"),
-    label: t("Spec ficticio · no es trabajo para un cliente", "Fictional spec · not client work"),
   },
 ];

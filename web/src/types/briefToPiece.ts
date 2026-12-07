@@ -24,12 +24,13 @@ export type BriefToPieceData = BriefToPieceItem[];
 /** Una pieza de la galería «Video y contenido con IA» (T09): datos en src/data/videoGallery.ts. */
 export interface VideoGalleryEntry {
   slug: string;
+  group: "fabrica" | "te-cargo" | "sobremesa" | "gimnasios";
   title: LocalizedText;
-  /** Un archivo, o uno por idioma cuando la pieza lleva texto en pantalla. */
   src: string | LocalizedText;
   poster: string | LocalizedText;
-  /** Versión horizontal (16:9) para pantallas anchas; `src` es la vertical. */
-  landscape?: { src: string | LocalizedText; poster: string | LocalizedText };
+  format?: "portrait" | "landscape";
+  captions?: string;
+  landscape?: { src: string | LocalizedText; poster: string | LocalizedText; duration?: number; captions?: string };
   /** Duración en segundos. */
   duration: number;
   tools: LocalizedText;

@@ -20,7 +20,7 @@ describe("fábrica de contenido", () => {
   it("cada video de la galería tiene su archivo, su póster y un rótulo", () => {
     for (const item of VIDEO_GALLERY) {
       for (const language of ["es", "en"] as const) {
-        const files = [item.src, item.poster, ...(item.landscape ? [item.landscape.src, item.landscape.poster] : [])];
+        const files = [item.src, item.poster, item.captions, item.landscape?.src, item.landscape?.poster, item.landscape?.captions].filter(file => file !== undefined);
         for (const file of files) assert.ok(existsSync(publicFile(galleryMedia(file, language))), `falta ${galleryMedia(file, language)}`);
       }
       assert.ok(item.label.es && item.label.en, `${item.slug} sin rótulo`);
