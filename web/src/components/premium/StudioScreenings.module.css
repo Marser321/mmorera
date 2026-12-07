@@ -11,22 +11,36 @@
 .header p, .figure figcaption p { max-width: 40ch; margin: 0; line-height: 1.55; opacity: .78; }
 .program { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(15rem, 1fr); align-items: start; gap: clamp(1.1rem, 3.1vw, 3.75rem); }
 .figure { margin: 0; min-width: 0; }
-.screen { position: relative; overflow: hidden; isolation: isolate; border-radius: .45rem; background: #101010; color: white; }
+.screen { position: relative; overflow: hidden; isolation: isolate; border-radius: .85rem; background: #101010; color: white; }
 .screen .media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .play { position: absolute; inset: 0; display: grid; place-content: center; background: linear-gradient(0deg, #05050b33, transparent 52%); }
-.failed { position: absolute; inset: auto .75rem .75rem; display: flex; align-items: center; gap: .6rem; width: fit-content; background: #141416; color: white; padding: .8rem 1rem; }
+.failed { position: absolute; inset: auto .75rem .75rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; width: fit-content; border: 1px solid #ffffff5e; border-radius: .6rem; background: #141416; color: white; padding: .65rem .9rem; }
+.failed button { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; text-decoration: underline; }
 .play svg { box-sizing: content-box; width: 1.4rem; height: 1.4rem; padding: 1.2rem; border-radius: 100%; background: #191820bf; color: white; fill: currentColor; border: 1px solid #ffffff80; transition: transform 200ms ease; }
 .play:hover svg, .play:focus-visible svg { transform: scale(1.08); }
 .figure figcaption { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .85rem; padding-top: 1.05rem; }
 .figure figcaption h3 { margin: 0 0 .3rem; font-size: clamp(1.35rem, 2.1vw, 2.3rem); line-height: 1.1; font-weight: 550; letter-spacing: -.04em; }
 .figure figcaption p { max-width: 65ch; }
-.figure figcaption a, .more { display: inline-flex; align-items: center; gap: .4rem; text-decoration: underline; text-underline-offset: .3em; font-size: .89rem; }
-.list { display: grid; border-top: 1px solid currentColor; }
-.list button { display: flex; gap: clamp(.55rem, 1vw, 1.2rem); align-items: center; text-align: start; padding: 1rem .45rem; border-bottom: 1px solid color-mix(in srgb, currentColor 27%, transparent); min-height: 4rem; }
-.list button:hover, .list button[aria-pressed="true"] { background: color-mix(in srgb, currentColor 7%, transparent); }
-.list button[aria-pressed="true"] { box-shadow: inset 3px 0 0 currentColor; padding-left: .8rem; }
-.thumb { position: relative; width: clamp(3.3rem, 5.5vw, 6rem); aspect-ratio: 1.6; flex-shrink: 0; background: #141414; }
-.thumb img { object-fit: contain; }
+.more { display: inline-flex; align-items: center; gap: .4rem; text-decoration: underline; text-underline-offset: .3em; font-size: .89rem; }
+.list { display: grid; gap: .48rem; }
+.list button {
+  display: flex;
+  align-items: center;
+  gap: clamp(.55rem, 1vw, 1.1rem);
+  min-height: 4rem;
+  padding: .45rem .65rem .45rem .45rem;
+  border: 1px solid var(--color-border);
+  border-radius: .6rem;
+  text-align: start;
+}
+.list button:hover, .list button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--color-foreground) 57%, transparent);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.list button[aria-pressed="true"] { border-color: var(--color-signal); }
+.thumb { position: relative; width: clamp(4.85rem, 8.4vw, 8rem); aspect-ratio: 16 / 9; flex-shrink: 0; overflow: hidden; border-radius: .3rem; background: #141414; }
+.thumb img { object-fit: cover; }
+.selected { flex-shrink: 0; color: var(--color-signal); }
 .name { font-weight: 550; line-height: 1.2; }
 .clock { margin-left: auto; opacity: .75; font: .78rem ui-monospace, monospace; }
 .more { margin-top: 2rem; min-height: 2.75rem; }
@@ -34,6 +48,6 @@
 @media (max-width: 760px) {
   .header { display: grid; gap: .9rem; }
   .program { grid-template-columns: 1fr; }
-  .list button { padding-block: .65rem; }
+  .list button { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .play svg { transition: none; } }
