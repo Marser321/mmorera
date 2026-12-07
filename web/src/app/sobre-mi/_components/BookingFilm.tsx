@@ -1,3 +1,7 @@
+"use client";
+
+import { useRef } from "react";
+
 const FILM = "/profile/estudio/reserva";
 
 const COPY = {
@@ -27,6 +31,7 @@ const COPY = {
 
 export function BookingFilm({ language }: { language: keyof typeof COPY }) {
   const copy = COPY[language];
+  const initialCaptionLanguage = useRef<string | null>(null);
 
   return (
     <section id="la-reserva-sigue" aria-labelledby="booking-film-title" className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-10 sm:px-8 sm:pb-20 lg:px-12">
@@ -43,6 +48,13 @@ export function BookingFilm({ language }: { language: keyof typeof COPY }) {
         className="block aspect-[4/5] w-full rounded-xl border border-foreground/15 bg-[#141511] object-cover [object-position:72%_center] sm:aspect-video"
         controls
         playsInline
+        onPlay={(event) => {
+          const captions = event.currentTarget.textTracks[0];
+          if (captions && initialCaptionLanguage.current !== language) {
+            captions.mode = "showing";
+            initialCaptionLanguage.current = language;
+          }
+        }}
         preload="none"
         poster={`${FILM}/portada.webp`}
       >
