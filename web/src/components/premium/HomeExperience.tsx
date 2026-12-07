@@ -17,9 +17,8 @@ import { ChapterDock, type DockChapter } from "@/components/layout/IslandBar";
 import { HeroStage } from "./home/HeroStage";
 import styles from "./home/PortfolioHome.module.css";
 
-const ProjectIndex = dynamic(() => import("./ProjectIndex").then((m) => m.ProjectIndex));
+const ProjectShowcase = dynamic(() => import("./ProjectShowcase").then((m) => m.ProjectShowcase));
 const ServicesStage = dynamic(() => import("./home/ServicesStage").then((m) => m.ServicesStage));
-const WorkReel = dynamic(() => import("./WorkReel").then((m) => m.WorkReel));
 const StudioScreenings = dynamic(() => import("./StudioScreenings").then((m) => m.StudioScreenings));
 const AuthorTrailer = dynamic(() => import("./home/AuthorTrailer").then((m) => m.AuthorTrailer));
 const AplicarOS = dynamic(() => import("@/components/portfolio-isolated/AplicarOS").then((m) => m.AplicarOS));
@@ -124,8 +123,7 @@ export function HomeExperience() {
             <Link href={localePath(language, "/casos-de-exito")} className={styles.textAction}>{c.archive}<ArrowRight size={17} /></Link>
           </div>
         </div>
-        <div className={styles.desktopReel}><WorkReel projects={FEATURED_CASES} /></div>
-        <div className={styles.sectionInner}><ProjectIndex projects={FEATURED_CASES} /></div>
+        <ProjectShowcase projects={FEATURED_CASES} />
       </section>
 
       <AuthorTrailer />

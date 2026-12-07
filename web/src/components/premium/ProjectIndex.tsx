@@ -14,7 +14,7 @@ import type { LocalizedText, ProjectCase } from "@/types/site";
 import { useSaveData } from "./home/useSaveData";
 import styles from "./home/PortfolioHome.module.css";
 
-const summaries: Record<string, LocalizedText> = {
+export const projectSummaries: Record<string, LocalizedText> = {
   sobremesa: { es: "De la reserva a la comanda en cocina.", en: "From the table booking to the kitchen ticket." },
   oficio: { es: "Del primer turno al cobro.", en: "From the first booking to payment." },
   "gimnasio-premium": { es: "La rutina del entrenador en el teléfono del socio.", en: "The trainer’s workout on the member’s phone." },
@@ -107,7 +107,7 @@ export function ProjectIndex({ projects }: { projects: ProjectCase[] }) {
                   {desktop === false && touchIndex === i && animate && <video muted playsInline autoPlay preload="none" src={reel.mp4} poster={reel.poster} aria-hidden="true" onTimeUpdate={event => { if (event.currentTarget.currentTime >= 4.5) event.currentTarget.pause(); }} />}
                 </div>
                 <div className={styles.railName}><h3>{item.title[language]}</h3><span>{showcase.sector[language]}</span></div>
-                <p className={styles.railSummary}>{(summaries[item.slug] ?? item.summary)[language]}</p>
+                <p className={styles.railSummary}>{(projectSummaries[item.slug] ?? item.summary)[language]}</p>
                 <ArrowUpRight size={24} className={styles.caseArrow} aria-hidden />
               </Link>
             </li>

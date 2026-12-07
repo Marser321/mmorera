@@ -137,7 +137,6 @@
 .stageControls button[data-stage-select]:is([aria-pressed="true"],:hover,:focus-visible) { color: var(--color-foreground); }
 .stageControls button[data-stage-select][aria-pressed="true"]::before { background: var(--color-signal); border-color: var(--color-signal); }
 .stageControls .playControl { justify-content: center; min-width: 44px; }
-.desktopReel { margin-bottom: clamp(2.5rem,6vw,6rem); }
 @media (max-width: 1023px) and (min-width: 768px) {
   .heroInner { grid-template-columns: minmax(0,.72fr) minmax(0,1fr); gap: 2rem; }
   .stage { grid-template-columns: minmax(0,1fr) 8rem; gap: 1.6rem .8rem; }
@@ -146,7 +145,6 @@
   .stageControls { align-items: flex-start; flex-direction: column; gap: 0; }
   .cinema { grid-column: 1/-1; grid-row: 2; margin-top: .7rem; }
 }
-@media (max-width: 799px), (hover: none), (pointer: coarse) { .desktopReel { display: none; } }
 @media (max-width: 767px) {
   .heroInner { grid-template-columns: 1fr; min-height: 0; gap: 1.15rem; padding-block: 6.25rem 2rem; }
   .stage { grid-template-columns: minmax(0,1.4fr) minmax(0,.86fr); gap: 1.65rem .9rem; }
