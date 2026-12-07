@@ -201,7 +201,7 @@
   background: linear-gradient(140deg, rgb(223 232 224 / .18), rgb(17 21 19 / .8) 55%);
 }
 .brief-to-piece-artwork[data-tall] { width: min(100%, 19.5rem); }
-.brief-to-piece-panel[data-cinematic] .brief-to-piece-artwork { width: 100%; }
+.brief-to-piece-panel[data-cinematic] .brief-to-piece-artwork:not([data-tall]) { width: 100%; }
 .brief-to-piece-preview {
   position: relative;
   width: 100%;
@@ -210,8 +210,7 @@
   background: #111311;
 }
 .brief-to-piece-preview :is(img, video) { display: block; width: 100%; height: auto; border-radius: inherit; }
-.brief-to-piece-preview video { aspect-ratio: 9 / 16; object-fit: contain; }
-.brief-to-piece-preview video[data-format="landscape"] { aspect-ratio: 16 / 9; }
+.brief-to-piece-preview video { object-fit: contain; }
 .brief-to-piece-open-artwork {
   position: absolute;
   right: .5rem;

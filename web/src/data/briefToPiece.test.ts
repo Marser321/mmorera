@@ -15,8 +15,10 @@ describe("fábrica de contenido", () => {
       assert.deepEqual(piece.stages.map((stage) => stage.stage), ORDER, piece.slug);
       for (const stage of piece.stages) assert.ok(existsSync(publicFile(stage.image.src)), `falta ${stage.image.src}`);
       assert.equal(new Set(piece.stages.map((stage) => stage.image.src)).size, ORDER.length, piece.slug);
-      for (const src of [piece.cover, piece.ambient, piece.reel.poster, piece.reel.src]) {
-        assert.ok(existsSync(publicFile(src)), `falta ${src}`);
+      const clips = piece.stages.map((stage) => stage.stage === "final" ? piece.reel : stage.video);
+      assert.equal(new Set(clips.map((clip) => clip?.src).filter(Boolean)).size, ORDER.length, piece.slug);
+      for (const src of [piece.cover, piece.ambient, ...clips.flatMap((clip) => [clip?.src, clip?.poster])]) {
+        if (src) assert.ok(existsSync(publicFile(src)), `falta ${src}`);
       }
       if (piece.reel.format === "landscape") {
         assert.equal(new Set(piece.stages.map((stage) => stage.headline?.es).filter(Boolean)).size, ORDER.length, piece.slug);

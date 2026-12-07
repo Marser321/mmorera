@@ -12,16 +12,14 @@ const copy = {
     stages: { brief: "Brief", guion: "Guion", arte: "Arte", revision: "Revisión humana", final: "Pieza final" },
     who: { ia: "IA", persona: "Persona", herramienta: "Herramienta" },
     title: "Del brief a la pieza", examples: "Elegí un caso", process: "Etapas de producción", artwork: "Ampliar la lámina",
-    previous: "Anterior", next: "Siguiente", watch: "Ver el reel", watchFilm: "Ver la secuencia", close: "Volver a la lámina",
-    imageKind: { brief: "Referencia del lugar", guion: "Plano del recorrido", arte: "Prueba de arte", revision: "Fotograma de revisión", final: "Secuencia final" },
+    previous: "Anterior", next: "Siguiente", watch: "Ver el reel", watchFilm: "Ver la secuencia", watchShot: "Ver esta toma", watchSlide: "Ver lámina animada", close: "Volver a la lámina",
     pause: "Pausar el fondo", resume: "Reproducir el fondo",
   },
   en: {
     stages: { brief: "Brief", guion: "Script", arte: "Art", revision: "Human review", final: "Final piece" },
     who: { ia: "AI", persona: "Person", herramienta: "Tool" },
     title: "From brief to finished piece", examples: "Choose a case", process: "Production stages", artwork: "Enlarge the artwork",
-    previous: "Previous", next: "Next", watch: "Watch the reel", watchFilm: "Watch the sequence", close: "Back to the artwork",
-    imageKind: { brief: "Location reference", guion: "Shot from the sequence", arte: "Art direction study", revision: "Review frame", final: "Final sequence" },
+    previous: "Previous", next: "Next", watch: "Watch the reel", watchFilm: "Watch the sequence", watchShot: "Watch this shot", watchSlide: "Play animated slide", close: "Back to the artwork",
     pause: "Pause the background", resume: "Play the background",
   },
 } satisfies Record<"es" | "en", {
@@ -89,11 +87,13 @@ export function BriefToPiece({ pieces, language, demo = false }: BriefToPiecePro
 
   if (!piece || !stage) return null;
   const artworkIsFile = !stage.image.src.startsWith("data:");
-  const reel = piece.reel;
+  const media = stage.video ?? (stage.stage === "final" ? piece.reel : undefined);
   const artworkWidth = stage.image.width ?? 480;
   const artworkHeight = stage.image.height ?? 640;
-  const cinematic = reel?.format === "landscape";
-  const tallMedia = playing ? !cinematic : artworkHeight / artworkWidth >= 1.6;
+  const cinematic = piece.reel?.format === "landscape";
+  const videoRatio = media?.aspectRatio ?? (media?.format === "landscape" ? 16 / 9 : 9 / 16);
+  const tallMedia = playing ? videoRatio < .625 : artworkHeight / artworkWidth >= 1.6;
+  const watchText = stage.video ? (cinematic ? c.watchShot : c.watchSlide) : (cinematic ? c.watchFilm : c.watch);
   const titleId = `${id}-title`;
   const piecePanelId = `${id}-piece-panel`;
   const stagePanelId = `${id}-stage-panel`;
@@ -148,7 +148,7 @@ export function BriefToPiece({ pieces, language, demo = false }: BriefToPiecePro
 
       <div ref={screening} id={piecePanelId} role={pieces.length > 1 ? "tabpanel" : undefined}
         aria-labelledby={pieces.length > 1 ? `${id}-piece-${currentPieceIndex}` : titleId} className="brief-to-piece-screening">
-        {piece.cover && <Image src={piece.cover} alt="" fill sizes="100vw" className="brief-to-piece-cover" />}
+        {piece.ambient && piece.cover && <Image src={piece.cover} alt="" fill sizes="100vw" className="brief-to-piece-cover" />}
         {showAmbient && <video key={piece.ambient} ref={backdrop} src={piece.ambient} poster={piece.cover}
           className="brief-to-piece-cover" muted loop playsInline preload="none" aria-hidden="true" />}
         <div className="brief-to-piece-scrim" />
@@ -189,16 +189,16 @@ export function BriefToPiece({ pieces, language, demo = false }: BriefToPiecePro
 
             <figure className="brief-to-piece-artwork" data-tall={tallMedia || undefined}>
               <div className="brief-to-piece-preview" key={stage.image.src}>
-                {playing && reel ? <video ref={player} src={reel.src} poster={reel.poster} playsInline autoPlay controls preload="metadata"
-                  aria-label={piece.title[language]} data-format={reel.format} tabIndex={0} /> : <>
+                {playing && media ? <video key={media.src} ref={player} src={media.src} poster={media.poster} playsInline autoPlay controls preload="metadata"
+                  aria-label={media.label[language]} style={{ aspectRatio: videoRatio }} tabIndex={0} /> : <>
                   <Image src={stage.image.src} alt={stage.image.alt[language]} width={artworkWidth} height={artworkHeight}
                     sizes={cinematic ? "(min-width: 768px) 51vw, 90vw" : "(min-width: 768px) 26rem, calc(100vw - 3.5rem)"} unoptimized={!artworkIsFile} />
                   {artworkIsFile && <a href={stage.image.src} target="_blank" rel="noopener noreferrer" className="brief-to-piece-open-artwork"
                     aria-label={c.artwork} title={c.artwork}><ArrowUpRight size={17} aria-hidden /></a>}
                 </>}
               </div>
-              {reel && <figcaption>
-                <span>{cinematic && !playing && stage.stage !== "final" ? c.imageKind[stage.stage] : reel.label[language]}</span>
+              {media && <figcaption>
+                <span>{media.label[language]}</span>
                 <button ref={watchButton} type="button" className="brief-to-piece-watch" onClick={() => {
                   if (!playing) setPlaying(true);
                   else {
@@ -206,7 +206,7 @@ export function BriefToPiece({ pieces, language, demo = false }: BriefToPiecePro
                     watchButton.current?.focus({ preventScroll: true });
                   }
                 }}>
-                  {playing ? c.close : <><Play size={16} aria-hidden />{cinematic ? c.watchFilm : c.watch} <span>{reel.duration} s</span></>}
+                  {playing ? c.close : <><Play size={16} aria-hidden />{watchText} <span>{media.duration} s</span></>}
                 </button>
               </figcaption>}
             </figure>

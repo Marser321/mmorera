@@ -1,5 +1,5 @@
 import type { LocalizedText } from "@/types/site";
-import type { BriefToPieceItem, BriefToPieceStage, BriefToPieceStageId, BriefToPieceWho } from "@/types/briefToPiece";
+import type { BriefToPieceItem, BriefToPieceStage, BriefToPieceStageId, BriefToPieceVideo, BriefToPieceWho } from "@/types/briefToPiece";
 
 const t = (es: string, en: string): LocalizedText => ({ es, en });
 const media = "/portfolio/fabrica/casos";
@@ -19,11 +19,13 @@ function poster(file: string, width: number, height: number, alt: LocalizedText)
 function stages(
   descriptions: Record<BriefToPieceStageId, LocalizedText>,
   artwork: BriefToPieceStage["image"][],
+  clips: BriefToPieceVideo[],
 ): BriefToPieceStage[] {
   return steps.map((step, index) => ({
     ...step,
     summary: descriptions[step.stage],
     image: artwork[index],
+    video: clips[index],
   }));
 }
 
@@ -36,7 +38,19 @@ const sushiSlides = [
 ].map((alt, index) => poster(`marea-alta-${index + 1}`, 800, 1000, alt));
 
 const scene = (name: string, alt: LocalizedText) => poster(name, 960, 540, alt);
-type SceneDetails = Pick<BriefToPieceStage, "headline" | "summary" | "image" | "beats">;
+type SceneDetails = Pick<BriefToPieceStage, "headline" | "summary" | "image" | "beats" | "video">;
+
+function clip(file: string, duration: number, label: LocalizedText, aspectRatio = 16 / 9): BriefToPieceVideo {
+  return {
+    src: `${media}/${file}.mp4`,
+    poster: `${media}/${file}.webp`,
+    duration,
+    label,
+    format: aspectRatio > 1 ? "landscape" : undefined,
+    aspectRatio,
+  };
+}
+
 
 function filmStages(scenes: Record<BriefToPieceStageId, SceneDetails>): BriefToPieceStage[] {
   return steps.map((step) => ({ ...step, ...scenes[step.stage] }));
@@ -50,13 +64,13 @@ const dentalChair = scene("dental-sillon", t(
   "Martín se acomoda en el sillón y conversa con la dentista.",
   "Martín settles into the chair and speaks with the dentist.",
 ));
-const gymEntry = scene("gimnasio-entrada", t(
-  "Una socia entra caminando a una sala de entrenamiento bañada de sol.",
-  "A member walks into a sunlit training studio.",
+const gymDashboard = poster("gimnasio-panel", 960, 600, t(
+  "Panel principal de la demo con la actividad del gimnasio.",
+  "Demo dashboard showing gym activity.",
 ));
-const gymPause = scene("gimnasio-pausa", t(
-  "Una socia descansa junto al arco de la sala iluminado en ámbar.",
-  "A member rests by the amber-lit arch in the studio.",
+const gymOverview = poster("gimnasio-recorrido", 1120, 630, t(
+  "Agenda del equipo y vista de la reserva del socio en la demo.",
+  "The team calendar and the member's booking view in the demo.",
 ));
 
 export const BRIEF_TO_PIECE = [
@@ -79,7 +93,9 @@ export const BRIEF_TO_PIECE = [
       arte: t("La captura de la mesa deja el botón Marchar a la vista dentro de la escena.", "The table view puts the Fire button front and center in the scene."),
       revision: t("El pedido aparece en la pantalla de cocina. Ese cambio cierra la historia de la espera.", "The order appears on the kitchen screen, resolving the story that began with a wait."),
       final: t("Cinco láminas para contar la escena completa. El reel sigue el mismo pedido desde la mesa hasta cocina.", "Five slides tell the full story. The reel follows the same order from the table to the kitchen."),
-    }, sushiSlides),
+    }, sushiSlides, sushiSlides.slice(0, 4).map((_, index) =>
+      clip(`marea-alta-${index + 1}`, 5, t(`Marea Alta · Lámina ${index + 1}`, `Marea Alta · Slide ${index + 1}`), 4 / 5),
+    )),
   },
   {
     slug: "clinicas",
@@ -100,6 +116,7 @@ export const BRIEF_TO_PIECE = [
         headline: t("La consulta empieza en recepción", "The visit starts at reception"),
         summary: t("Es la primera vez que Martín viene a Dental Norte. Queremos que quien vea la pieza pueda imaginar cómo lo reciben y cómo llega al consultorio.", "It's Martín's first time at Dental Norte. The piece lets viewers picture how he's welcomed and how he reaches the exam room."),
         image: dentalReception,
+        video: clip("dental-recepcion", 2, t("El saludo en recepción", "Greeting at reception")),
       },
       guion: {
         headline: t("Acompañar a Martín", "Follow Martín"),
@@ -110,16 +127,19 @@ export const BRIEF_TO_PIECE = [
           { time: "0:06", action: t("Se acomoda en el sillón.", "He settles into the dental chair.") },
         ],
         image: scene("dental-pasillo", t("La cámara sigue a Martín por el pasillo de vidrio.", "The camera follows Martín down the glass corridor.")),
+        video: clip("dental-pasillo", 3, t("El paso por el pasillo", "Walking down the corridor")),
       },
       arte: {
         headline: t("La luz de la clínica", "The light inside the clinic"),
         summary: t("El vidrio deja entrar la luz, los uniformes llevan el verde de la casa y el acero toma ese mismo reflejo. La bandeja servía para comprobar cómo se veía el material en primer plano.", "Daylight comes through the glass, the uniforms carry the clinic's green, and the steel picks up the same reflection. The tray was used to check how the materials read in a close-up."),
         image: scene("dental-bandeja", t("Una mano toma el espejo dental de una bandeja de acero.", "A hand lifts the dental mirror from a steel tray.")),
+        video: clip("dental-bandeja", 4, t("La luz sobre la bandeja", "Light on the steel tray")),
       },
       revision: {
         headline: t("Darle tiempo a la llegada", "Give the arrival time to breathe"),
         summary: t("Al llegar a la puerta, la cámara baja el ritmo. Revisamos que se entienda adónde va Martín y que quede unos instantes para el saludo en el sillón.", "The camera slows down at the door. We check that it's clear where Martín is going and that the greeting at the chair has room to land."),
         image: scene("dental-puerta", t("Martín atraviesa la puerta del consultorio y se acerca al sillón.", "Martín walks through the exam room door toward the chair.")),
+        video: clip("dental-puerta", 2, t("La entrada al consultorio", "Entering the exam room")),
       },
       final: {
         headline: t("De la recepción al sillón", "From reception to the chair"),
@@ -131,48 +151,47 @@ export const BRIEF_TO_PIECE = [
   {
     slug: "gimnasios",
     category: t("Gimnasios", "Gyms"),
-    title: t("La primera repetición", "The first rep"),
-    cover: gymEntry.src,
-    ambient: `${media}/gimnasio.mp4`,
+    title: t("Del turno al entrenamiento", "From booking to training"),
+    cover: gymDashboard.src,
     reel: {
-      src: `${media}/gimnasio.mp4`,
-      poster: gymPause.src,
-      duration: 10,
-      format: "landscape",
-      label: t("Gimnasio Premium · una sesión", "Gimnasio Premium · one session"),
-      description: t("La llegada a la sala, las manos con magnesio, una repetición y el descanso entre series.", "Entering the studio, chalking up, doing a rep, and resting between sets."),
+      ...clip("gimnasio", 11, t("Gimnasio Premium · grabación de la demo", "Premium Gym · demo recording")),
+      poster: gymOverview.src,
+      description: t("Agenda, app del socio y pantalla del entrenador. Capturas de la demo con datos de ejemplo.", "Calendar, member app, and trainer view. Recordings from the demo with sample data."),
     },
     stages: filmStages({
       brief: {
-        headline: t("Una hora para vos", "An hour to yourself"),
-        summary: t("La historia empieza frente a una puerta de barrio. Adentro espera una sala tranquila. La pieza tiene que hacerte sentir que ese rato de entrenamiento es tuyo.", "The story starts in front of a neighborhood doorway. A quiet studio is waiting inside. The piece should make that training time feel like yours."),
-        image: scene("gimnasio-fachada", t("Fachada del estudio de entrenamiento con luz de primera hora.", "The training studio exterior in early morning light.")),
+        headline: t("El día empieza en la agenda", "The day starts with the calendar"),
+        summary: t("El equipo necesita ver los turnos de hoy y saber quién los atiende. Abrimos el panel de la demo para mostrar dónde empieza ese trabajo.", "The team needs to see today's bookings and who takes each one. We open the demo dashboard to show where that work starts."),
+        image: gymDashboard,
+        video: clip("gimnasio-panel", 3, t("El panel del equipo", "The team's dashboard"), 8 / 5),
       },
       guion: {
-        headline: t("Dejar la calle atrás", "Leave the street behind"),
-        summary: t("Cuatro planos. La cámara pasa de la amplitud de la sala a un detalle de las manos, vuelve al cuerpo y se queda quieta al final.", "Four shots. The camera moves from the wide room to a detail of the hands, opens up on the body, and comes to rest."),
+        headline: t("Un turno, tres puntos de vista", "One booking, three views"),
+        summary: t("Primero mostramos la agenda del equipo. Después, qué ve el socio en el teléfono y con qué trabaja el entrenador durante la sesión.", "First we show the team's calendar. Then we show what members see on their phones and what trainers use during a session."),
         beats: [
-          { time: "0:00", action: t("Entra a la sala.", "She walks into the studio.") },
-          { time: "0:02", action: t("Prepara las manos con magnesio.", "She chalks her hands.") },
-          { time: "0:05", action: t("Hace una repetición.", "She does a rep.") },
-          { time: "0:07", action: t("Se sienta a recuperar el aire.", "She sits down to catch her breath.") },
+          { time: "0:00", action: t("Abrimos los turnos del día.", "Open the day's bookings.") },
+          { time: "0:04", action: t("Vemos el turno desde el móvil.", "See the booking on the member's phone.") },
+          { time: "0:07", action: t("Pasamos a la vista del entrenador.", "Switch to the trainer's view.") },
         ],
-        image: gymEntry,
+        image: poster("gimnasio-agenda", 960, 600, t("Agenda semanal con turnos agrupados por hora.", "Weekly calendar with appointments grouped by time.")),
+        video: clip("gimnasio-agenda", 5, t("Los turnos en la agenda", "Bookings in the calendar"), 8 / 5),
       },
       arte: {
-        headline: t("Magnesio en el aire", "Chalk hangs in the air"),
-        summary: t("El primer plano corta el silencio del espacio. La luz lateral deja ver el magnesio suspendido y devuelve la atención a las manos.", "The close-up interrupts the quiet of the room. Side light catches the chalk in the air and draws the eye back to the hands."),
-        image: scene("gimnasio-magnesio", t("Las manos chocan y levantan una nube de magnesio.", "Hands clap together, lifting a cloud of chalk.")),
+        headline: t("La reserva en el teléfono", "The booking on the phone"),
+        summary: t("La captura de la app muestra el horario tal como lo ve el socio. La pieza conserva el tamaño y el contraste de la pantalla original.", "The app recording shows the time just as the member sees it. The piece preserves the original screen's proportions and contrast."),
+        image: poster("gimnasio-app", 390, 844, t("Pantalla del socio con el próximo turno a las once.", "Member app showing the next appointment at eleven.")),
+        video: clip("gimnasio-app", 4, t("La vista del socio", "The member's view"), 390 / 844),
       },
       revision: {
-        headline: t("Ver el movimiento completo", "See the full movement"),
-        summary: t("Volvemos al plano abierto para que se vean los pies, el cuerpo y el peso en el mismo encuadre. Ahí se entiende la repetición.", "We return to a wide shot so the feet, body, and weight are in frame together. That's where the rep becomes clear."),
-        image: scene("gimnasio-repeticion", t("Una socia realiza una repetición en una sala con luz lateral.", "A member performs a rep in a side-lit studio.")),
+        headline: t("Lo que usa el entrenador", "What the trainer uses"),
+        summary: t("En la sesión del entrenador comprobamos que los ejercicios y el registro de series queden en cuadro antes de cerrar la edición.", "In the trainer's view, we check that exercises and set logging are in frame before finishing the edit."),
+        image: poster("gimnasio-sesion", 960, 668, t("Pantalla del entrenador con el plan de ejercicios y sus series.", "Trainer's screen with the exercise plan and sets.")),
+        video: clip("gimnasio-sesion", 4, t("La sesión del entrenador", "The trainer's session"), 960 / 668),
       },
       final: {
-        headline: t("El esfuerzo tiene una pausa", "Effort makes room for rest"),
-        summary: t("La pieza cierra con la socia sentada bajo el arco. El descanso también cuenta cómo se entrena en este lugar.", "The piece ends with the member sitting beneath the arch. The rest tells you something about how people train here, too."),
-        image: gymPause,
+        headline: t("El recorrido de la demo", "A tour of the demo"),
+        summary: t("El montaje reúne en once segundos las vistas de coordinación, socio y entrenador, con pantallas de la demo.", "The eleven-second edit brings together the team, member, and trainer views from the demo."),
+        image: gymOverview,
       },
     }),
   },

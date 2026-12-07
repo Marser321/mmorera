@@ -4,6 +4,15 @@ import type { LocalizedText } from "./site";
 export type BriefToPieceStageId = "brief" | "guion" | "arte" | "revision" | "final";
 export type BriefToPieceWho = "ia" | "persona" | "herramienta";
 
+export interface BriefToPieceVideo {
+  src: string;
+  poster: string;
+  duration: number;
+  label: LocalizedText;
+  format?: "landscape";
+  aspectRatio?: number;
+}
+
 export interface BriefToPieceStage {
   stage: BriefToPieceStageId;
   who: BriefToPieceWho;
@@ -12,6 +21,7 @@ export interface BriefToPieceStage {
   headline?: LocalizedText;
   beats?: { time: string; action: LocalizedText }[];
   image: { src: string; alt: LocalizedText; width?: number; height?: number };
+  video?: BriefToPieceVideo;
 }
 
 export interface BriefToPieceItem {
@@ -20,7 +30,7 @@ export interface BriefToPieceItem {
   cover?: string;
   ambient?: string;
   category?: LocalizedText;
-  reel?: { src: string; poster: string; duration: number; label: LocalizedText; description: LocalizedText; format?: "landscape" };
+  reel?: BriefToPieceVideo & { description: LocalizedText };
   stages: BriefToPieceStage[];
 }
 

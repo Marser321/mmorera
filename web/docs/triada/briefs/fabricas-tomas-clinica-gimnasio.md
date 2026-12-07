@@ -2,7 +2,7 @@
 
 ## Gimnasio Premium · de la calle a la sala
 
-Es la toma que falta para que el primer plano del reel empiece afuera. El montaje local ya cubre entrada a la sala, magnesio, repetición y descanso.
+Esta toma queda como opción para una pieza de ambiente. El caso en Fábricas muestra la grabación de la agenda, la app del socio y la vista del entrenador.
 
 - **Referencias.** En Drive, abrir [G01 · llegada](https://drive.google.com/drive/folders/1WN_dzcH410YXooKtnxb4a2jTJrGAD-Hd). Usar el primer JPG como inicio y el último como cierre. La carpeta `vertical` tiene los encuadres para la segunda versión.
 - **Acción.** Avanzar desde el chaflán hacia la puerta de madera entreabierta, cruzarla y encontrar a Marta de espaldas junto al banco de nogal. Terminar cuando empieza a frotarse el magnesio. El corte siguiente entra en el primer plano de las manos.
