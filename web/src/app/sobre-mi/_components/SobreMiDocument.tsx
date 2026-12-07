@@ -1,6 +1,5 @@
 import { LogoOvertureSection } from "@/components/films/LogoOvertureSection";
 import { CvDocument } from "@/app/cv/_components/CvDocument";
-import { BookingFilm } from "./BookingFilm";
 
 const TITLE = {
   es: "El estudio de Mario Morera",
@@ -15,7 +14,6 @@ export function SobreMiDocument({ language }: { language: "es" | "en" }) {
         {language === "es" ? "En la primera charla me contás cómo trabaja tu equipo. Con eso diseño una primera versión que podés probar con un caso de tu negocio." : "Our first conversation starts with how your team works. I use that to design a first version you can try with an example from your business."}
       </p>
     </div>
-    <BookingFilm language={language} />
     <LogoOvertureSection />
     <CvDocument language={language} embedded />
   </main>;
