@@ -3,6 +3,7 @@ import { ServicePage } from "@/components/service/ServicePage";
 import { SideDoor } from "@/components/branches/SideDoor";
 import { StudioScreenings } from "@/components/premium/StudioScreenings";
 import { BriefToPiece } from "@/components/premium/fabricas/BriefToPiece";
+import "@/components/premium/fabricas/BriefToPiece.css";
 import { StyleShowcase } from "@/components/premium/fabricas/StyleShowcase";
 import { VideoGallery, type VideoGalleryItem } from "@/components/premium/fabricas/VideoGallery";
 import { ServiceFilms, type ServiceFilmItem } from "@/components/premium/fabricas/ServiceFilms";

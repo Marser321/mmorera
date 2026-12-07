@@ -107,7 +107,7 @@ export const studioProducts: StudioProduct[] = [
     showcase: {
       sector: t("Gimnasios y estudios", "Gyms and studios"), demo: url("/demos/gimnasios"),
       landing: { href: "https://premium.smorera.tech/?demo=%7B%22n%22%3A%22Atelier%22%2C%22m%22%3A%22A%22%2C%22a%22%3A%22nogal%22%2C%22r%22%3A%22gimnasio%22%7D&desde=mmorera", label: t("Ver la web del gimnasio", "Visit the gym website") },
-      preview: { mp4: "/portfolio/gimnasio-premium/fuerza.mp4", poster: "/portfolio/gimnasio-premium/fuerza.webp" }, shareImage: "/portfolio/gimnasio-premium/share.jpg",
+      preview: { mp4: "/portfolio/gimnasio-premium/recorrido.mp4", poster: "/portfolio/gimnasio-premium/recorrido.webp" }, shareImage: "/portfolio/gimnasio-premium/share.jpg",
       film: { mp4: "/demos/gimnasios/film.mp4", subtitles: t("/portfolio/gimnasio-premium/es.vtt", "/portfolio/gimnasio-premium/en.vtt"), caption: t("Una mañana en el gimnasio desde la llegada de la socia.", "A morning at the gym, starting with the member’s arrival.") },
       scenes: [
         { title: t("Llegar al gimnasio", "Arrive at the gym"), description: t("El socio reserva su sesión y lleva su pase de entrada en el teléfono.", "Members book a session and carry their entry pass on their phone."), image: "/demos/gimnasios/socio.webp", alt: t("App del socio del gimnasio", "Gym member app") },

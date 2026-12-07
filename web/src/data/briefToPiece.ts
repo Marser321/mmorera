@@ -22,6 +22,7 @@ export const BRIEF_TO_PIECE: BriefToPieceItem[] = [
   {
     slug: "del-pedido-a-la-pieza",
     title: t("De «necesito una web» a saber qué construir", "From “I need a website” to knowing what to build"),
+    cover: "/portfolio/oficio/fachada-abierta.webp",
     stages: [
       { stage: "brief", who: "persona", label: STAGE.brief,
         summary: t("Mario define la idea: pasar de una frase abierta a una acción concreta que la persona pueda hacer al llegar.", "Mario sets the idea: turn an open request into one concrete action people can take when they arrive."),
@@ -43,6 +44,7 @@ export const BRIEF_TO_PIECE: BriefToPieceItem[] = [
   {
     slug: "cambiar-menu-archivo-editable",
     title: t("Solo cambió un precio. El menú es una foto.", "Only a price changed. The menu is a photo."),
+    cover: "/portfolio/sobremesa/poster.webp",
     stages: [
       { stage: "brief", who: "persona", label: STAGE.brief,
         summary: t("Mario plantea la escena: el cliente necesita cambiar un precio y solo tiene la imagen exportada.", "Mario sets the scene: the client needs to change a price and only has the exported image."),

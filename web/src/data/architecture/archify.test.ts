@@ -130,9 +130,10 @@ test("diagramas de Archify y su geometría congelada", async (t) => {
 
 test("registro de arquitecturas por caso", async (t) => {
   for (const [slug, load] of Object.entries(ARCHITECTURE_LOADERS)) {
-    await t.test(`${slug}: caso y marca existen, y el bundle trae sus cuatro variantes`, async () => {
-      assert.ok(PROJECT_CASES.some((project) => project.slug === slug), `${slug} no está en PROJECT_CASES`);
-      assert.ok(CASE_BRANDS[slug], `${slug} no tiene marca`);
+    await t.test(`${slug}: caso y tema existen, y el bundle trae sus cuatro variantes`, async () => {
+      const project = PROJECT_CASES.find((project) => project.slug === slug);
+      assert.ok(project, `${slug} no está en PROJECT_CASES`);
+      assert.ok(CASE_BRANDS[slug] || project.showcase, `${slug} no tiene marca ni usa la del estudio`);
       const bundle = await load();
       assert.equal(bundle.slug, slug);
       for (const orientation of ["landscape", "portrait"] as const) {

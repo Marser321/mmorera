@@ -11,14 +11,14 @@ import {
   visibleTag,
 } from "@/data/architecture/diagramModel";
 import { CASE_BRANDS } from "@/data/brands/caseBrands";
+import { SITE_FONTS } from "@/components/premium/underTheHoodModel";
 import { safeArea, type Box } from "@/lib/filmLayout";
 import { unionBox } from "@/data/architecture/archify";
 
 test("ArchitectureScene: ajuste de etiquetas, títulos y encuadre por marca, orientación e idioma", async (t) => {
   for (const [slug, load] of Object.entries(ARCHITECTURE_LOADERS)) {
     const bundle = await load();
-    const brand = CASE_BRANDS[slug];
-    assert.ok(brand, `Marca ${slug} no existe en CASE_BRANDS`);
+    const fonts = CASE_BRANDS[slug]?.fonts ?? SITE_FONTS;
 
     for (const orientation of ["landscape", "portrait"] as const) {
       for (const language of ["es", "en"] as const) {
@@ -30,18 +30,18 @@ test("ArchitectureScene: ajuste de etiquetas, títulos y encuadre por marca, ori
             const box = layout.components.find((c) => c.id === component.id);
             assert.ok(box, `Caja ${component.id} no existe en layout`);
             const tag = visibleTag(diagram, component);
-            const { labelSize, subSize } = cardTextSizes(component, tag, box.w, brand.fonts);
+            const { labelSize, subSize } = cardTextSizes(component, tag, box.w, fonts);
             const inner = box.w - CARD_INSET_X;
-            const room = inner - (tag ? tagWidth(tag, brand.fonts) : 0);
+            const room = inner - (tag ? tagWidth(tag, fonts) : 0);
 
-            const labelW = textWidth(component.label, brand.fonts.display, labelSize);
+            const labelW = textWidth(component.label, fonts.display, labelSize);
             assert.ok(
               labelW <= room,
               `Etiqueta "${component.label}" (${labelW.toFixed(1)}px) no entra en ${room.toFixed(1)}px en ${component.id}`,
             );
 
             if (component.sublabel) {
-              const subW = textWidth(component.sublabel, brand.fonts.body, subSize);
+              const subW = textWidth(component.sublabel, fonts.body, subSize);
               assert.ok(
                 subW <= inner,
                 `Subetiqueta "${component.sublabel}" (${subW.toFixed(1)}px) no entra en ${inner.toFixed(1)}px en ${component.id}`,

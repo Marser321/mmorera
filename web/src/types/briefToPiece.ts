@@ -15,6 +15,7 @@ export interface BriefToPieceStage {
 export interface BriefToPieceItem {
   slug: string;
   title: LocalizedText;
+  cover?: string;
   stages: BriefToPieceStage[];
 }
 

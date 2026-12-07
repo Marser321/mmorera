@@ -305,8 +305,8 @@ export function StudioCase({ project, showcase, underTheHood }: { project: Proje
               <div><h3>{es ? "Qué se puede comprobar" : "What you can verify"}</h3><p>{project.result[language]}</p></div>
             </div>
             {project.stack.length>0 && <p className={styles.technologies}>{project.stack.map(item=>typeof item==="string" ? item : item[language]).join(" · ")}</p>}
-            {underTheHood}
           </details>
+          {underTheHood}
         </div>
       </article>
       <section className={styles.contact} id="consulta">
