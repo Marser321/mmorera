@@ -10,6 +10,9 @@ export const ARCHITECTURE_LOADERS: Record<string, () => Promise<ArchitectureBund
   "fenix-medical-center": () => import("./bundles/fenix-medical-center").then((module) => module.bundle),
   "lb-elite-wash-detail": () => import("./bundles/lb-elite-wash-detail").then((module) => module.bundle),
   "new-brothers-barberia": () => import("./bundles/new-brothers-barberia").then((module) => module.bundle),
+  oficio: () => import("./bundles/studio-products").then((module) => module.oficio),
+  sobremesa: () => import("./bundles/studio-products").then((module) => module.sobremesa),
+  "te-cargo": () => import("./bundles/studio-products").then((module) => module.teCargo),
 };
 
 export function hasArchitecture(slug: string) {

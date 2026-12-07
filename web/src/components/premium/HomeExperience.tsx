@@ -34,7 +34,7 @@ const CHAPTERS: DockChapter[] = [
 const copy = {
   es: {
     title: "Software a medida.",
-    intro: "Soy Mario Morera. Diseño webs y aplicaciones para que tus clientes puedan reservar y tu equipo pueda seguir cada trabajo hasta el cobro.",
+    intro: "Soy Mario Morera. Diseño webs y apps para recibir reservas, coordinar equipos y cobrar.",
     projects: "Ver proyectos",
     casesTitle: "Proyectos seleccionados",
     archive: "Explorar el portafolio",
@@ -47,7 +47,7 @@ const copy = {
   },
   en: {
     title: "Custom software.",
-    intro: "I’m Mario Morera. I build websites and apps where your customers can book and your team can follow each job through to payment.",
+    intro: "I’m Mario Morera. I build websites and apps to take bookings, coordinate teams, and get paid.",
     projects: "View projects",
     casesTitle: "Selected projects",
     archive: "Explore the portfolio",
@@ -98,18 +98,19 @@ export function HomeExperience() {
     <main id="contenido-principal" className={styles.home}>
       <section id="hero" ref={heroRef} data-home-section="hero" className={styles.hero}>
         <div className={styles.heroInner}>
-          <div className={styles.heroCopy}>
-            <h1 aria-label={c.title} className={styles.heroTitle}>
-              <span>{language === "es" ? "Software" : "Custom"}</span>{" "}
-              <span>{language === "es" ? "a medida." : "software."}</span>
-            </h1>
-            <p className={styles.intro}>{c.intro}</p>
-            <div className={styles.actions}>
-              <Magnetic><a href="#proyectos" className={styles.primary}>{c.projects}<ArrowDownRight size={18} /></a></Magnetic>
-              <a href={consult.href} target={consult.external ? "_blank" : undefined} rel={consult.external ? "noopener noreferrer" : undefined} className={styles.textAction}>{consult.label}<ArrowUpRight size={16} /></a>
+          <HeroStage language={language}>
+            <div className={styles.heroCopy}>
+              <h1 aria-label={c.title} className={styles.heroTitle}>
+                <span>{language === "es" ? "Software" : "Custom"}</span>{" "}
+                <span>{language === "es" ? "a medida." : "software."}</span>
+              </h1>
+              <p className={styles.intro}>{c.intro}</p>
+              <div className={styles.actions}>
+                <Magnetic><a href="#proyectos" className={styles.primary}>{c.projects}<ArrowDownRight size={18} /></a></Magnetic>
+                <a href={consult.href} target={consult.external ? "_blank" : undefined} rel={consult.external ? "noopener noreferrer" : undefined} className={styles.textAction}>{consult.label}<ArrowUpRight size={16} /></a>
+              </div>
             </div>
-          </div>
-          <HeroStage language={language} />
+          </HeroStage>
         </div>
       </section>
 

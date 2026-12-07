@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { StudioCase } from "./StudioCase";
 import Link from "next/link";
@@ -124,6 +124,14 @@ export function ArchitectureDisclosure({ language, children }: { language: "es" 
   const [open, setOpen] = useState(false);
   const id = useId();
   const panelId = `architecture-${id}`;
+  useEffect(() => {
+    function openFromHash() {
+      if (window.location.hash === "#case-architecture") setOpen(true);
+    }
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
   return (
     <div data-architecture-disclosure>
       <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((value) => !value)} className="inline-flex min-h-12 items-center gap-3 rounded-xl border border-foreground/20 px-5 py-3 text-sm font-semibold text-foreground hover:border-signal/50 hover:text-signal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">

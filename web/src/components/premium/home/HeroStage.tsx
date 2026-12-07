@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
@@ -19,7 +19,7 @@ const forms = [STAGE_FRAME_NAME, ...HERO_CHAPTERS.map(({ tech }) => tech)];
 type Phase = "intro" | "logo" | "film";
 type Language = "es" | "en";
 
-export function HeroStage({ language }: { language: Language }) {
+export function HeroStage({ language, children }: { language: Language; children: ReactNode }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -120,6 +120,7 @@ export function HeroStage({ language }: { language: Language }) {
     current.index === i && current.phase !== "intro" ? current : { index: i, phase: "logo" });
   return (
     <div ref={stageRef} data-hero-stage="projects" data-stage-pair={chapter.slug} data-stage-phase={phase} className={styles.stage}>
+      {children}
       <div ref={logoRef} data-stage-logo className={styles.stageLogo} aria-hidden="true">
         {Icon && <span className={styles.dottedMark} data-keep={isFilm || reduced}><Icon /></span>}
         <p className={styles.techName}>{phase === "intro" ? "MMORERA" : chapter.tech}</p>
@@ -146,7 +147,10 @@ export function HeroStage({ language }: { language: Language }) {
             const name = heroProject(item).title[language];
             return <button key={item.slug} type="button" data-stage-select={item.slug} aria-label={es ? `Mostrar ${name}` : `Show ${name}`} aria-pressed={index === i} onPointerEnter={event => { if (event.pointerType === "mouse") { setHovered(true); select(i); } }}
               onFocus={event => { setFocused(event.currentTarget.matches(":focus-visible")); select(i); }}
-              onClick={() => select(i)}><span>{name}</span></button>;
+              onClick={() => select(i)}>
+                <span className={item.slug === "gimnasio-premium" ? styles.fullProjectName : undefined}>{name}</span>
+                {item.slug === "gimnasio-premium" && <span className={styles.compactProjectName} aria-hidden="true">{es ? "Gimnasio" : "Gym"}</span>}
+              </button>;
           })}
           {!reduced && !saving && <button type="button" className={styles.playControl} aria-pressed={paused} aria-label={paused ? (es ? "Reanudar el recorrido" : "Resume the tour") : (es ? "Pausar el recorrido" : "Pause the tour")} onClick={() => setPaused(!paused)}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>}
         </div>

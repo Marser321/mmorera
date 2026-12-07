@@ -73,12 +73,12 @@ export async function UnderTheHood({ slug, language, brandSlug }: UnderTheHoodPr
   } as CSSProperties;
 
   return (
-    <section className="mx-auto mt-8 max-w-[1480px] px-5 sm:px-8 lg:px-12" aria-labelledby="case-architecture">
+    <section id="case-architecture" className="mx-auto mt-8 max-w-[1480px] scroll-mt-24 px-5 sm:px-8 lg:px-12" aria-labelledby="case-architecture-title">
       <ArchitectureDisclosure language={language}>
       <div className="grid gap-5 lg:grid-cols-[1fr_minmax(0,28rem)] lg:items-end">
         <div>
           <p className={label}>{copy.kicker}</p>
-          <h2 id="case-architecture" className="mt-4 text-3xl font-medium leading-tight tracking-[-0.04em] text-foreground sm:text-4xl">
+          <h2 id="case-architecture-title" className="mt-4 text-3xl font-medium leading-tight tracking-[-0.04em] text-foreground sm:text-4xl">
             {copy.title}
           </h2>
         </div>

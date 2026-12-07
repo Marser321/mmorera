@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { localePath } from "@/config/site";
@@ -82,15 +83,18 @@ export function EngineRoom({ language }: { language: "es" | "en" }) {
         </div>
 
         {/* Arquitecturas: el diagrama interactivo de cada caso. */}
-        <div className="mt-20">
+        <div className="mt-20" data-engine-architectures>
           <h3 className={subheading}>{c.architecturesTitle[language]}</h3>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-foreground/70">{c.architecturesBody[language]}</p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-3">
             {ENGINE_ARCHITECTURES.map((item) => (
               <li key={item.slug}>
-                <Link href={`${localePath(language, `/casos-de-exito/${item.slug}`)}#case-architecture`} className="group flex h-full min-h-24 flex-col justify-between rounded-2xl border border-foreground/15 p-5 transition-colors hover:border-signal/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  {item.kind && <span className={label}>{item.kind[language]}</span>}
-                  <span className="mt-3 flex items-center justify-between gap-3 text-lg font-medium text-foreground group-hover:text-signal">{item.title[language]}<ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span>
+                <Link href={`${localePath(language, `/casos-de-exito/${item.slug}`)}#case-architecture`} className="group block h-full border-b border-foreground/20 pb-4 hover:border-signal/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <div className="relative aspect-video overflow-hidden rounded-lg bg-card">
+                    <Image src={item.poster} alt="" fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
+                  </div>
+                  <span className={`mt-4 block ${label}`}>{item.sector[language]}</span>
+                  <span className="mt-1 flex items-center justify-between gap-3 text-xl font-medium text-foreground group-hover:text-signal">{item.title[language]}<ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span>
                 </Link>
               </li>
             ))}

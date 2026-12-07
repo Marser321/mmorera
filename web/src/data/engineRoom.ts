@@ -80,11 +80,11 @@ export const ENGINE_RUNS: LocalizedText[] = [
   t("Cabeceras de seguridad (CSP, Referrer-Policy y Permissions-Policy) y un límite al formulario en este sitio.", "Security headers (CSP, Referrer-Policy and Permissions-Policy) and a rate limit on this site's form."),
 ];
 
-/** Casos con diagrama interactivo (architecture/registry). AD Media no se usa como prueba (C10). */
-export const ENGINE_ARCHITECTURES = ["fenix-medical-center", "lb-elite-wash-detail", "new-brothers-barberia"]
+/** Productos del estudio con diagrama interactivo (architecture/registry). */
+export const ENGINE_ARCHITECTURES = ["oficio", "sobremesa", "te-cargo"]
   .flatMap((slug) => {
     const project = getProjectCase(slug);
-    return project ? [{ slug, title: project.title, kind: project.kind }] : [];
+    return project?.showcase ? [{ slug, title: project.title, sector: project.showcase.sector, poster: project.showcase.preview.poster }] : [];
   });
 
 /** Una sola tabla del stack por familia: la misma fuente que el CV y las capacidades. */

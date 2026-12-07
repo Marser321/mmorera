@@ -13,7 +13,7 @@ describe("«Cómo lo construyo» en /sistemas", () => {
   });
 
   it("cada arquitectura enlazada existe, y AD Media no se usa como prueba", () => {
-    assert.ok(ENGINE_ARCHITECTURES.length >= 3);
+    assert.deepEqual(ENGINE_ARCHITECTURES.map((item) => item.slug), ["oficio", "sobremesa", "te-cargo"]);
     for (const item of ENGINE_ARCHITECTURES) assert.ok(hasArchitecture(item.slug), `${item.slug} no tiene diagrama`);
     assert.doesNotMatch(allText + JSON.stringify(ENGINE_ARCHITECTURES), /AD\s*Media/i);
   });
