@@ -11,6 +11,7 @@ import {
 
 /** Escenas de la historia que abre /sistemas. */
 export const OPENING_BEAT_FRAMES = 5 * FILM_FPS;
+export const OPENING_FILM_SRC = "/portfolio/sistemas/recorrido/reserva.mp4";
 
 type OpeningScene = OpeningBeat & {
   image: string;

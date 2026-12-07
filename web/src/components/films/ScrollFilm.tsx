@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Check, Pause, Play } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { FILM_FPS } from "@/data/films/filmTypes";
-import { OPENING_BEATS, SYSTEM_RAIL_STAGES } from "@/data/films/systemsFilms";
+import { OPENING_BEAT_FRAMES, OPENING_BEATS, OPENING_FILM_SRC, SYSTEM_RAIL_STAGES } from "@/data/films/systemsFilms";
 import styles from "./SystemsStory.module.css";
 
 const lastScene = OPENING_BEATS.length - 1;
@@ -15,25 +15,61 @@ export function ScrollFilm() {
   const es = language === "es";
   const [current, setCurrent] = useState(0);
   const [running, setRunning] = useState(false);
+  const [filmVisible, setFilmVisible] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
   const scene = OPENING_BEATS[current];
 
   useEffect(() => {
-    if (!running) return;
-    const timer = window.setTimeout(() => {
-      if (current === lastScene) setRunning(false);
-      else setCurrent(current + 1);
-    }, scene.durationInFrames * 1_000 / FILM_FPS);
-    return () => window.clearTimeout(timer);
-  }, [current, running, scene.durationInFrames]);
+    const node = stage.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) player.current?.pause();
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   function select(index: number) {
+    player.current?.pause();
     setRunning(false);
+    setFilmVisible(false);
+    setFailed(false);
     setCurrent(index);
   }
 
+  function updateChapter(video: HTMLVideoElement) {
+    if (!filmVisible || video.seeking) return;
+    const index = Math.floor(video.currentTime * FILM_FPS / OPENING_BEAT_FRAMES);
+    setCurrent(Math.min(index, lastScene));
+  }
+
+  function showPlaybackError() {
+    setRunning(false);
+    setFilmVisible(false);
+    setFailed(true);
+  }
+
   function togglePlayback() {
-    if (!running && current === lastScene) setCurrent(0);
-    setRunning(!running);
+    const video = player.current;
+    if (!video) return;
+    if (!video.paused) {
+      video.pause();
+      return;
+    }
+
+    if (failed) video.load();
+    setFailed(false);
+    if (filmVisible && video.ended) {
+      video.currentTime = 0;
+      setCurrent(0);
+    } else if (!filmVisible) {
+      video.currentTime = scene.from / FILM_FPS;
+    }
+    void video.play().catch((error: unknown) => {
+      if (!(error instanceof DOMException && error.name === "AbortError")) showPlaybackError();
+    });
   }
 
   return (
@@ -56,15 +92,31 @@ export function ScrollFilm() {
         </div>
       </header>
 
-      <div id="escena-del-sistema" className={styles.screen} data-system-beat={scene.id}>
-        <div className={styles.frame} key={scene.id}>
-          <Image src={scene.image} alt={scene.alt[language]} fill sizes="100vw" loading={current === 0 ? "lazy" : "eager"} />
+      <div id="escena-del-sistema" ref={stage} className={styles.screen} data-system-beat={scene.id}>
+        <div className={styles.frame}>
+          <Image key={scene.id} src={scene.image} alt={scene.alt[language]} fill sizes="100vw" loading={current === 0 ? "lazy" : "eager"} />
+          <video ref={player} src={OPENING_FILM_SRC} className={styles.sceneVideo} data-visible={filmVisible}
+            muted playsInline preload="none" aria-hidden="true"
+            onPlaying={event => {
+              if (!event.currentTarget.paused) {
+                setRunning(true);
+                setFilmVisible(true);
+              }
+            }}
+            onPause={() => setRunning(false)}
+            onEnded={() => setRunning(false)}
+            onTimeUpdate={event => updateChapter(event.currentTarget)}
+            onError={showPlaybackError}
+          />
         </div>
         <div className={`${styles.inner} ${styles.screenInner}`}>
           <article className={styles.mapCopy} aria-live={running ? "off" : "polite"} aria-atomic="true">
             <h3>{scene.title[language]}</h3>
             <p>{scene.caption[language]}</p>
             <p className={styles.record}><time>{scene.time}</time><span>{scene.record[language]}</span></p>
+            {failed && <p className={styles.playbackError} role="status">
+              {es ? "No se pudo cargar el recorrido. Volvé a intentar." : "The story couldn't play. Try again."}
+            </p>}
             {current === lastScene && (
               <ol className={styles.flow} aria-label={es ? "Pasos del sistema" : "System steps"}>
                 {SYSTEM_RAIL_STAGES.map((step, index) => (

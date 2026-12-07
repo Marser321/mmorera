@@ -70,7 +70,9 @@
   color: #f5f2eb;
 }
 .frame { position: absolute; z-index: -1; inset: 0; }
-.frame img { object-fit: cover; object-position: center; }
+.frame :is(img, video) { object-fit: cover; object-position: center; }
+.sceneVideo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sceneVideo[data-visible="false"] { visibility: hidden; }
 .frame::after {
   position: absolute;
   inset: 0;
@@ -107,6 +109,7 @@
   border-top: 1px solid rgb(245 242 235 / .26);
   font-size: .86rem;
 }
+.mapCopy .playbackError { font-size: .85rem; }
 .record time { color: #baf1c8; font-weight: 650; font-variant-numeric: tabular-nums; }
 .flow { display: flex; flex-wrap: wrap; gap: .3rem .64rem; margin-top: .9rem; font-size: .78rem; }
 .flow li { display: inline-flex; align-items: center; gap: .45rem; }

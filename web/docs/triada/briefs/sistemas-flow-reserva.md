@@ -17,7 +17,7 @@ Mostrar qué pasa con una reserva cuando el chat y la agenda están separados, y
 | 0:10–0:15 | Al abrir, el mensaje y el hueco aparecen juntos. Se confirma el turno. | «Con todo conectado, recepción ve el pedido y confirma las diez.» | 09:02 · Turno confirmado para las 10:00 |
 | 0:15–0:20 | La clienta entra. La recepcionista la reconoce y la recibe. | «Y cuando llega, el equipo ya sabe qué necesita.» | 10:00 · Solicitud y turno en la misma ficha |
 
-Locución rioplatense, cercana y sin énfasis publicitario. Dejar entrar el timbre del teléfono en el primer corte y la puerta al final. La versión del sitio muestra por ahora las escenas con texto que se puede leer al ritmo de cada persona.
+Locución rioplatense, cercana y sin énfasis publicitario. Dejar entrar el timbre del teléfono en el primer corte y la puerta al final. El montaje de 20 segundos ya usa las cuatro tomas de Flow. En la web, la narración se lee sobre cada escena y el video empieza desde la escena elegida.
 
 ## Prompts para Flow
 

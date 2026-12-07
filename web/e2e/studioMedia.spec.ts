@@ -37,18 +37,25 @@ test("Dentro del estudio reproduce la copia web y muestra la portada del proyect
   await expect(video).toHaveAttribute("controls", "");
 });
 
-test("Sistemas recorre cuatro escenas y permite volver a la consulta inicial", async ({ page }) => {
+test("Sistemas sincroniza el montaje de Flow y reproduce desde la escena seleccionada", async ({ page }) => {
   await page.goto("/sistemas#recorrido-del-sistema");
   const story = page.locator("[data-systems-map]");
   const active = story.locator("[data-system-beat]");
+  const player = story.locator("video");
+  await expect(player).toHaveAttribute("preload", "none");
   await expect(story.getByRole("group").getByRole("button")).toHaveCount(4);
+
+  await story.getByRole("button", { name: "Ver recorrido" }).click();
+  await expect(player).toHaveAttribute("data-visible", "true");
+  await expect(active).toHaveAttribute("data-system-beat", "gap", { timeout: 12_000 });
+  await story.getByRole("button", { name: "Pausar recorrido" }).click();
+  await expect.poll(() => player.evaluate(video => (video as HTMLVideoElement).paused)).toBe(true);
+
   await story.getByRole("button", { name: "El equipo la recibe" }).click();
   await expect(active).toHaveAttribute("data-system-beat", "system");
   await expect(story.locator("ol li")).toHaveCount(5);
+  await expect(player).toHaveAttribute("data-visible", "false");
   await story.getByRole("button", { name: "Ver recorrido" }).click();
-  await expect(active).toHaveAttribute("data-system-beat", "noise");
-  await expect(active).toHaveAttribute("data-system-beat", "gap", { timeout: 8_000 });
-  await story.getByRole("button", { name: "Pausar recorrido" }).click();
-  await story.getByRole("button", { name: "Escena siguiente" }).click();
-  await expect(active).toHaveAttribute("data-system-beat", "connect");
+  await expect(player).toHaveAttribute("data-visible", "true");
+  await expect.poll(() => player.evaluate(video => (video as HTMLVideoElement).currentTime)).toBeGreaterThan(15);
 });
