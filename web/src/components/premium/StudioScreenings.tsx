@@ -12,7 +12,7 @@ import styles from "./StudioScreenings.module.css";
 const copy = {
   es: {
     title: "Dentro del estudio",
-    intro: "Mirá cómo una idea se convierte en un guion, cómo se organiza una producción y qué ve el equipo que la lleva adelante.",
+    intro: "Mirá un sistema por dentro: lo que ve el cliente, con qué trabaja el equipo y cómo se prepara el contenido de cada marca.",
     list: "Elegir una demostración",
     play: "Reproducir",
     original: "Ver original en Drive",
@@ -21,7 +21,7 @@ const copy = {
   },
   en: {
     title: "Inside the studio",
-    intro: "See how an idea becomes a script, how a production comes together and what the team sees as the work moves forward.",
+    intro: "See a system from the inside: what the customer sees, what the team works with and how content gets made for each brand.",
     list: "Choose a demonstration",
     play: "Play",
     original: "View original on Drive",
