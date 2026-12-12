@@ -34,6 +34,7 @@ const VESPERA = { src: "/portfolio/trailers/vespera-poster.jpg", w: 1280, h: 720
 const AUREA = { src: "/portfolio/clinica-aurea/plan.jpg", w: 1440, h: 900 };
 const DENTAL = { src: "/portfolio/dental-norte/plan.jpg", w: 1440, h: 900 };
 const TIENDA_3D = { src: "/portfolio/tienda-3d-plus/portada.jpg", w: 1440, h: 900 };
+const DENTAL_WEB = { src: "/portfolio/dental-norte/portada.jpg", w: 1440, h: 900 };
 
 export const CAPABILITY_CASES: Record<Family, CapabilityCase[]> = {
   AI: [
@@ -54,7 +55,7 @@ export const CAPABILITY_CASES: Record<Family, CapabilityCase[]> = {
   Web: [
     { slug: "evowrap", chapter: "selector", still: "hero", line: { es: "EvoWrap: configurador 3D de acabados sobre el vehículo.", en: "EvoWrap: a 3D finish configurator on the vehicle." } },
     { slug: "autohub-360", chapter: "tour", still: "hero", line: { es: "AutoHub 360: el interior del auto en 360°, con puntos para explorar.", en: "AutoHub 360: the car's interior in 360°, with points to explore." } },
-    { slug: "america-tramites", chapter: "staged", still: "hero", line: { es: "América Trámites: un recorrido por etapas que aclara el alcance antes de pedir ayuda.", en: "América Trámites: a staged journey that clarifies scope before asking for help." } },
+    { slug: "dental-norte", image: DENTAL_WEB, line: { es: "Dental Norte: la web explica cada tratamiento y lleva a pedir la visita.", en: "Dental Norte: the site explains each treatment and leads to booking a visit." } },
     { slug: "vespera", image: VESPERA, line: { es: "Vespera: la portada es un vuelo que se recorre con el scroll.", en: "Vespera: the home page is a flight you scroll through." } },
   ],
   Commerce: [

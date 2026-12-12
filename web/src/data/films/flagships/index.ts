@@ -1,4 +1,3 @@
-import { AT_CHAPTERS, AT_DURATION, AT_SCENES } from "./americaTramites";
 import { AUTOHUB_CHAPTERS, AUTOHUB_DURATION, AUTOHUB_SCENES } from "./autohub360";
 import { DOGE_CHAPTERS, DOGE_DURATION, DOGE_SCENES } from "./dogeSm";
 import { EVO_CHAPTERS, EVO_DURATION, EVO_SCENES } from "./evowrap";
@@ -14,7 +13,6 @@ import type { FlagshipFilm } from "./types";
  * carga recién cuando el film se monta (cada página baja solo el suyo).
  */
 export const FLAGSHIP_FILMS: Record<string, FlagshipFilm> = {
-  "america-tramites": { slug: "america-tramites", scenes: [...AT_SCENES], durationInFrames: AT_DURATION, chapters: AT_CHAPTERS },
   "autohub-360": { slug: "autohub-360", scenes: [...AUTOHUB_SCENES], durationInFrames: AUTOHUB_DURATION, chapters: [...AUTOHUB_CHAPTERS] },
   "doge-sm": { slug: "doge-sm", scenes: [...DOGE_SCENES], durationInFrames: DOGE_DURATION, chapters: [...DOGE_CHAPTERS] },
   evowrap: { slug: "evowrap", scenes: [...EVO_SCENES], durationInFrames: EVO_DURATION, chapters: EVO_CHAPTERS },

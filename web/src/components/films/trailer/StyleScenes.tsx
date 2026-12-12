@@ -9,7 +9,7 @@ import { C, EASE_IN, EASE_IN_OUT, EASE_OUT, FONT, Flash, SceneChip, SceneHeader,
 
 // ── El puente: de una toma a las webs ─────────────────────────────────────
 
-const SITES = ["america-tramites", "autohub-360", "doge-sm", "evowrap", "hub-profesional-ai", "lnb-saas", "new-brothers-barberia", "punta-360"];
+const SITES = ["autohub-360", "doge-sm", "evowrap", "hub-profesional-ai", "lnb-saas", "new-brothers-barberia", "punta-360"];
 /** Capturas con personas: quedan fuera del mosaico. */
 const WITH_PEOPLE = ["new-brothers-barberia-desktop-3"];
 /** Capturas del sitio para el mosaico (doge-sm no cargó en el teléfono). */

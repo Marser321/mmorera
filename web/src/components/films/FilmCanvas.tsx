@@ -29,7 +29,6 @@ type FlagshipModule = { default: React.ComponentType<{ language: FilmLanguage }>
  * funciones viven a nivel de módulo (referencia estable para el Player).
  */
 const FLAGSHIP_LOADERS: Record<string, () => Promise<FlagshipModule>> = {
-  "america-tramites": () => import("./compositions/AmericaTramitesFilm").then((module) => ({ default: module.AmericaTramitesFilm })),
   "autohub-360": () => import("./compositions/Autohub360Film").then((module) => ({ default: module.Autohub360Film })),
   "doge-sm": () => import("./compositions/DogeSmFilm").then((module) => ({ default: module.DogeSmFilm })),
   evowrap: () => import("./compositions/EvowrapFilm").then((module) => ({ default: module.EvowrapFilm })),
