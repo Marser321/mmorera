@@ -44,7 +44,10 @@ export function useVisitaDemo(pagina: string, origenFijo?: string | null) {
         // Sin sessionStorage: la visita igual se registra.
       }
     }
-    registrar("vista");
+    // Al hidratar con movimiento reducido se retira Lenis y se vuelve a
+    // montar la página. Solo cuenta la vista que llegó a mostrarse.
+    const vista = requestAnimationFrame(() => registrar("vista"));
+    return () => cancelAnimationFrame(vista);
   }, [registrar, fijo]);
 
   return { de, registrar };

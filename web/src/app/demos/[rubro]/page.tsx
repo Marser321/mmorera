@@ -16,7 +16,11 @@ export async function generateMetadata({ params }: { params: Promise<{ rubro: st
   if (!esRubro(rubro)) return {};
   const data = RUBROS[rubro];
   const title = `Demo para ${data.etiqueta.toLowerCase()}`;
-  const og = rubro === "consulta" ? "/demos/clinicas/og.jpg" : "/portfolio/gimnasio-premium/comunidad-social.jpg";
+  const og = {
+    salones: "/oficio/og.jpg",
+    consulta: "/demos/clinicas/og.jpg",
+    gimnasios: "/portfolio/gimnasio-premium/comunidad-social.jpg",
+  }[rubro];
   return {
     title,
     description: data.bajada,

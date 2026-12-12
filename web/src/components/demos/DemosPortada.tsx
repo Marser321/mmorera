@@ -11,7 +11,7 @@ import { useVisitaDemo } from "./useVisitaDemo";
 
 const container = "mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12";
 
-type PuertaDemo = { href: string; etiqueta: string; puerta: string; previa?: boolean; poster: string; clip: string };
+type PuertaDemo = { href: string; etiqueta: string; puerta: string; previa?: boolean; poster: string; clip?: string };
 
 /**
  * Una puerta por rubro de la edición premium. La plataforma de crédito no tiene puerta aquí:
@@ -20,8 +20,8 @@ type PuertaDemo = { href: string; etiqueta: string; puerta: string; previa?: boo
 const PUERTAS: PuertaDemo[] = [
   ...RUBRO_IDS.map((id): PuertaDemo => ({
     href: `/demos/${id}`, etiqueta: RUBROS[id].etiqueta, puerta: RUBROS[id].puerta, previa: RUBROS[id].estado === "previa",
-    poster: id === "gimnasios" ? "/portfolio/gimnasio-premium/comunidad.webp" : "/demos/gimnasios/entrenador.webp",
-    clip: id === "gimnasios" ? "/portfolio/gimnasio-premium/comunidad.mp4" : "/demos/gimnasios/entrenador.mp4",
+    poster: id === "gimnasios" ? "/portfolio/gimnasio-premium/comunidad.webp" : RUBROS[id].adelanto.poster,
+    clip: id === "gimnasios" ? "/portfolio/gimnasio-premium/comunidad.mp4" : RUBROS[id].adelanto.mp4,
   })),
 ];
 
@@ -31,7 +31,7 @@ function Puerta({ puerta: medio, numero }: { puerta: PuertaDemo; numero: number 
   const reducido = useReducedMotionSafe() === true;
 
   const entrar = () => {
-    if (reducido) return;
+    if (reducido || !medio.clip) return;
     setEncima(true);
     const v = video.current;
     if (v) {
@@ -106,7 +106,7 @@ export function DemosPortada() {
         </p>
       </header>
 
-      <section aria-label="Demos" className={`${container} grid gap-12 border-t border-foreground/15 pt-12 md:grid-cols-2 md:gap-8 sm:pt-16`}>
+      <section aria-label="Demos" className={`${container} grid gap-12 border-t border-foreground/15 pt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3 sm:pt-16`}>
         {PUERTAS.map((p, i) => (
           <Puerta key={p.href} puerta={p} numero={i + 1} />
         ))}

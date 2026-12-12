@@ -2,9 +2,12 @@
 
 import { useCallback, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { SITE_IDENTITY } from "@/config/site";
 import type { EscenaDemo, RubroDemo } from "@/data/demos";
+import { WhatsAppFab } from "@/components/shared/WhatsAppFab";
 import { AdelantoFilm } from "./AdelantoFilm";
 import { ClinicasEnEscena } from "./ClinicasEnEscena";
 import { DemoStage } from "./DemoStage";
@@ -12,7 +15,7 @@ import { EscenaCard } from "./EscenaCard";
 import { useVisitaDemo } from "./useVisitaDemo";
 
 const container = "mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12";
-const TONOS: Record<RubroDemo["id"], string> = { gimnasios: "#D4A373", consulta: "#9CC5A1" };
+const TONOS: Record<RubroDemo["id"], string> = { gimnasios: "#D4A373", consulta: "#9CC5A1", salones: "#E6BAA6" };
 
 /** El mensaje de WhatsApp ya dice qué demo vio y quién lo mandó. */
 export function enlaceWhatsApp(rubro: RubroDemo, de: string | null, negocio?: string) {
@@ -37,18 +40,23 @@ export function DemoRubroExperience({ rubro, negocio }: { rubro: RubroDemo; nego
     registrar("demo");
   }, [registrar]);
 
-  const bajarAlMarco = () => escenario.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const reducido = useReducedMotionSafe();
+  const bajarAlMarco = useCallback(() => {
+    escenario.current?.focus({ preventScroll: true });
+    escenario.current?.scrollIntoView({ behavior: reducido ? "instant" : "smooth", block: "start" });
+  }, [reducido]);
 
   const elegir = useCallback(
     (nueva: EscenaDemo | null, bajar = false) => {
       setEscena(nueva);
       if (nueva) registrar("escena", nueva.id);
       if (nueva?.destino.tipo !== "pronto") cargar();
-      if (bajar) escenario.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (bajar) bajarAlMarco();
     },
-    [cargar, registrar],
+    [bajarAlMarco, cargar, registrar],
   );
 
+  const salon = rubro.id === "salones";
   const whatsapp = enlaceWhatsApp(rubro, de, negocio?.nombre);
   const brief = `/aplicar${de ? `?de=${de}` : ""}`;
   const tono = { "--tono": TONOS[rubro.id] } as CSSProperties;
@@ -65,7 +73,8 @@ export function DemoRubroExperience({ rubro, negocio }: { rubro: RubroDemo; nego
     : rubro.paraSocios;
 
   return (
-    <main id="contenido-principal" style={tono} className="bg-background pb-0 pt-32 sm:pt-40">
+    <main id="contenido-principal" style={tono} className="bg-background pb-0 pt-32 [overflow-wrap:anywhere] sm:pt-40">
+      {salon && <WhatsAppFab href={whatsapp} onClick={() => registrar("contacto", "whatsapp")} />}
       <header className={`${container} pb-14 sm:pb-20 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-14`}>
         <div>
           <p className="tono-texto text-xs font-medium uppercase tracking-[.16em]">
@@ -99,7 +108,22 @@ export function DemoRubroExperience({ rubro, negocio }: { rubro: RubroDemo; nego
           </div>
         </div>
         <div className="mt-12 lg:mt-0">
-          {rubro.id === "consulta" ? (
+          {!rubro.adelanto.mp4 ? (
+            <figure className="relative overflow-hidden rounded-[1.6rem]">
+              <Image
+                src={rubro.adelanto.poster}
+                width={720}
+                height={405}
+                priority
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                alt={rubro.adelanto.rotulo}
+                className="aspect-[16/10] w-full object-cover"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-5 pb-5 pt-12 text-sm text-white">
+                {rubro.aviso}
+              </figcaption>
+            </figure>
+          ) : rubro.id === "consulta" ? (
             <video
               className="block aspect-video w-full rounded-[1.6rem] bg-[#171713]"
               src={rubro.adelanto.mp4}
@@ -129,21 +153,28 @@ export function DemoRubroExperience({ rubro, negocio }: { rubro: RubroDemo; nego
       <section id="escenas" aria-labelledby="escenas-titulo" className={`${container} scroll-mt-24 border-t border-foreground/15 py-14 sm:py-20`}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="escenas-titulo" className="text-[clamp(1.8rem,3vw,3rem)] font-medium leading-tight tracking-[-.03em] text-foreground">
-            {rubro.id === "consulta" ? "Explora el trabajo de recepción." : "Cuatro escenas, una sola casa."}
+            {salon ? "Una cita, paso a paso." : rubro.id === "consulta" ? "Explora el trabajo de recepción." : "Cuatro escenas, una sola casa."}
           </h2>
           <p className="max-w-sm text-sm leading-relaxed text-foreground/65">
-            Pasa el mouse para ver cada una en movimiento. Elige una y se abre en la demo.
+            {salon
+              ? "Elige una escena para probar la reserva o entrar al panel del salón."
+              : "Pasa el mouse para ver cada una en movimiento. Elige una y se abre en la demo."}
           </p>
         </div>
-        <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
+        <div className={`mt-10 grid gap-x-6 gap-y-12 ${salon ? "md:grid-cols-3" : "sm:grid-cols-2 xl:grid-cols-4"}`}>
           {rubro.escenas.map((e, i) => (
             <EscenaCard key={e.id} escena={e} numero={i + 1} activa={escena?.id === e.id} onElegir={(x) => elegir(x, true)} />
           ))}
         </div>
       </section>
 
-      <section ref={escenario} id="demo" aria-label="La demo" className={`${container} scroll-mt-20 pb-20 sm:pb-28`}>
+      <section ref={escenario} tabIndex={-1} id="demo" aria-label="La demo" className={`${container} scroll-mt-20 pb-20 sm:pb-28`}>
         {rubro.aviso && <p className="mb-4 font-mono text-[10px] uppercase tracking-[.16em] text-foreground/60">{rubro.aviso}</p>}
+        {escena?.destino.tipo === "salon" && (
+          <p role="status" className="mb-4 text-base text-foreground">
+            <strong>{escena.titulo} · </strong>{escena.destino.guia}
+          </p>
+        )}
         <DemoStage rubro={rubro} escena={escena} cargado={cargado} onCargar={cargar} onElegir={(x) => elegir(x)} />
       </section>
 
