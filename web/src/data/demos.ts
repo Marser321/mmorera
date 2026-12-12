@@ -10,8 +10,8 @@
 const PREMIUM = "https://premium.smorera.tech";
 const OFICIO = "https://oficio.mmorera.agency";
 
-export type RubroId = "gimnasios" | "consulta";
-export type EscenaId = "panel" | "socio" | "entrenador" | "web";
+export type RubroId = "gimnasios" | "consulta" | "salones";
+export type EscenaId = "panel" | "socio" | "entrenador" | "web" | "reserva" | "agenda" | "ficha";
 
 interface MarcaDemo {
   /** Nombre del negocio de ejemplo. */
@@ -34,6 +34,7 @@ export interface EscenaDemo {
     | { tipo: "sitio"; ruta: string }
     /** Oficio, abierto en la tarjeta del rubro (`dental` o `clinic`). */
     | { tipo: "oficio"; rubro: "dental" | "clinic" }
+    | { tipo: "salon"; vista: "reserva" | "agenda" | "ficha"; guia: string }
     | { tipo: "pronto"; nota: string };
   poster: string;
   clip?: string;
@@ -53,7 +54,7 @@ export interface RubroDemo {
   puerta: string;
   marca: MarcaDemo;
   /** El film de la página (o un adelanto mudo mientras no lo hay). */
-  adelanto: { mp4: string; poster: string; rotulo: string; conSonido?: boolean };
+  adelanto: { mp4?: string; poster: string; rotulo: string; conSonido?: boolean };
   escenas: EscenaDemo[];
   /** Lo que se le promete a quien revende o acompaña al negocio. */
   paraSocios: { titulo: string; puntos: string[] };
@@ -118,6 +119,53 @@ export const RUBROS: Record<RubroId, RubroDemo> = {
         "Tú sumas una pieza que tus clientes usan todos los días.",
       ],
     },
+  },
+  salones: {
+    id: "salones",
+    estado: "lista",
+    app: "oficio",
+    etiqueta: "Salones de belleza",
+    titulo: "Del primer turno a la próxima visita.",
+    bajada:
+      "Tu clienta elige servicio y hora desde el teléfono. En recepción ves quién llega, quién la atiende y qué se hizo en la visita anterior.",
+    puerta: "Reservas desde el teléfono, agenda del equipo e historial de servicios.",
+    marca: { n: "Estética", m: "E", a: "salvia", r: "estudio" },
+    adelanto: {
+      poster: "/portfolio/oficio/rubro-beauty.webp",
+      rotulo: "Cabina de tratamientos del salón de ejemplo",
+    },
+    escenas: [
+      {
+        id: "reserva",
+        titulo: "La reserva",
+        linea: "Tu clienta elige el servicio, la profesional y la hora desde su teléfono.",
+        destino: { tipo: "salon", vista: "reserva", guia: "Elige un servicio y consulta los horarios disponibles." },
+        poster: "/demos/salones/reserva.webp",
+      },
+      {
+        id: "agenda",
+        titulo: "La agenda",
+        linea: "Revisa los turnos del día y registra la llegada de cada clienta.",
+        destino: { tipo: "salon", vista: "agenda", guia: "En Estética, elige Entrar y abre Agenda en el panel de recepción." },
+        poster: "/demos/salones/agenda.webp",
+      },
+      {
+        id: "ficha",
+        titulo: "La ficha",
+        linea: "Consulta el historial de servicios y las fechas de las visitas anteriores.",
+        destino: { tipo: "salon", vista: "ficha", guia: "En el panel de Estética, abre Clientes y elige un nombre para ver su historial." },
+        poster: "/demos/salones/ficha.webp",
+      },
+    ],
+    paraSocios: {
+      titulo: "Para quien acompaña a salones",
+      puntos: [
+        "La web lleva la marca y los servicios de cada salón.",
+        "La recepción trabaja con los horarios del equipo.",
+        "Acompaño al equipo desde la primera reserva.",
+      ],
+    },
+    aviso: "Demostración con datos de ejemplo",
   },
   consulta: {
     id: "consulta",
@@ -184,6 +232,13 @@ export const RUBRO_IDS = Object.keys(RUBROS) as RubroId[];
 
 /** La dirección que carga el marco para una escena. Nunca se muestra en el texto. */
 export function srcDeEscena(rubro: RubroDemo, escena: EscenaDemo | null): string | null {
+  // La agenda y la ficha se eligen dentro de Oficio, después de entrar al salón.
+  if (rubro.id === "salones") {
+    if (!escena || (escena.destino.tipo === "salon" && escena.destino.vista === "reserva")) {
+      return "https://srv1803764.hstgr.cloud:8443/estetica";
+    }
+    return `${OFICIO}/#demo-beauty`;
+  }
   if (rubro.app === "oficio") {
     const destino = escena?.destino;
     return `${OFICIO}/?rubro=${destino?.tipo === "oficio" ? destino.rubro : "dental"}`;
@@ -192,7 +247,7 @@ export function srcDeEscena(rubro: RubroDemo, escena: EscenaDemo | null): string
   // Recorrido libre: el simulador elige el dispositivo según el ancho (teléfono en el celular).
   if (!escena) return `${PREMIUM}/demo?${params}&recorrido=llegada`;
   const destino = escena.destino;
-  if (destino.tipo === "pronto") return null;
+  if (destino.tipo === "pronto" || destino.tipo === "salon") return null;
   if (destino.tipo === "sitio") return `${PREMIUM}${destino.ruta}?${params}`;
   if (destino.tipo === "oficio") return `${OFICIO}/?rubro=${destino.rubro}`;
   params.set("recorrido", destino.recorrido);

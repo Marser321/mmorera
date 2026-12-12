@@ -13,7 +13,7 @@ import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
  */
 const DOCK_ROUTES = new Set(["/", "/estudio", "/agentes", "/sistemas", "/fabricas", "/casos-de-exito"]);
 
-export function WhatsAppFab() {
+export function WhatsAppFab({ href, onClick }: { href?: string; onClick?: () => void }) {
   const pathname = usePathname();
   const { language } = useLanguage();
   const reduceMotion = useReducedMotionSafe();
@@ -22,10 +22,13 @@ export function WhatsAppFab() {
   // Donde hay barra de capítulos (home, servicios y casos), WhatsApp va dentro de la barra.
   const route = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
   if (DOCK_ROUTES.has(route)) return null;
+  // La demo de salón ya aporta su botón con el nombre del negocio.
+  if (!href && (route.startsWith("/oficio/") || route === "/demos/salones")) return null;
 
   return (
     <motion.a
-      href={SITE_IDENTITY.contact.whatsapp}
+      href={href ?? SITE_IDENTITY.contact.whatsapp}
+      onClick={onClick}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}

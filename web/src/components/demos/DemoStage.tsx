@@ -63,7 +63,7 @@ export function DemoStage({
   }, [inmersivo, lenis]);
 
   const pestanas: { id: string; titulo: string; escena: EscenaDemo | null }[] = [
-    { id: "libre", titulo: "Recorrido libre", escena: null },
+    ...(rubro.id === "salones" ? [] : [{ id: "libre", titulo: "Recorrido libre", escena: null }]),
     ...rubro.escenas.map((e) => ({ id: e.id, titulo: e.titulo, escena: e })),
   ];
 
@@ -88,7 +88,7 @@ export function DemoStage({
         </span>
         <div role="tablist" aria-label="Escenas de la demo" className="-my-1 flex min-w-0 flex-1 gap-1 overflow-x-auto py-1 [mask-image:linear-gradient(to_right,#000_85%,transparent)] [scrollbar-width:none] sm:[mask-image:none]">
           {pestanas.map((p) => {
-            const activa = (escena?.id ?? "libre") === p.id;
+            const activa = (escena?.id ?? (rubro.id === "salones" ? "reserva" : "libre")) === p.id;
             return (
               <button
                 key={p.id}
@@ -97,7 +97,7 @@ export function DemoStage({
                 aria-selected={activa}
                 onClick={() => onElegir(p.escena)}
                 className={cn(
-                  "min-h-9 shrink-0 rounded-full px-3 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ECE7DD]",
+                  "min-h-11 shrink-0 rounded-full px-3 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ECE7DD]",
                   activa ? "bg-[#ECE7DD] text-[#0B0B0A]" : "text-[#ECE7DD]/70 hover:bg-white/10 hover:text-[#ECE7DD]",
                 )}
               >
@@ -110,7 +110,7 @@ export function DemoStage({
           <button
             type="button"
             onClick={() => setVuelta((v) => v + 1)}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#ECE7DD]/70 hover:bg-white/10 hover:text-[#ECE7DD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ECE7DD]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#ECE7DD]/70 hover:bg-white/10 hover:text-[#ECE7DD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ECE7DD]"
           >
             <RotateCcw aria-hidden="true" className="h-4 w-4" />
             <span className="sr-only">Empezar de nuevo</span>
@@ -123,7 +123,7 @@ export function DemoStage({
             setInmersivo((v) => !v);
           }}
           aria-pressed={inmersivo}
-          className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 text-xs text-[#ECE7DD]/80 hover:bg-white/10 hover:text-[#ECE7DD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ECE7DD]"
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-3 text-xs text-[#ECE7DD]/80 hover:bg-white/10 hover:text-[#ECE7DD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ECE7DD]"
         >
           {inmersivo ? <Minimize2 aria-hidden="true" className="h-4 w-4" /> : <Maximize2 aria-hidden="true" className="h-4 w-4" />}
           <span className="hidden sm:inline">{inmersivo ? "Salir" : "Pantalla completa"}</span>
@@ -143,11 +143,11 @@ export function DemoStage({
             <div
               aria-hidden="true"
               className={cn(
-                "absolute inset-0 z-10 flex items-center justify-center bg-[#0B0B0A] transition-opacity duration-700",
-                listo ? "pointer-events-none opacity-0 delay-700" : "opacity-100",
+                "absolute inset-0 z-10 flex items-center justify-center bg-[#0B0B0A] transition-opacity duration-700 motion-reduce:transition-none",
+                listo ? "pointer-events-none opacity-0 motion-safe:delay-700" : "opacity-100",
               )}
             >
-              <span className="font-mono text-[10px] uppercase tracking-[.2em] text-[#ECE7DD]/60 motion-safe:animate-pulse">Abriendo la casa…</span>
+              <span className="font-mono text-[10px] uppercase tracking-[.2em] text-[#ECE7DD]/60 motion-safe:animate-pulse">Abriendo la demo…</span>
             </div>
             <iframe
               key={clave}

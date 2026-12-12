@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DemosPortada } from "@/components/demos/DemosPortada";
 
-const description = "Las apps que construyo para gimnasios y consultas, para probar aquí mismo con datos de ejemplo.";
+const description = "Las apps que construyo para gimnasios, salones y consultas, para probar aquí mismo con datos de ejemplo.";
 
 export const metadata: Metadata = {
   title: "Demos",
