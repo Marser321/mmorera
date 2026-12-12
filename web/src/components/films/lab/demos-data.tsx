@@ -15,33 +15,33 @@ import type { LabDemo } from "./types";
 export const DEMOS_DATA: Record<string, LabDemo> = {
   EvidenceLedger: {
     duration: 300,
-    brand: "fenix-medical-center",
+    brand: "new-brothers-barberia",
     render: ({ language, format }) => <EvidenceLedger box={safeArea(format)} duration={300} {...DEMO_LEDGER[language]} language={language} sampleLabel={DATA_SAMPLE_LABEL[language]} />,
   },
   FactWall: {
     duration: 240,
-    brand: "ad-media-solution",
+    brand: "new-brothers-barberia",
     render: ({ language, format }) => <FactWall box={safeArea(format)} duration={240} facts={DEMO_FACTS[language]} language={language} sampleLabel={DATA_SAMPLE_LABEL[language]} />,
   },
   /** La misma escena con `countUp`: cuenta hasta cada valor (solo para datos de ejemplo). */
   FactWallConConteo: {
     duration: 240,
-    brand: "ad-media-solution",
+    brand: "new-brothers-barberia",
     render: ({ language, format }) => <FactWall box={safeArea(format)} duration={240} facts={DEMO_FACTS[language]} language={language} sampleLabel={DATA_SAMPLE_LABEL[language]} countUp />,
   },
   ChecklistGrid: {
     duration: 240,
-    brand: "ad-media-solution",
+    brand: "new-brothers-barberia",
     render: ({ language, format }) => <ChecklistGrid box={safeArea(format)} duration={240} {...DEMO_CHECKLIST[language]} language={language} sampleLabel={DATA_SAMPLE_LABEL[language]} />,
   },
   KeywordSearch: {
     duration: 300,
-    brand: "ad-media-solution",
+    brand: "new-brothers-barberia",
     render: ({ language, format }) => <KeywordSearch box={safeArea(format)} duration={300} {...DEMO_SEARCH[language]} language={language} sampleLabel={DATA_SAMPLE_LABEL[language]} />,
   },
   ScriptTimeline: {
     duration: 300,
-    brand: "fenix-medical-center",
+    brand: "new-brothers-barberia",
     render: ({ language, format }) => <ScriptTimeline box={safeArea(format)} duration={300} {...DEMO_SCRIPT[language]} language={language} sampleLabel={DATA_SAMPLE_LABEL[language]} />,
   },
 };

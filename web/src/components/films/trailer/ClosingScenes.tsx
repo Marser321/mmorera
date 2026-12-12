@@ -31,8 +31,8 @@ function highlight(line: string): ReactNode[] {
 }
 
 /**
- * 16 · Código (51–54 s). La revelación: este mismo video, como código y
- * como línea de tiempo, con el cabezal recorriendo sus diecisiete escenas.
+ * 13 · Código (41–44 s). La revelación: este mismo video, como código y
+ * como línea de tiempo, con el cabezal recorriendo sus catorce escenas.
  */
 export function CodeScene({ language }: { language: FilmLanguage }) {
   const frame = useCurrentFrame();
@@ -102,7 +102,7 @@ export function CodeScene({ language }: { language: FilmLanguage }) {
 }
 
 /**
- * 17 · Cierre (54–60 s). Las partículas del sitio dibujan el monograma; queda
+ * 14 · Cierre (44–50 s). Las partículas del sitio dibujan el monograma; queda
  * la marca con su textura de piedra, el servicio, la capa humana y la dirección.
  */
 export function FinaleScene({ language }: { language: FilmLanguage }) {

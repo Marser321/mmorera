@@ -17,9 +17,19 @@ import { CAPABILITY_MONTAGE, capabilityIntroLayout } from "./capabilityFilmLayou
 const FORMATS = ["landscape", "portrait"] as const;
 const LANGUAGES = ["es", "en"] as const;
 
-/** Medida real de un JPEG (marcador SOF0/SOF2). */
+/** Medida real de un WebP (VP8, VP8L o VP8X). */
+function webpSize(data: Buffer) {
+  const chunk = data.toString("ascii", 12, 16);
+  if (chunk === "VP8X") return { w: 1 + data.readUIntLE(24, 3), h: 1 + data.readUIntLE(27, 3) };
+  if (chunk === "VP8 ") return { w: data.readUInt16LE(26) & 0x3fff, h: data.readUInt16LE(28) & 0x3fff };
+  const bits = data.readUInt32LE(21);
+  return { w: 1 + (bits & 0x3fff), h: 1 + ((bits >> 14) & 0x3fff) };
+}
+
+/** Medida real de un JPEG (marcador SOF0/SOF2) o de un WebP. */
 function jpegSize(path: string) {
   const data = readFileSync(path);
+  if (data.toString("ascii", 0, 4) === "RIFF" && data.toString("ascii", 8, 12) === "WEBP") return webpSize(data);
   let offset = 2;
   while (offset < data.length) {
     const marker = data[offset + 1];
@@ -69,7 +79,7 @@ test("films por capacidad: datos", async (t) => {
         assertHonestCopy([film.intro.title, film.intro.blurb, ...film.cases.map((item) => item.text)]);
       }
     }
-    assert.deepEqual(splitCaseLine("Fénix: reserva en 3 pasos."), { name: "Fénix", text: "Reserva en 3 pasos." });
+    assert.deepEqual(splitCaseLine("Oficio: reserva en 3 pasos."), { name: "Oficio", text: "Reserva en 3 pasos." });
   });
 });
 

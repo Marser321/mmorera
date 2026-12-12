@@ -44,8 +44,8 @@ describe("film de la portada de cada servicio", () => {
   it("la plantilla muestra el film, con su pie y el enlace al caso", () => {
     const html = renderToStaticMarkup(createElement(ServicePage, { content: SERVICE_PAGES.estudio, language: "es", heroFilm: getServiceHeroFilm("estudio", "es") }));
     assert.match(html, /data-service-hero-film/);
-    assert.match(html, /Caso real · L&amp;B Elite Wash &amp; Detail/);
-    assert.match(html, /href="\/casos-de-exito\/lb-elite-wash-detail"/);
+    assert.match(html, /Producto propio · Dental Norte, demo/);
+    assert.match(html, /href="\/casos-de-exito\/dental-norte"/);
     assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
     // El color del servicio tiñe la página y «Cómo trabajamos» pasa a ser una escena de cine con el fondo del film.
     assert.match(html, /data-service-tone="#3F8CFF"/);

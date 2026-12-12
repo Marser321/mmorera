@@ -9,9 +9,9 @@ import { C, EASE_IN, EASE_IN_OUT, EASE_OUT, FONT, Flash, SceneChip, SceneHeader,
 
 // ── El puente: de una toma a las webs ─────────────────────────────────────
 
-const SITES = ["ad-media-solution", "america-tramites", "autohub-360", "doge-sm", "evowrap", "hub-profesional-ai", "lb-elite-wash-detail", "lnb-saas", "new-brothers-barberia", "punta-360", "rangel-oviedo-group", "truckers-choice"];
+const SITES = ["america-tramites", "autohub-360", "doge-sm", "evowrap", "hub-profesional-ai", "lnb-saas", "new-brothers-barberia", "punta-360"];
 /** Capturas con personas: quedan fuera del mosaico. */
-const WITH_PEOPLE = ["new-brothers-barberia-desktop-3", "truckers-choice-desktop-3"];
+const WITH_PEOPLE = ["new-brothers-barberia-desktop-3"];
 /** Capturas del sitio para el mosaico (doge-sm no cargó en el teléfono). */
 const DESKTOP = SITES.flatMap((site) => [1, 2, 3].map((n) => `portfolio/shots/${site}-desktop-${n}.jpg`)).filter((src) => !WITH_PEOPLE.some((shot) => src.includes(shot)));
 const MOBILE = SITES.filter((site) => site !== "doge-sm").flatMap((site) => [1, 2].map((n) => `portfolio/shots/${site}-mobile-${n}.jpg`));
@@ -90,15 +90,13 @@ export function BridgeScene({ language }: { language: FilmLanguage }) {
   );
 }
 
-// ── Los siete estilos ─────────────────────────────────────────────────────
+// ── Los cuatro estilos ─────────────────────────────────────────────────────
 
 /** Desde qué cuadro de cada muestra arranca su tramo en el trailer. */
-const TRAILER_OFFSET: Record<SampleId, number> = { persona: 0, empresa: 8, vsl: 0, reel: 30, historia: 50, cuadrado: 0, carrusel: 0 };
+const TRAILER_OFFSET: Record<SampleId, number> = { persona: 0, reel: 30, historia: 50, carrusel: 0 };
 
 /** Dónde va el rótulo cuando la muestra llena la pantalla: en un lugar libre de su propia interfaz. */
 const LABEL_SPOT: Partial<Record<SampleId, CSSProperties>> = {
-  empresa: { left: 56, bottom: 12 }, // dentro de la franja de cine
-  vsl: { left: 56, bottom: 118 }, // sobre los capítulos del reproductor
   reel: { left: 40, top: 40 },
   historia: { left: 40, bottom: 156 },
 };
@@ -151,7 +149,7 @@ function SampleAmbient({ id, language, offset }: { id: SampleId; language: FilmL
   );
 }
 
-/** El índice de los siete estilos, con el actual marcado. */
+/** El índice de los cuatro estilos, con el actual marcado. */
 function StyleIndex({ active, language, land }: { active: number; language: FilmLanguage; land: boolean }) {
   return (
     <div style={land ? { position: "absolute", left: 110, top: 640, display: "flex", flexDirection: "column", gap: 10 } : { position: "absolute", left: 80, right: 80, top: 1678, display: "flex", justifyContent: "space-between" }}>
@@ -240,7 +238,7 @@ function whip(frame: number, duration: number, index: number, span: number) {
 }
 
 /**
- * 08–14 · Los estilos (24–47 s). Cada uno es una muestra terminada, con la
+ * 08–11 · Los estilos (24–37 s). Cada uno es una muestra terminada, con la
  * marca de la web de donde sale su material: persona, empresa, VSL, reel,
  * historia, cuadrado y carrusel, un corte por estilo en el pulso. Las que
  * tienen el mismo formato que el video van a pantalla completa.
@@ -340,7 +338,7 @@ export function StyleScene({ id, language }: { id: SampleId; language: FilmLangu
   );
 }
 
-// ── El muro: las siete juntas, en los dos idiomas ─────────────────────────
+// ── El muro: las cuatro juntas, en los dos idiomas ─────────────────────────
 
 /** Cambia un texto por otro con letras que giran (determinístico). */
 function scramble(from: string, to: string, frame: number, at: number) {
@@ -360,27 +358,21 @@ function scramble(from: string, to: string, frame: number, at: number) {
 /** Dónde cae cada muestra en el muro: centro, ancho, giro y qué tramo muestra. */
 const WALL: Record<"portrait" | "landscape", Record<SampleId, { cx: number; cy: number; width: number; rotate: number; offset: number }>> = {
   portrait: {
-    empresa: { cx: 370, cy: 600, width: 620, rotate: -3, offset: 196 },
-    cuadrado: { cx: 840, cy: 590, width: 330, rotate: 4, offset: 196 },
     reel: { cx: 220, cy: 1060, width: 300, rotate: -4, offset: 190 },
     historia: { cx: 545, cy: 1030, width: 300, rotate: 2, offset: 140 },
     persona: { cx: 875, cy: 1070, width: 300, rotate: 5, offset: 190 },
-    vsl: { cx: 380, cy: 1475, width: 600, rotate: 3, offset: 196 },
     carrusel: { cx: 860, cy: 1480, width: 310, rotate: -3, offset: 0 },
   },
   landscape: {
     reel: { cx: 270, cy: 600, width: 400, rotate: -3, offset: 190 },
     historia: { cx: 690, cy: 610, width: 400, rotate: 2, offset: 140 },
-    empresa: { cx: 1190, cy: 350, width: 560, rotate: -2, offset: 196 },
-    vsl: { cx: 1210, cy: 760, width: 560, rotate: 2, offset: 196 },
     persona: { cx: 1660, cy: 370, width: 300, rotate: 3, offset: 190 },
     carrusel: { cx: 1670, cy: 780, width: 300, rotate: -3, offset: 0 },
-    cuadrado: { cx: 1450, cy: 555, width: 270, rotate: 4, offset: 196 },
   },
 };
 
 /**
- * 15 · El muro (47–51 s). Las siete muestras juntas; en el pulso cambian de
+ * 12 · El muro (37–41 s). Las cuatro muestras juntas; en el pulso cambian de
  * idioma, y una persona las firma: «Revisado por Mario».
  */
 export function WallScene({ language }: { language: FilmLanguage }) {

@@ -76,9 +76,8 @@ test("dataText: el validador detecta solapes, cruces de placa y textos que no en
 });
 
 test("dataText: reconoce los acentos dorados de las marcas (no van sobre contenido médico)", () => {
-  assert.equal(isGoldTone(CASE_BRANDS["fenix-medical-center"].palette.accent), true);
   assert.equal(isGoldTone(CASE_BRANDS["new-brothers-barberia"].palette.accent), true);
-  assert.equal(isGoldTone(CASE_BRANDS["ad-media-solution"].palette.accent), false);
+  assert.equal(isGoldTone("#0066FF"), false);
   assert.equal(isGoldTone("#C4645C"), false);
   assert.equal(isGoldTone("#6FA88A"), false);
   assert.equal(isGoldTone("#c9bfb2"), false);

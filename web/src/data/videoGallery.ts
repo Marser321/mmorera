@@ -62,20 +62,6 @@ export const VIDEO_GALLERY: VideoGalleryEntry[] = [
     label: t("Concepto de producto · pieza propia", "Product concept · own piece · narrated in Spanish"),
   },
   {
-    slug: "fabrica-trailer",
-    group: "fabrica",
-    title: t("Una toma, todas las piezas", "One take, every piece"),
-    src: t("/portfolio/video-ia/fabrica-trailer-es.mp4", "/portfolio/video-ia/fabrica-trailer-en.mp4"),
-    poster: t("/portfolio/video-ia/fabrica-trailer-es-poster.webp", "/portfolio/video-ia/fabrica-trailer-en-poster.webp"),
-    landscape: {
-      src: t("/portfolio/video-ia/fabrica-trailer-es-16x9.mp4", "/portfolio/video-ia/fabrica-trailer-en-16x9.mp4"),
-      poster: t("/portfolio/video-ia/fabrica-trailer-es-16x9-poster.webp", "/portfolio/video-ia/fabrica-trailer-en-16x9-poster.webp"),
-    },
-    duration: 60,
-    tools: t("Remotion y Claude: reencuadre, subtítulos, color, siete estilos y música, todo en código", "Remotion and Claude: reframing, captions, color, seven styles and music, all in code"),
-    label: t("Pieza propia · editada en código", "Own piece · edited in code"),
-  },
-  {
     slug: "te-cargo-trailer",
     group: "te-cargo",
     title: t("Te Cargo · Tráiler de producto", "Te Cargo · Product trailer"),

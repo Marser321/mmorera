@@ -7,9 +7,9 @@ import { scrollReelLayout } from "./scrollReel";
 
 const FORMATS: FilmFormatName[] = ["landscape", "portrait"];
 const CASES = [
-  { name: "captura 16:9", asset: MEDIA_ASSETS.siteHbot, kind: "image" as const, url: MEDIA_URLS.fenix },
-  { name: "captura larga", asset: { w: 1440, h: 5200 }, kind: "image" as const, url: MEDIA_URLS.fenix },
-  { name: "reel", asset: MEDIA_ASSETS.adReel, kind: "video" as const, url: MEDIA_URLS.adMedia },
+  { name: "captura 16:9", asset: MEDIA_ASSETS.siteCapture, kind: "image" as const, url: MEDIA_URLS.oficio },
+  { name: "captura larga", asset: { w: 1440, h: 5200 }, kind: "image" as const, url: MEDIA_URLS.oficio },
+  { name: "reel", asset: MEDIA_ASSETS.siteReel, kind: "video" as const, url: MEDIA_URLS.sobremesa },
 ];
 
 test("ScrollReel: navegador, barra y medio sin solapes ni ampliación", async (t) => {

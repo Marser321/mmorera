@@ -38,7 +38,7 @@ describe("fábrica de contenido", () => {
   });
 
   it("cada muestra de estilo tiene su video, su póster y su rótulo en los dos idiomas", () => {
-    assert.equal(CONTENT_SAMPLES.length, 7);
+    assert.equal(CONTENT_SAMPLES.length, 4);
     for (const sample of CONTENT_SAMPLES) {
       for (const language of ["es", "en"] as const) {
         assert.ok(existsSync(publicFile(sample.src[language])), `falta ${sample.src[language]}`);

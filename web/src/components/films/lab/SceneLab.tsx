@@ -21,7 +21,7 @@ export type SceneLabProps = { scene: string; brand: string; language: FilmLangua
 export function SceneLab({ scene, brand: brandSlug, language, guides }: SceneLabProps) {
   const { portrait, width, height } = useFilmLayout();
   const demo = LAB_DEMOS[scene];
-  const brand = CASE_BRANDS[brandSlug] ?? CASE_BRANDS["fenix-medical-center"];
+  const brand = CASE_BRANDS[brandSlug] ?? CASE_BRANDS["new-brothers-barberia"];
   const format = portrait ? "portrait" : "landscape";
   const safe = safeArea(format);
   return (

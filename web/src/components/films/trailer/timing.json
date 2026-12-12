@@ -3,7 +3,7 @@
   "bpm": 120,
   "beat": 15,
   "bar": 60,
-  "total": 1800,
+  "total": 1500,
   "scenes": [
     { "id": "hook", "from": 0, "duration": 120 },
     { "id": "title", "from": 120, "duration": 120 },
@@ -13,15 +13,12 @@
     { "id": "ai", "from": 510, "duration": 90 },
     { "id": "bridge", "from": 600, "duration": 120 },
     { "id": "persona", "from": 720, "duration": 120 },
-    { "id": "empresa", "from": 840, "duration": 120 },
-    { "id": "vsl", "from": 960, "duration": 120 },
-    { "id": "reel", "from": 1080, "duration": 60 },
-    { "id": "historia", "from": 1140, "duration": 90 },
-    { "id": "cuadrado", "from": 1230, "duration": 60 },
-    { "id": "carrusel", "from": 1290, "duration": 120 },
-    { "id": "wall", "from": 1410, "duration": 120 },
-    { "id": "code", "from": 1530, "duration": 90 },
-    { "id": "finale", "from": 1620, "duration": 180 }
+    { "id": "reel", "from": 840, "duration": 60 },
+    { "id": "historia", "from": 900, "duration": 90 },
+    { "id": "carrusel", "from": 990, "duration": 120 },
+    { "id": "wall", "from": 1110, "duration": 120 },
+    { "id": "code", "from": 1230, "duration": 90 },
+    { "id": "finale", "from": 1320, "duration": 180 }
   ],
   "cues": {
     "typingFrom": 14,
@@ -34,11 +31,11 @@
     "aiReady": 555,
     "bridgeLines": [600, 630],
     "drop": 720,
-    "styleCuts": [720, 840, 960, 1080, 1140, 1230, 1290],
-    "wall": 1410,
-    "wallFlip": 1455,
-    "wallStamp": 1500,
-    "code": 1530,
-    "finale": 1620
+    "styleCuts": [720, 840, 900, 990],
+    "wall": 1110,
+    "wallFlip": 1155,
+    "wallStamp": 1200,
+    "code": 1230,
+    "finale": 1320
   }
 }

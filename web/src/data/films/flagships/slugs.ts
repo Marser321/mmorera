@@ -4,20 +4,14 @@
  * flagships exige que coincida con FLAGSHIP_FILMS.
  */
 export const FLAGSHIP_SLUGS = [
-  "ad-media-solution",
   "america-tramites",
   "autohub-360",
   "doge-sm",
   "evowrap",
-  "fenix-medical-center",
   "hub-profesional-ai",
-  "lb-elite-wash-detail",
   "lnb-saas",
-  "mr-studio-tattoo",
   "new-brothers-barberia",
   "punta-360",
-  "rangel-oviedo-group",
-  "truckers-choice",
 ] as const;
 
 export function hasFlagshipFilm(slug: string) {
@@ -33,38 +27,26 @@ export type StillKind = "og" | "hero";
  * la escena protagonista, para el índice de proyectos del home.
  */
 export const FLAGSHIP_STILLS: Record<FlagshipSlug, Record<StillKind, number>> = {
-  "ad-media-solution": { og: 215, hero: 1150 },
   "america-tramites": { og: 215, hero: 750 },
   "autohub-360": { og: 250, hero: 650 },
   "doge-sm": { og: 215, hero: 750 },
   evowrap: { og: 215, hero: 900 },
-  "fenix-medical-center": { og: 190, hero: 1000 },
   "hub-profesional-ai": { og: 192, hero: 750 },
-  "lb-elite-wash-detail": { og: 420, hero: 1000 },
   "lnb-saas": { og: 192, hero: 825 },
-  "mr-studio-tattoo": { og: 215, hero: 1050 },
   "new-brothers-barberia": { og: 215, hero: 1300 },
   "punta-360": { og: 192, hero: 825 },
-  "rangel-oviedo-group": { og: 215, hero: 750 },
-  "truckers-choice": { og: 215, hero: 730 },
 };
 
 /** Duración de cada film en segundos, para las tarjetas (el test la ata a FLAGSHIP_FILMS). */
 export const FLAGSHIP_SECONDS: Record<FlagshipSlug, number> = {
-  "ad-media-solution": 72.5,
   "america-tramites": 72.5,
   "autohub-360": 74.5,
   "doge-sm": 71.5,
   evowrap: 75.5,
-  "fenix-medical-center": 79.5,
   "hub-profesional-ai": 71.5,
-  "lb-elite-wash-detail": 74.5,
   "lnb-saas": 71.5,
-  "mr-studio-tattoo": 71.5,
   "new-brothers-barberia": 77,
   "punta-360": 71.5,
-  "rangel-oviedo-group": 77,
-  "truckers-choice": 75.5,
 };
 
 /** Duración del film como en un reproductor (79,5 s → "1:20"); undefined si el caso no tiene film. */

@@ -4,8 +4,8 @@
  *
  * Uso, desde web/:
  *   npx tsx scripts/render-films.ts                          (todos, 16:9 y 4:5, es y en)
- *   npx tsx scripts/render-films.ts truckers-choice          (un film)
- *   npx tsx scripts/render-films.ts truckers-choice --formats landscape --languages es --frames 0-299
+ *   npx tsx scripts/render-films.ts doge-sm                  (un film)
+ *   npx tsx scripts/render-films.ts doge-sm --formats landscape --languages es --frames 0-299
  *   npx tsx scripts/render-films.ts --capabilities           (los 9 films por capacidad de /estudio)
  *   npx tsx scripts/render-films.ts capability-ai            (uno de ellos)
  *   npx tsx scripts/render-films.ts capability-ai --stills 120,400   (cuadros PNG, para revisar o miniaturas)

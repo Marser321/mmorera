@@ -74,7 +74,7 @@ export const SERVICE_PAGES = {
     // Las herramientas y la arquitectura bajan a «Cómo lo construyo» (#como-lo-construyo, C3/C4).
     proof: {
       title: t("Sistemas en funcionamiento", "Systems in use"),
-      slugs: ["oficio", "te-cargo", "gimnasio-premium", "lb-elite-wash-detail", "new-brothers-barberia", "fenix-medical-center"],
+      slugs: ["oficio", "te-cargo", "gimnasio-premium", "clinica-aurea", "dental-norte", "new-brothers-barberia"],
     },
     hiring: HIRING,
     closing: {
@@ -115,13 +115,13 @@ export const SERVICE_PAGES = {
     howItWorks: {
       title: t("Cada caso, contado como un film", "Each case, told as a film"),
       body: t(
-        "El sitio real de cada cliente y cómo se resolvió, en poco más de un minuto.",
-        "Each client's live site and how it was solved, in just over a minute."
+        "Cada sitio en vivo y cómo se resolvió, en poco más de un minuto.",
+        "Each live site and how it was solved, in just over a minute."
       ),
     },
     proof: {
       title: t("Webs que ya construí", "Websites I've already built"),
-      slugs: ["sobremesa", "oficio", "lb-elite-wash-detail", "mr-studio-tattoo", "truckers-choice", "fenix-medical-center", "rangel-oviedo-group", "vespera"],
+      slugs: ["sobremesa", "oficio", "dental-norte", "clinica-aurea", "tienda-3d-plus", "vespera"],
     },
     hiring: HIRING,
     closing: {
@@ -212,7 +212,7 @@ export const SERVICE_PAGES = {
     },
     proof: {
       title: t("Lo que pasa después del anuncio", "What happens after the ad"),
-      slugs: ["fenix-medical-center"],
+      slugs: ["oficio", "dental-norte"],
     },
     hiring: {
       title: t("Cómo trabajamos", "How we work"),

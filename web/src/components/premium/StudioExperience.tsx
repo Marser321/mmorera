@@ -14,7 +14,7 @@ import type { ServicePageContent } from "@/types/servicePage";
 import { getServiceHeroFilm } from "@/data/serviceHeroFilms";
 
 const CaseFilmSection = dynamic(() => import("@/components/films/CaseFilmSection").then(m => m.CaseFilmSection));
-const WEB_FILM_SLUGS = ["mr-studio-tattoo", "truckers-choice", "lb-elite-wash-detail"];
+const WEB_FILM_SLUGS = ["evowrap", "autohub-360", "punta-360"];
 const projects = WEB_FILM_SLUGS.flatMap(slug => { const project = getProjectCase(slug); return project ? [project] : []; });
 
 const FILM_EVENT = "studio-film-change";

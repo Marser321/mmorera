@@ -11,7 +11,7 @@ const FEATURED_PROJECTS = [
   { slug: "gimnasio-premium", demo: "/demos/gimnasios" },
 ];
 const FEATURED_SLUGS = FEATURED_PROJECTS.map(project => project.slug);
-const ARCHIVE_ONLY = ["fenix-medical-center", "rangel-oviedo-group", "lb-elite-wash-detail"];
+const ARCHIVE_ONLY = ["clinica-aurea", "dental-norte", "tienda-3d-plus"];
 
 // Optional visual-preview clips are not versioned. Exercise playback with a
 // real, tracked local MP4; the dedicated failure test still covers missing clips.
@@ -384,7 +384,7 @@ test("sistemas narra casos de uso con films interactivos", async ({ page }) => {
   }).toPass({ timeout: 15_000 });
   await expect(page.getByText("Flujo de ejemplo con datos de muestra")).toBeVisible();
   await page.getByRole("button", { name: "Ver el recorrido", exact: true }).click();
-  // AD Media ya no se usa como prueba (C10, PR #31): el ejemplo no enlaza a ese caso.
+  // Los casos de AD Media salieron del sitio (central #122): el ejemplo no enlaza a ellos.
   await expect(page.locator('a[href*="/casos-de-exito/ad-media-solution"]')).toHaveCount(0);
   await page.getByRole("button", { name: /01 · Edge Worker Ingesta/ }).click();
   const inspector = page.getByRole("dialog", { name: /Etapa 1/ });
@@ -574,10 +574,10 @@ test("mantiene el estudio y los proyectos dentro de tablet y pantalla ancha", as
 
 
 test("la galería de un caso muestra cada página en sus tres pantallas", async ({ page }) => {
-  await page.goto("/casos-de-exito/ad-media-solution");
+  await page.goto("/casos-de-exito/autohub-360");
   const gallery = page.locator('section[aria-labelledby="case-gallery"]');
   await gallery.scrollIntoViewIfNeeded();
-  await expect(gallery.getByRole("group", { name: "Páginas del sitio" }).getByRole("button")).toHaveCount(5);
+  await expect(gallery.getByRole("group", { name: "Páginas del sitio" }).getByRole("button")).toHaveCount(6);
   await expect(gallery.locator("figure")).toHaveCount(3);
   const servicios = gallery.getByRole("button", { name: "Servicios" });
   await servicios.click();
@@ -668,14 +668,8 @@ test("abre un caso profundo sin modal ni iframe", async ({ page }) => {
 // protagonista. Saltar a ese capítulo ejercita la carga de medios: si el
 // navegador no decodifica un clip, queda el póster en lugar de un error.
 const FLAGSHIP_CASES = [
-  { slug: "fenix-medical-center", name: "Fenix Medical Center", first: /Renacer/, jump: /Posicionamiento/ },
-  { slug: "lb-elite-wash-detail", name: "L&B Elite Wash & Detail", first: /Flota/, jump: /Cotizador/ },
-  { slug: "ad-media-solution", name: "AD Media Solution", first: /La alianza/, jump: /Speed-to-Lead/ },
   { slug: "america-tramites", name: "América Trámites", first: /Identidad/, jump: /Recorrido/ },
-  { slug: "mr-studio-tattoo", name: "Mr. Studio Tattoo", first: /El estudio/, jump: /Zona del cuerpo/ },
-  { slug: "truckers-choice", name: "Truckers Choice", first: /La ruta/, jump: /Dos idiomas/ },
   { slug: "new-brothers-barberia", name: "New Brothers Barbería", first: /El problema/, jump: /El panel/ },
-  { slug: "rangel-oviedo-group", name: "Rangel Oviedo Group", first: /Identidad/, jump: /El Método/ },
   { slug: "evowrap", name: "EvoWrap", first: /Identidad/, jump: /Configurador/ },
   { slug: "autohub-360", name: "AutoHub 360", first: /Concesionaria/i, jump: /Tour Interior/i },
   { slug: "doge-sm", name: "DOGE.S.M LLC", first: /Estándar/i, jump: /Niveles/i },
@@ -709,16 +703,16 @@ for (const flagship of FLAGSHIP_CASES) {
 
 test("un enlace con #film-<capítulo> abre el film en ese capítulo y se puede compartir", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/casos-de-exito/mr-studio-tattoo#film-booking");
+  await page.goto("/casos-de-exito/new-brothers-barberia#film-decisions");
   const booking = page.getByRole("button", { name: /La reserva/ });
   await expect(booking).toHaveAttribute("aria-current", "step", { timeout: 30_000 });
 
   // Elegir un capítulo deja la URL lista para compartir, sin sumar historial.
-  await page.getByRole("button", { name: /Consentimiento/ }).click();
-  await expect(page).toHaveURL(/#film-consent$/);
+  await page.getByRole("button", { name: /El panel/ }).click();
+  await expect(page).toHaveURL(/#film-product$/);
   await page.getByRole("button", { name: /Compartir este capítulo/ }).click();
   await expect(page.getByText("Enlace copiado")).toBeVisible();
-  expect(await page.evaluate("navigator.clipboard.readText()")).toMatch(/\/casos-de-exito\/mr-studio-tattoo#film-consent$/);
+  expect(await page.evaluate("navigator.clipboard.readText()")).toMatch(/\/casos-de-exito\/new-brothers-barberia#film-product$/);
 });
 
 
@@ -736,7 +730,7 @@ test.describe("con movimiento reducido", () => {
     page.on("pageerror", (error) => {
       if (/hydrat|not hydrated/i.test(String(error))) errors.push(String(error).slice(0, 200));
     });
-    for (const route of ["/", "/casos-de-exito", "/casos-de-exito/fenix-medical-center", "/sistemas", "/en/casos-de-exito"]) {
+    for (const route of ["/", "/casos-de-exito", "/casos-de-exito/dental-norte", "/sistemas", "/en/casos-de-exito"]) {
       await page.goto(route, { waitUntil: "load" });
       await page.waitForTimeout(1500);
     }
@@ -747,8 +741,8 @@ test.describe("con movimiento reducido", () => {
 test("desde el archivo se llega al film de un caso anterior", async ({ page }) => {
   await page.goto("/casos-de-exito#archivo");
   const archive = page.locator("#archivo");
-  await archive.locator('a[href="/casos-de-exito/ad-media-solution"]').first().click();
-  await expect(page).toHaveURL(/\/casos-de-exito\/ad-media-solution$/, { timeout: 30_000 });
+  await archive.locator('a[href="/casos-de-exito/evowrap"]').first().click();
+  await expect(page).toHaveURL(/\/casos-de-exito\/evowrap$/, { timeout: 30_000 });
   await expect(page.locator('[data-film-stage="flagship"]')).toHaveCount(1);
 });
 
@@ -769,7 +763,7 @@ test.describe("estudio con movimiento reducido", () => {
     for (const language of ["es", "en"] as const) {
       await page.goto(language === "es" ? "/estudio" : "/en/estudio");
       const tabs = page.locator('[role="tablist"] [role="tab"]');
-      await expect(tabs).toHaveText(["Mr. Studio Tattoo", "Truckers Choice", "L&B Elite Wash & Detail"]);
+      await expect(tabs).toHaveText(["EvoWrap", "AutoHub 360", "Punta 360"]);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(language === "es" ? "Una web que explica lo que haces y hace que te escriban." : "A website that explains what you do and gets people to reach out.");
       await expect(page.locator('[data-service-section="deliverables"] li')).toHaveCount(3);
       await expect(async () => {
@@ -777,7 +771,7 @@ test.describe("estudio con movimiento reducido", () => {
         await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true", { timeout: 1000 });
       }).toPass({ timeout: 10000 });
       await expect(tabs.nth(1)).toBeFocused();
-      await expect(page).toHaveURL(/film=truckers-choice/);
+      await expect(page).toHaveURL(/film=autohub-360/);
       await expect(page.locator('#web-film-panel [data-film-stage="flagship"]')).toHaveCount(1);
       await page.reload();
       await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
@@ -1122,7 +1116,7 @@ test("abre las ramas: capacidades, casos de uso y Lab", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("El lead de las 23:45");
   await expect(page.getByRole("tab")).toHaveCount(0);
   await expect(page.locator('section[aria-labelledby="caso-texto"] li')).toHaveCount(4);
-  // AD Media ya no se usa como prueba (C10, PR #31): el ejemplo no enlaza a ese caso.
+  // Los casos de AD Media salieron del sitio (central #122): el ejemplo no enlaza a ellos.
   await expect(page.locator('a[href*="/casos-de-exito/ad-media-solution"]')).toHaveCount(0);
   await expect(page.locator('section[aria-labelledby="caso-servicio"] a')).toHaveAttribute("href", "/agentes");
 

@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { PlayerRef } from "@remotion/player";
 import { localePath } from "@/config/site";
 import type { Language } from "@/context/LanguageContext";
-import { CAPABILITY_CASES } from "@/data/capabilityCases";
+import { CAPABILITY_CASES, capabilityImage } from "@/data/capabilityCases";
 import { capabilityChapters, capabilityDuration, CAPABILITY_FILM_CASES, splitCaseLine } from "@/data/films/capabilityFilms";
 import { SKILL_ORBIT } from "@/data/skillOrbit";
 import type { Family } from "@/data/techStack";
@@ -21,17 +21,17 @@ const COPY = {
         eyebrow: "Film de la capacidad",
         hint: "Abre otra familia en la órbita para ver su film.",
         cases: "Casos que lo demuestran",
-        open: (name: string) => `Ver ${name} en su film`,
+        open: (name: string, inFilm: boolean) => (inFilm ? `Ver ${name} en su film` : `Ver el caso ${name}`),
     },
     en: {
         eyebrow: "Capability film",
         hint: "Open another family in the orbit to see its film.",
         cases: "Cases that prove it",
-        open: (name: string) => `See ${name} in its film`,
+        open: (name: string, inFilm: boolean) => (inFilm ? `See ${name} in its film` : `See the ${name} case`),
     },
 } as const;
 
-const caseHref = (language: Language, slug: string, chapter: string) => localePath(language, `/casos-de-exito/${slug}#film-${chapter}`);
+const caseHref = (language: Language, slug: string, chapter?: string) => localePath(language, `/casos-de-exito/${slug}${chapter ? `#film-${chapter}` : ""}`);
 
 /**
  * Film corto de la familia abierta en la órbita de /estudio (~25 s): qué
@@ -85,7 +85,7 @@ export function CapabilityFilmPanel({ family, language, showHint = true }: { fam
     // El capítulo de un caso suma el enlace directo a ese caso, en el mismo momento de su film.
     const activeCase = chapterIndex > 0 ? cases[chapterIndex - 1] : undefined;
     // Póster mientras el Player no se monta: el film es oscuro también en modo claro.
-    const posterStill = `/portfolio/films/${cases[0].slug}/${cases[0].still}-${language}.jpg`;
+    const posterStill = capabilityImage(cases[0], language).src;
 
     return (
         <div>
@@ -120,7 +120,7 @@ export function CapabilityFilmPanel({ family, language, showHint = true }: { fam
                             href={caseHref(language, activeCase.slug, activeCase.chapter)}
                             className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white/14 px-4 py-2 text-sm text-foreground transition-colors hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal light:border-[rgb(var(--ink-rgb)/0.14)] light:hover:border-[rgb(var(--ink-rgb)/0.3)]"
                         >
-                            {c.open(splitCaseLine(activeCase.line[language]).name)}
+                            {c.open(splitCaseLine(activeCase.line[language]).name, Boolean(activeCase.chapter))}
                             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
                     ) : null
@@ -134,7 +134,7 @@ export function CapabilityFilmPanel({ family, language, showHint = true }: { fam
                         const { name, text } = splitCaseLine(entry.line[language]);
                         const inFilm = index < CAPABILITY_FILM_CASES;
                         return (
-                            <li key={`${entry.slug}-${entry.chapter}`}>
+                            <li key={`${entry.slug}-${entry.chapter ?? index}`}>
                                 <Link
                                     href={caseHref(language, entry.slug, entry.chapter)}
                                     className="group flex items-start justify-between gap-4 rounded-2xl border border-white/10 px-4 py-3.5 transition-colors hover:border-white/25 hover:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal light:border-[rgb(var(--ink-rgb)/0.1)] light:hover:border-[rgb(var(--ink-rgb)/0.24)] light:hover:bg-[rgb(var(--ink-rgb)/0.03)]"

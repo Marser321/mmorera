@@ -15,12 +15,6 @@ export interface ClipSource {
 }
 
 export const CLIPS = {
-  "truckers-storm": { src: "portfolio/brands/truckers-choice/story-night-risk.mp4", width: 1280, height: 720, frames: 150 },
-  "truckers-network": { src: "portfolio/brands/truckers-choice/story-network.mp4", width: 1280, height: 720, frames: 150 },
-  "truckers-sunrise": { src: "portfolio/brands/truckers-choice/story-sunrise.mp4", width: 1280, height: 720, frames: 150 },
-  "truckers-hero": { src: "portfolio/brands/truckers-choice/hero-loop.mp4", width: 1280, height: 720, frames: 150 },
-  "rangel-living": { src: "portfolio/brands/rangel-oviedo-group/livingroom.mp4", width: 1280, height: 720, frames: 180 },
-  "rangel-facade": { src: "portfolio/brands/rangel-oviedo-group/facade-loop.mp4", width: 1280, height: 720, frames: 150 },
   "gym-dia": { src: "portfolio/brands/gimnasio-demo/dia-vertical.mp4", width: 720, height: 1280, frames: 90 },
   "gym-magnesio": { src: "portfolio/brands/gimnasio-demo/magnesio.mp4", width: 1280, height: 720, frames: 75 },
   "gym-repeticion": { src: "portfolio/brands/gimnasio-demo/repeticion.mp4", width: 1280, height: 720, frames: 75 },
@@ -28,8 +22,6 @@ export const CLIPS = {
   "gym-llegada": { src: "portfolio/brands/gimnasio-demo/llegada.mp4", width: 1280, height: 720, frames: 75 },
   "gym-noche": { src: "portfolio/brands/gimnasio-demo/noche.mp4", width: 1280, height: 720, frames: 90 },
   "lnb-cafe": { src: "portfolio/brands/lnb-saas/hero-loop.mp4", width: 1280, height: 720, frames: 120 },
-  "fenix-corridor": { src: "portfolio/brands/fenix-medical-center/scenes/amb-00-umbral-apertura-v2--16x9.mp4", width: 1280, height: 720, frames: 150 },
-  "fenix-chamber": { src: "portfolio/brands/fenix-medical-center/scenes/hdr-v1-tratamientos-camara-hiperbarica--16x9.mp4", width: 1280, height: 720, frames: 150 },
 } as const satisfies Record<string, ClipSource>;
 
 export type ClipId = keyof typeof CLIPS;

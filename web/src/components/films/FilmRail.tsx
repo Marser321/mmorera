@@ -13,7 +13,7 @@ const COPY = {
   en: { eyebrow: "Case films", title: "Each case, told as a film.", body: "Just over a minute per case, built from each client's real site.", watch: "Watch the film" },
 } as const;
 
-/** En el orden del archivo de casos (Fénix primero). */
+/** En el orden del archivo de casos. */
 const FILM_CASES = PROJECT_CASES.filter((project) => hasFlagshipFilm(project.slug));
 
 

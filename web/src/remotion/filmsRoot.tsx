@@ -5,21 +5,15 @@ import { capabilityDuration, capabilityFilmId } from "@/data/films/capabilityFil
 import { FLAGSHIP_FILMS } from "@/data/films/flagships";
 import { FAMILIES, type Family } from "@/data/techStack";
 import { FILM_FORMATS, FILM_FPS, type FilmLanguage } from "@/data/films/filmTypes";
-import { AdMediaFilm } from "@/components/films/compositions/AdMediaFilm";
 import { CapabilityFilm } from "@/components/films/compositions/CapabilityFilm";
 import { AmericaTramitesFilm } from "@/components/films/compositions/AmericaTramitesFilm";
 import { Autohub360Film } from "@/components/films/compositions/Autohub360Film";
 import { DogeSmFilm } from "@/components/films/compositions/DogeSmFilm";
 import { EvowrapFilm } from "@/components/films/compositions/EvowrapFilm";
-import { FenixFilm } from "@/components/films/compositions/FenixFilm";
 import { HubProfesionalFilm } from "@/components/films/compositions/HubProfesionalFilm";
-import { LbWashFilm } from "@/components/films/compositions/LbWashFilm";
 import { LnbSaasFilm } from "@/components/films/compositions/LnbSaasFilm";
-import { MrStudioFilm } from "@/components/films/compositions/MrStudioFilm";
 import { NewBrothersFilm } from "@/components/films/compositions/NewBrothersFilm";
 import { Punta360Film } from "@/components/films/compositions/Punta360Film";
-import { RangelOviedoFilm } from "@/components/films/compositions/RangelOviedoFilm";
-import { TruckersFilm } from "@/components/films/compositions/TruckersFilm";
 
 /**
  * Raíz de Remotion para exportar los films insignia a MP4 (portfolio y redes),
@@ -33,20 +27,14 @@ import { TruckersFilm } from "@/components/films/compositions/TruckersFilm";
  */
 
 const FILMS: Record<string, ComponentType<{ language: FilmLanguage }>> = {
-  "ad-media-solution": AdMediaFilm,
   "america-tramites": AmericaTramitesFilm,
   "autohub-360": Autohub360Film,
   "doge-sm": DogeSmFilm,
   evowrap: EvowrapFilm,
-  "fenix-medical-center": FenixFilm,
   "hub-profesional-ai": HubProfesionalFilm,
-  "lb-elite-wash-detail": LbWashFilm,
   "lnb-saas": LnbSaasFilm,
-  "mr-studio-tattoo": MrStudioFilm,
   "new-brothers-barberia": NewBrothersFilm,
   "punta-360": Punta360Film,
-  "rangel-oviedo-group": RangelOviedoFilm,
-  "truckers-choice": TruckersFilm,
 };
 
 function FlagshipRender({ slug, language }: { slug: string; language: FilmLanguage }) {

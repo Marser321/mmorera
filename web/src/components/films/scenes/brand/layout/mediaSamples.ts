@@ -1,27 +1,26 @@
 import { safeArea, type Box, type FilmFormatName } from "@/lib/filmLayout";
-import { FENIX_ASSETS } from "@/data/films/flagships/fenix";
 
 /**
  * Datos de ejemplo de las escenas de medios (puro): los usan las demos del
  * laboratorio y los tests de geometría, así se verifica exactamente lo que se
- * ve. Los medios son los reales de cada marca, con su medida nativa; los
- * textos son de ejemplo y las demos los rotulan como tales.
+ * ve. Los medios son de los productos propios (Sobremesa, Oficio y el gimnasio),
+ * con su medida nativa; los textos son de ejemplo y las demos los rotulan como tales.
  */
 
 export const MEDIA_ASSETS = {
-  corridor: FENIX_ASSETS.corridor,
-  corridorPoster: FENIX_ASSETS.corridorPoster.src,
-  chamber: FENIX_ASSETS.chamber,
-  chamberPoster: FENIX_ASSETS.chamberPoster.src,
-  plasma: FENIX_ASSETS.mechanismPlasma,
-  diffusion: FENIX_ASSETS.mechanismDiffusion,
-  angiogenesis: FENIX_ASSETS.mechanismAngiogenesis,
-  bookingDay: FENIX_ASSETS.bookingDay,
-  bookingTime: FENIX_ASSETS.bookingTime,
-  bookingDetails: FENIX_ASSETS.bookingDetails,
-  siteHbot: FENIX_ASSETS.siteHbot,
-  adReel: { src: "/portfolio/reels/ad-media-solution.mp4", w: 1280, h: 800, fps: 30, seconds: 6.2 },
-  adReelPoster: "/portfolio/reels/ad-media-solution-poster.jpg",
+  plate: { src: "/portfolio/sobremesa/mesas.mp4", w: 1280, h: 720, fps: 30, seconds: 12.7 },
+  platePoster: "/portfolio/sobremesa/mesas.webp",
+  plateAlt: { src: "/portfolio/gimnasio-premium/comunidad.mp4", w: 960, h: 540, fps: 24, seconds: 12.29 },
+  plateAltPoster: "/portfolio/gimnasio-premium/comunidad.webp",
+  still1: { src: "/portfolio/oficio/fachada-cerrada.webp", w: 1280, h: 720 },
+  still2: { src: "/portfolio/sobremesa/fuegos.webp", w: 1280, h: 720 },
+  still3: { src: "/portfolio/gimnasio-premium/sala.webp", w: 1280, h: 720 },
+  shot1: { src: "/portfolio/gallery/oficio/web-mobile.webp", w: 600, h: 1298 },
+  shot2: { src: "/portfolio/gallery/oficio/operacion-mobile.webp", w: 600, h: 1298 },
+  shot3: { src: "/portfolio/gallery/oficio/caja-mobile.webp", w: 600, h: 1298 },
+  siteCapture: { src: "/portfolio/gallery/oficio/caja-desktop.webp", w: 1440, h: 900 },
+  siteReel: { src: "/portfolio/oficio/teaser.mp4", w: 1280, h: 720, fps: 30, seconds: 14 },
+  siteReelPoster: "/portfolio/oficio/fachada-abierta.webp",
 } as const;
 
 export const MEDIA_SAMPLE_LABEL = { es: "Datos de ejemplo", en: "Sample data" } as const;
@@ -39,35 +38,35 @@ export type MediaSample = {
 
 export const MEDIA_SAMPLES: Record<MediaLanguage, MediaSample> = {
   es: {
-    plateCaption: { kicker: "La llegada", text: "La consulta empieza antes de entrar." },
+    plateCaption: { kicker: "La llegada", text: "La mesa está lista antes de que llegues." },
     beats: [
-      { kicker: "El titular", text: "Tu médico de cabecera, que también conoce tu *plan de longevidad*." },
-      { kicker: "La ética", text: "Normal es un rango.\nTu salud necesita *contexto*." },
-      { kicker: "La confianza", text: "Precios claros y un sitio en tu idioma." },
-      { text: "El compliance define la *tecnología*." },
+      { kicker: "El titular", text: "Tu restaurante, con la reserva y la *comanda* en el mismo lugar." },
+      { kicker: "La casa", text: "Cada local es distinto.\nSu carta necesita *contexto*." },
+      { kicker: "La confianza", text: "Precios claros y una carta en tu idioma." },
+      { text: "El servicio define la *tecnología*." },
     ],
-    formula: { kicker: "Ley de Henry", text: "Bajo presión, el oxígeno se disuelve en el *plasma*." },
+    formula: { kicker: "La regla de la casa", text: "Lo que se pide en la mesa llega a la *cocina*." },
     mechanism: [
-      { title: "Plasma saturado", body: "Bajo presión, el oxígeno también viaja disuelto en el plasma." },
-      { title: "Difusión en el tejido", body: "El oxígeno disuelto se difunde hacia el tejido que rodea al vaso." },
-      { title: "Angiogénesis", body: "Se estudia su papel en la formación de nuevos vasos." },
+      { title: "Recibir una reserva", body: "El cliente elige el servicio y el horario en la web del negocio." },
+      { title: "Repartir el trabajo", body: "Recepción ve quién llega y qué profesional lo atiende." },
+      { title: "Cerrar el día", body: "En el mostrador se registran los cobros y se cuadra la caja." },
     ],
     steps: ["Día", "Hora", "Tus datos"],
     phoneSteps: ["Elige el día", "Elige la hora", "Tus datos"],
   },
   en: {
-    plateCaption: { kicker: "Arrival", text: "The visit begins before you walk in." },
+    plateCaption: { kicker: "Arrival", text: "The table is ready before you arrive." },
     beats: [
-      { kicker: "The headline", text: "Your family doctor, who also knows your *longevity plan*." },
-      { kicker: "The ethics", text: "Normal is a range.\nYour health needs *context*." },
-      { kicker: "The trust", text: "Clear prices and a site in your language." },
-      { text: "Compliance shapes the *technology*." },
+      { kicker: "The headline", text: "Your restaurant, with bookings and *orders* in one place." },
+      { kicker: "The house", text: "Every venue is different.\nIts menu needs *context*." },
+      { kicker: "The trust", text: "Clear prices and a menu in your language." },
+      { text: "Service shapes the *technology*." },
     ],
-    formula: { kicker: "Henry's law", text: "Under pressure, oxygen dissolves into *plasma*." },
+    formula: { kicker: "House rule", text: "What's ordered at the table reaches the *kitchen*." },
     mechanism: [
-      { title: "Saturated plasma", body: "Under pressure, oxygen also travels dissolved in the plasma." },
-      { title: "Tissue diffusion", body: "Dissolved oxygen diffuses into the tissue around the vessel." },
-      { title: "Angiogenesis", body: "Its role in forming new vessels is being studied." },
+      { title: "Take a booking", body: "Customers choose a service and time on the business website." },
+      { title: "Assign the work", body: "Reception sees each arrival and who will look after them." },
+      { title: "Close the day", body: "The front desk records payments and balances the till." },
     ],
     steps: ["Day", "Time", "Your details"],
     phoneSteps: ["Pick a day", "Pick a time", "Your details"],
@@ -76,8 +75,8 @@ export const MEDIA_SAMPLES: Record<MediaLanguage, MediaSample> = {
 
 /** Rutas reales que muestran las barras de los navegadores de ejemplo. */
 export const MEDIA_URLS = {
-  fenix: { host: "fenixmedicalcenters.com", path: "/tratamientos/camara-hiperbarica" },
-  adMedia: { host: "admediasolution.vercel.app", path: "/" },
+  oficio: { host: "oficio.mmorera.agency", path: "/" },
+  sobremesa: { host: "mesa.mmorera.agency", path: "/" },
 } as const;
 
 /** Caja de las demos: la zona útil menos una banda al pie para el rótulo "Datos de ejemplo". */

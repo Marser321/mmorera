@@ -12,12 +12,12 @@ import type { LabDemo } from "./types";
 export const DEMOS_CRM: Record<string, LabDemo> = {
   PipelineBoard: {
     duration: 360,
-    brand: "ad-media-solution",
+    brand: "new-brothers-barberia",
     render: ({ language, format }) => <PipelineBoard box={safeArea(format)} duration={360} {...DEMO_PIPELINE[language]} language={language} sampleLabel={CRM_SAMPLE_LABEL[language]} />,
   },
   BeforeAfterSplit: {
     duration: 270,
-    brand: "ad-media-solution",
+    brand: "new-brothers-barberia",
     render: ({ language, format }) => <BeforeAfterSplit box={safeArea(format)} duration={270} {...DEMO_BEFORE_AFTER[language]} language={language} sampleLabel={CRM_SAMPLE_LABEL[language]} />,
   },
 };

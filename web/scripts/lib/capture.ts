@@ -43,7 +43,7 @@ export async function readOnly(context: BrowserContext, allow?: RegExp) {
 }
 
 // Popups de bienvenida/cookies tapan el sitio y bloquean el scroll del reel
-// (el reel de AD Media quedó entero detrás de "Diagnóstico gratis").
+// (un reel llegó a quedar entero detrás de un "Diagnóstico gratis").
 const CLOSERS = [
   'button[aria-label*="cerrar" i]',
   'button[aria-label*="close" i]',

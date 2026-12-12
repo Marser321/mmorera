@@ -10,8 +10,8 @@
  * apareció, para citarlo como fuente en el dossier y en los films.
  *
  * Uso, desde web/:
- *   npx tsx scripts/analyze-live-site.ts ad-media-solution
- *   npx tsx scripts/analyze-live-site.ts ad-media-solution --max-pages 25
+ *   npx tsx scripts/analyze-live-site.ts punta-360
+ *   npx tsx scripts/analyze-live-site.ts punta-360 --max-pages 25
  *   npx tsx scripts/analyze-live-site.ts local --url http://localhost:3000
  * Salida: docs/films/dossiers/live/<slug>.json y <slug>.md
  */

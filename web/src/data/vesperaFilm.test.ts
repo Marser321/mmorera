@@ -27,10 +27,6 @@ describe("tráiler y reel de Vespera", () => {
     assert.equal(REEL_FRAMES / VESPERA_FPS, 6, "el reel dura seis segundos, como los demás");
   });
 
-  it("es un proyecto propio: no lleva la línea de AD Media", () => {
-    assert.equal(project?.soldVia, undefined);
-  });
-
   it("los planos de origen, el avión y las fuentes están en el repo", () => {
     for (const clip of CLIP_IDS) assert.ok(existsSync(source(`${clip}.mp4`)), `falta el clip ${clip}`);
     for (const file of ["plane-top.webp", "fonts/cormorant-normal.woff2", "fonts/jakarta-normal.woff2", "fonts/OFL-Cormorant.txt", "fonts/OFL-Jakarta.txt"]) assert.ok(existsSync(source(file)), `falta ${file}`);

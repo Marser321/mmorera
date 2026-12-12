@@ -79,7 +79,7 @@ test("kitLayout: placa con manifiesto, recorrido, capturas y cifras", async (t) 
       assert.ok(!overlaps(layout.main, layout.note!.box), "la ventana pisa la nota");
     });
     await t.test(`${format}: cifras con créditos`, () => {
-      const layout = factsLayout(format, { text: "Agencia: AD Media Solution · Ingeniería de marca blanca: Mario Morera", logo: { w: 908, h: 416 } });
+      const layout = factsLayout(format, { text: "Producto propio · Diseño y desarrollo de punta a punta: Mario Morera", logo: { w: 908, h: 416 } });
       assertInside(layout.facts, safe, "cifras");
       assert.ok(layout.creditBand && layout.credit && layout.logo);
       assertInside(layout.creditBand!, safe, "créditos");

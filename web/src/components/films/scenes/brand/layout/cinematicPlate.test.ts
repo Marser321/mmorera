@@ -7,7 +7,7 @@ import { fitsText, GLYPH_EM, LINE_HEIGHT } from "./mediaShared";
 
 const FORMATS: FilmFormatName[] = ["landscape", "portrait"];
 const LANGUAGES = ["es", "en"] as const;
-const ASSETS = [MEDIA_ASSETS.corridor, MEDIA_ASSETS.chamber, MEDIA_ASSETS.plasma, { w: 800, h: 450 }];
+const ASSETS = [MEDIA_ASSETS.plate, MEDIA_ASSETS.plateAlt, MEDIA_ASSETS.still1, { w: 800, h: 450 }];
 
 const covers = (outer: Box, inner: Box) => outer.x <= inner.x + 0.5 && outer.y <= inner.y + 0.5 && outer.x + outer.w >= inner.x + inner.w - 0.5 && outer.y + outer.h >= inner.y + inner.h - 0.5;
 
@@ -51,7 +51,7 @@ test("CinematicPlate: el punto focal mueve el recorte sin destapar la placa", ()
   const box = mediaTestBoxes("landscape")[0];
   for (const x of [0, 0.3, 0.5, 1])
     for (const y of [0, 0.5, 1]) {
-      const layout = cinematicPlateLayout(box, { asset: MEDIA_ASSETS.corridor, focal: { x, y } }, "landscape");
+      const layout = cinematicPlateLayout(box, { asset: MEDIA_ASSETS.plate, focal: { x, y } }, "landscape");
       assert.ok(covers(layout.media, layout.plate));
     }
 });
