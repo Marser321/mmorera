@@ -427,46 +427,6 @@ export class PanoramicViewer {
         }
     },
     {
-        id: 8,
-        title: { es: 'América Trámites', en: 'América Trámites' },
-        filename: 'AmericaTramites.tsx',
-        category: {
-            es: ['Gestión Consular', 'Plataformas Web'],
-            en: ['Consular Forms', 'Web Platforms']
-        },
-        desafio: {
-            es: 'Formularios consulares largos, confusos y con alta carga de soporte manual.',
-            en: 'Long, confusing consular forms with a heavy manual support load.'
-        },
-        orquestacion: {
-            es: 'Formulario guiado con validaciones por paso, carga de documentos y avance claro.',
-            en: 'Guided form with step validation, document upload, and clear progression.'
-        },
-        impacto: {
-            es: 'Usuarios mejor guiados y equipo interno con menos correcciones repetidas.',
-            en: 'Better-guided users and internal teams facing fewer repeated corrections.'
-        },
-        metric: { es: 'Trámites Guiados', en: 'Guided Compliance' },
-        iframeUrl: 'https://atreact.vercel.app/',
-        imageUrl: '/portfolio/america-cover.png',
-        stack: ['React', 'Vite', 'Validation API'],
-        codec: 'H.265 Main',
-        timecode: '00:09:18:22',
-        fileSize: '48.7 KB',
-        codeMock: {
-            language: 'typescript',
-            content: `/**
- * @helper FormStepValidator
- * @description Validates required legal documents and personal data fields progressively before allowing step progression.
- */
-export function StepValidator({ currentStep, data }: { currentStep: number; data: Record<string, any> }) {
-  const requiredFields = ['fullName', 'passportNumber', 'birthDate'];
-  const isStepValid = requiredFields.every(field => data[field] && data[field].trim() !== '');
-  return { valid: isStepValid };
-}`
-        }
-    },
-    {
         id: 9,
         title: { es: 'DOGE.S.M LLC', en: 'DOGE.S.M LLC' },
         filename: 'DogeCleaning.tsx',

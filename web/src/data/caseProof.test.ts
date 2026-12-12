@@ -8,10 +8,10 @@ import { SERVICE_PAGES } from "./servicePages";
 import { SERVICE_SOLUTIONS } from "./solutionsData";
 import { USE_CASE_FILMS } from "./films/systemsFilms";
 
-// Los proyectos hechos para AD Media Solution salieron del sitio (Mario, 12/12; central #122).
-const REMOVED_SLUGS = ["ad-media-solution", "fenix-medical-center", "lb-elite-wash-detail", "mr-studio-tattoo", "rangel-oviedo-group", "truckers-choice"];
+// Los proyectos hechos para AD Media Solution y América Trámites salieron del sitio (Mario, 12/12; central #122).
+const REMOVED_SLUGS = ["ad-media-solution", "america-tramites", "fenix-medical-center", "lb-elite-wash-detail", "mr-studio-tattoo", "rangel-oviedo-group", "truckers-choice"];
 const WITH_PROOF = ["new-brothers-barberia", "clinica-aurea", "dental-norte", "tienda-3d-plus"];
-const AD_MEDIA = /AD\s*Media/i;
+const AD_MEDIA = /AD\s*Media|Am[eé]rica\s*Tr[aá]mites/i;
 
 describe("ficha de prueba de los casos", () => {
   it("los casos destacados del plan tienen ficha con problema, presente y número", () => {
@@ -41,13 +41,13 @@ describe("ficha de prueba de los casos", () => {
   });
 });
 
-describe("sin los proyectos de AD Media", () => {
+describe("sin los proyectos retirados", () => {
   it("ninguno queda como caso", () => {
     const slugs = PROJECT_CASES.map((item) => item.slug);
     for (const slug of REMOVED_SLUGS) assert.ok(!slugs.includes(slug), `${slug} sigue como caso`);
   });
 
-  it("AD Media no figura en ningún caso ni en sus metadatos", () => {
+  it("AD Media y América Trámites no figuran en ningún caso ni en sus metadatos", () => {
     for (const project of PROJECT_CASES) {
       assert.doesNotMatch(JSON.stringify(project), AD_MEDIA, `${project.slug}: datos del caso`);
       for (const language of ["es", "en"] as const) {

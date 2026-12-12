@@ -420,39 +420,6 @@ export const ARCHIVE_CASES: ProjectCase[] = [
     status: "archive",
   },
   {
-    slug: "america-tramites",
-    title: t("América Trámites", "América Trámites"),
-    summary: t(
-      "Asistencia administrativa y educación documental para la comunidad hispana: clasificador de intención, catálogo por familias y derivación responsable.",
-      "Administrative assistance and document education for the Hispanic community: intent classifier, family catalog and responsible referral.",
-    ),
-    tracks: ["build", "scale"],
-    role: t("Diseño de flujo, arquitectura de información y frontend interactivo.", "Flow design, information architecture and interactive frontend."),
-    challenge: t(
-      "Clarificar opciones y alcance documental para una comunidad vulnerable a falsas promesas o desinformación.",
-      "Clarify options and document scope for a community vulnerable to false promises or misinformation.",
-    ),
-    constraints: [
-      t("Límites éticos y legales visibles: sin asesoría legal ni falsas garantías.", "Visible ethical and legal boundaries: no legal advice or false guarantees."),
-      t("Acceso móvil y derivación directa a WhatsApp con contexto.", "Mobile access and direct WhatsApp routing with context."),
-    ],
-    decisions: [
-      t("Clasificador interactivo de entrada por tres rutas: emprender, tramitar y aprender.", "Inbound interactive classifier across three routes: enterprise, filings and learning."),
-      t("Catálogo de cuatro trámites en tres familias con alcance y checklist previo.", "Catalog of four filings across three families with scope and preliminary checklist."),
-      t("Formulario contextual que valida en cliente y deriva directamente sin guardar datos.", "Contextual form validating in-client and routing directly without storing data."),
-    ],
-    result: t(
-      "Un portal con transparencia institucional donde la persona entiende el alcance antes de solicitar apoyo.",
-      "An institutional portal with transparency where users understand the scope before seeking support.",
-    ),
-    evidence: [liveEvidence],
-    stack: ["React", "Tailwind CSS", "Vite", t("Validación en cliente", "Client-side validation")],
-    media: [{ src: "/portfolio/america-cover.webp", alt: t("Portal de América Trámites", "América Trámites portal") }],
-    liveUrl: "https://atreact.vercel.app/",
-    accent: "#BE0000",
-    status: "archive",
-  },
-  {
     slug: "doge-sm",
     title: t("DOGE.S.M LLC", "DOGE.S.M LLC"),
     summary: t(

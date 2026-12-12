@@ -668,7 +668,6 @@ test("abre un caso profundo sin modal ni iframe", async ({ page }) => {
 // protagonista. Saltar a ese capítulo ejercita la carga de medios: si el
 // navegador no decodifica un clip, queda el póster en lugar de un error.
 const FLAGSHIP_CASES = [
-  { slug: "america-tramites", name: "América Trámites", first: /Identidad/, jump: /Recorrido/ },
   { slug: "new-brothers-barberia", name: "New Brothers Barbería", first: /El problema/, jump: /El panel/ },
   { slug: "evowrap", name: "EvoWrap", first: /Identidad/, jump: /Configurador/ },
   { slug: "autohub-360", name: "AutoHub 360", first: /Concesionaria/i, jump: /Tour Interior/i },

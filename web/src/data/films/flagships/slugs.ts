@@ -4,7 +4,6 @@
  * flagships exige que coincida con FLAGSHIP_FILMS.
  */
 export const FLAGSHIP_SLUGS = [
-  "america-tramites",
   "autohub-360",
   "doge-sm",
   "evowrap",
@@ -27,7 +26,6 @@ export type StillKind = "og" | "hero";
  * la escena protagonista, para el índice de proyectos del home.
  */
 export const FLAGSHIP_STILLS: Record<FlagshipSlug, Record<StillKind, number>> = {
-  "america-tramites": { og: 215, hero: 750 },
   "autohub-360": { og: 250, hero: 650 },
   "doge-sm": { og: 215, hero: 750 },
   evowrap: { og: 215, hero: 900 },
@@ -39,7 +37,6 @@ export const FLAGSHIP_STILLS: Record<FlagshipSlug, Record<StillKind, number>> = 
 
 /** Duración de cada film en segundos, para las tarjetas (el test la ata a FLAGSHIP_FILMS). */
 export const FLAGSHIP_SECONDS: Record<FlagshipSlug, number> = {
-  "america-tramites": 72.5,
   "autohub-360": 74.5,
   "doge-sm": 71.5,
   evowrap: 75.5,

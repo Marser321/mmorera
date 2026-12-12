@@ -5,7 +5,7 @@ El validador (`npx tsx scripts/check-pieza.ts`) aplica las automáticas. Las dem
 ## Honestidad
 
 - **Sin cifras de resultado inventadas:** nada de porcentajes de mejora, ROI, "duplicamos", "garantizado". El validador rechaza `%`, `ROI`, "garantiz…" y "duplic…/triplic…".
-- **Solo números verificables:** los del sitio y sus dossiers (`web/docs/films/dossiers/`), que describen lo construido. Por ejemplo, "26 tablas con seguridad por fila" (New Brothers) o "142 precios en el catálogo" (L&B).
+- **Solo números verificables:** los del sitio y sus dossiers (`web/docs/films/dossiers/`), que describen lo construido. Por ejemplo, "26 tablas con seguridad por fila" (New Brothers).
 - **Las métricas de negocio de un cliente no son resultados del trabajo de Mario.** No se presentan como tales.
 - **Datos de ejemplo:** si una pieza muestra datos de muestra (un lead inventado, un flujo de ejemplo), lleva `"ejemplo": true` y alguna pantalla lo dice ("datos de ejemplo"). El validador lo exige.
 - **Proyectos que no llegaron a operar del todo:** se presentan como trabajo de diseño y desarrollo, sin hablar de resultados.
@@ -13,7 +13,7 @@ El validador (`npx tsx scripts/check-pieza.ts`) aplica las automáticas. Las dem
 ## Clientes y casos
 
 - **Enlace al caso:** `mmorera.agency/casos-de-exito/<slug>`. Con `#film-<capítulo>` abre el film en ese momento.
-- **Fénix Medical Center:** sin testimonios, sin costos y sin mencionar "FENIX OS".
+- **Proyectos retirados:** lo hecho para AD Media Solution (su web, Fénix, L&B, Mr. Studio, Rangel Oviedo, Truckers Choice) y América Trámites salió del sitio (12/12, central #122). No se usa en piezas.
 - **No se habla mal de un cliente.** Los problemas son del sistema anterior, no de las personas.
 - **Nada privado:** sin capturas con datos de clientes reales, teléfonos, emails ni nombres de pacientes o usuarios.
 

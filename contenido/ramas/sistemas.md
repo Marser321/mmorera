@@ -13,7 +13,7 @@
 ## Fuentes
 
 - **Casos de uso de /sistemas:** `web/src/data/films/systemsFilms.ts`. Son de ejemplo y se rotulan así.
-- **Diagramas de Archify:** Fénix, L&B, New Brothers y AD Media, en `web/src/data/architecture/`.
+- **Diagramas de Archify:** New Brothers, en `web/src/data/architecture/`.
 - **Capacidades de /estudio:** automatización, CRM, backend e infraestructura (`web/src/data/capabilityCases.ts`).
 
 ## Se conecta con

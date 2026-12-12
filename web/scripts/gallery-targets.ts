@@ -71,14 +71,6 @@ export const GALLERY_TARGETS: Record<string, GalleryView[]> = {
     view("equipo", "/?view=staff", "Equipo y comisiones", "Team and commissions"),
     view("web", "https://srv1803764.hstgr.cloud:8443/atlantico", "La web de reservas del negocio", "The business's booking site"),
   ],
-  "america-tramites": [
-    view("inicio", "/", "Inicio", "Home"),
-    view("emprender", "/emprender", "Emprender", "Start a business"),
-    view("tramites", "/tramites", "Trámites", "Paperwork"),
-    view("aprender", "/aprender", "Aprender", "Learn"),
-    view("ruta", "/", "Clasificador", "Classifier", "#quiz"),
-    view("contacto", "/contacto", "Contacto", "Contact"),
-  ],
   "autohub-360": [
     view("inicio", "/", "Inicio", "Home"),
     view("catalogo", "/catalogo", "Catálogo", "Catalog"),

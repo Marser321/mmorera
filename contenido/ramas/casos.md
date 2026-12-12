@@ -12,10 +12,11 @@
 
 ## Fuentes
 
-- **Los 14 casos con film** (`web/src/data/films/flagships/slugs.ts`):
-  - Fénix, L&B, New Brothers, AD Media, Mr. Studio Tattoo, Truckers Choice;
-  - Rangel Oviedo, América Trámites, EvoWrap, AutoHub 360, DOGE.S.M, Punta 360;
+- **Los 7 casos con film** (`web/src/data/films/flagships/slugs.ts`):
+  - New Brothers;
+  - EvoWrap, AutoHub 360, DOGE.S.M, Punta 360;
   - La Nueva Brasil, Hub Profesional.
+- Lo hecho para AD Media Solution y América Trámites salió del sitio (12/12, central #122): no se usa en piezas.
 - **Los datos verificados:** `web/docs/films/dossiers/<caso>.md` y las líneas de `web/src/data/capabilityCases.ts`.
 - **Los cuadros del film:** `web/public/portfolio/films/<slug>/og-es.jpg` y `hero-es.jpg`. Los usa `reel-caso`.
 

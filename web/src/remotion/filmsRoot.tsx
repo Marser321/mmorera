@@ -6,7 +6,6 @@ import { FLAGSHIP_FILMS } from "@/data/films/flagships";
 import { FAMILIES, type Family } from "@/data/techStack";
 import { FILM_FORMATS, FILM_FPS, type FilmLanguage } from "@/data/films/filmTypes";
 import { CapabilityFilm } from "@/components/films/compositions/CapabilityFilm";
-import { AmericaTramitesFilm } from "@/components/films/compositions/AmericaTramitesFilm";
 import { Autohub360Film } from "@/components/films/compositions/Autohub360Film";
 import { DogeSmFilm } from "@/components/films/compositions/DogeSmFilm";
 import { EvowrapFilm } from "@/components/films/compositions/EvowrapFilm";
@@ -27,7 +26,6 @@ import { Punta360Film } from "@/components/films/compositions/Punta360Film";
  */
 
 const FILMS: Record<string, ComponentType<{ language: FilmLanguage }>> = {
-  "america-tramites": AmericaTramitesFilm,
   "autohub-360": Autohub360Film,
   "doge-sm": DogeSmFilm,
   evowrap: EvowrapFilm,

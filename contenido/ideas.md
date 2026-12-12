@@ -16,15 +16,12 @@ Sin cifras de resultado ni porcentajes. Lo de cada rubro se cuenta como lo que e
 
 ## Casos
 
-- **Truckers Choice:** el mismo sitio en dos idiomas, con rutas espejo (capítulo `bilingual`).
 - **EvoWrap:** un configurador 3D de acabados sobre el vehículo.
 - **AutoHub 360:** el interior del auto en 360°, con puntos para explorar.
-- **América Trámites:** un recorrido por etapas que aclara el alcance antes de pedir ayuda.
 - **La Nueva Brasil:** tortas por capas, pedidos express y una suscripción.
 - **DOGE.S.M:** membresías en 3 niveles y una tienda.
 - **Punta 360:** el comparador de foto de celular frente a producción editorial.
 - **Hub Profesional:** seis rubros, cada uno con su paleta y sus titulares.
-- **Rangel Oviedo:** una presencia editorial para una asesoría privada.
 
 ## Criterio (posturas para validar con Mario)
 
