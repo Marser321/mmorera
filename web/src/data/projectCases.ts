@@ -4,117 +4,168 @@ import { studioProducts } from "./studioProducts";
 const t = (es: string, en: string): LocalizedText => ({ es, en });
 const liveEvidence = t("Producto desplegado y captura del trabajo.", "Deployed product and project capture.");
 
+const ownDemo = t("Demo publicada con marca ficticia y datos de ejemplo.", "Published demo with a fictional brand and sample data.");
+
 export const ARCHIVE_CASES: ProjectCase[] = [
   {
-    // Fuente: docs/films/dossiers/fenix.md (verificado contra el repo del cliente).
-    // Publicable por autorización de Mario: sitio, arquitectura + GHL,
-    // investigación, fábrica de contenido e ingeniería. Sin testimonios,
-    // datos de pacientes, FENIX OS ni costos.
-    slug: "fenix-medical-center",
-    title: t("Fenix Medical Center", "Fenix Medical Center"),
+    // Demo propia sobre Oficio (lava, apps/premium). Fuente: la demo en vivo (12/12) y la bitácora
+    // de central (lava #826, #831, #841, #883). Marca y pacientes de ejemplo; escenas generadas con IA.
+    slug: "clinica-aurea",
+    title: t("Clínica Áurea", "Clínica Áurea"),
     summary: t(
-      "Atención primaria, longevidad y recuperación bajo supervisión médica: sitio bilingüe, reserva conectada al CRM y una fábrica de contenido que respeta la evidencia.",
-      "Primary care, longevity and recovery under medical supervision: a bilingual site, booking connected to the CRM and a content factory that respects the evidence.",
+      "Una clínica estética de muestra en Punta del Este: la web con sus tratamientos y, detrás, el panel donde el plan de cada paciente se marca sobre el cuerpo.",
+      "A sample aesthetic clinic in Punta del Este: the website with its treatments and, behind it, the panel where each patient's plan is marked on the body.",
     ),
-    tracks: ["create", "build", "scale"],
-    role: t(
-      "Investigación, posicionamiento, sitio, arquitectura del CRM y fábrica de contenido.",
-      "Research, positioning, website, CRM architecture and content factory.",
-    ),
+    tracks: ["create", "build"],
+    role: t("Producto propio: diseño, escenas generadas con IA y desarrollo.", "My own product: design, AI-generated scenes and development."),
     challenge: t(
-      "Comunicar terapias médicas sin prometer más de lo que la evidencia sostiene y convertir visitas en citas sin exponer datos de salud.",
-      "Communicate medical therapies without promising more than the evidence supports, and turn visits into appointments without exposing health data.",
+      "Que una clínica estética muestre sus tratamientos con cuidado y lleve el plan de cada paciente sin planillas sueltas.",
+      "Let an aesthetic clinic show its treatments with care and keep each patient's plan without loose spreadsheets.",
     ),
     constraints: [
-      t("Cada afirmación médica con redacción permitida y prohibida.", "Every medical claim with permitted and prohibited wording."),
-      t("Datos de salud fuera del formulario y de la publicidad.", "Health data kept out of the form and out of advertising."),
-      t("Pacientes hispanos: sitio bilingüe y precios claros.", "Hispanic patients: a bilingual site and clear prices."),
+      t("Marca y pacientes de ejemplo: no representa a ninguna clínica real.", "A sample brand and patients: it doesn't represent any real clinic."),
+      t("La figura del cuerpo y las escenas son generadas con IA.", "The body figure and the scenes are AI-generated."),
+      t("Lo que se manda al paciente no puede exponer su tratamiento.", "What goes out to the patient can't expose their treatment."),
     ],
     decisions: [
-      t("Un registro interno de 109 afirmaciones con redacción permitida y prohibida (herramienta de trabajo; no se ve en el sitio).", "An internal registry of 109 claims with permitted and prohibited wording (a working tool; not shown on the site)."),
-      t("Formulario de 7 campos sin texto libre, con llave fail-closed hacia GoHighLevel.", "A 7-field form with no free text and a fail-closed switch into GoHighLevel."),
-      t("Reserva en 3 pasos contra la agenda real del CRM.", "A 3-step booking against the CRM's real calendar."),
-      t("Una base interna de 1.096 videos médicos públicos para escribir guiones con búsqueda por palabras clave (herramienta de trabajo; no se ve en el sitio).", "An internal base of 1,096 public medical videos for writing scripts with keyword search (a working tool; not shown on the site)."),
+      t("El plan se marca sobre el cuerpo: siete zonas, de frente y de espalda, y un mapa en 3D.", "The plan is marked on the body: seven zones, front and back, and a 3D map."),
+      t("«Dónde actúa»: el tratamiento se ve en la zona del cuerpo o del rostro donde trabaja.", "“Where it works”: each treatment shows the area of the body or face it works on."),
+      t("Presupuesto en cuotas y consentimiento de datos dentro del mismo plan.", "Instalment quotes and data consent inside the same plan."),
+      t("El recordatorio para volver es discreto: el mensaje no nombra el tratamiento.", "The reminder to come back is discreet: the message doesn't name the treatment."),
+      t("Cuatro vistas de la misma clínica: la web, el panel, el paciente y el profesional.", "Four views of the same clinic: the website, the panel, the patient and the practitioner."),
     ],
     result: t(
-      "Un sitio de 40 páginas en dos idiomas, con reserva conectada al CRM y una fábrica de contenido que no promete de más.",
-      "A 40-page site in two languages, with booking connected to the CRM and a content factory that never overpromises.",
+      "Una demo en vivo con la web de la clínica y el panel del equipo, con datos de ejemplo.",
+      "A live demo with the clinic's website and the team's panel, with sample data.",
     ),
-    evidence: [liveEvidence],
-    stack: ["Next.js 16", "GoHighLevel", "next-intl", "Playwright"],
-    media: [{ src: "/portfolio/brands/fenix-medical-center/shots/site-hbot.jpg", alt: t("Página de oxígeno hiperbárico de Fenix Medical Center", "Fenix Medical Center hyperbaric oxygen page") }],
-    liveUrl: "https://fenixmedicalcenters.com",
-    // «Pruébalo tú»: rutas verificadas en T28 (docs/triada/gemini/T28-pruebalo.md).
-    tryIt: [
-      { href: t("https://fenixmedicalcenters.com/es/contacto", "https://fenixmedicalcenters.com/en/contacto"), label: t("Mira el formulario sin texto libre", "See the form with no free-text field"), kind: "live", note: t("Es el sitio real de la clínica: míralo, no hace falta enviarlo.", "This is the clinic's live site: look around, no need to submit it.") },
+    evidence: [ownDemo],
+    stack: ["Next.js", "TypeScript", "Three.js", "Oficio", t("Video con IA", "AI video")],
+    media: [
+      { src: "/portfolio/clinica-aurea/portada.jpg", alt: t("Portada de la web de Clínica Áurea", "Clínica Áurea website home page") },
+      { src: "/portfolio/clinica-aurea/plan.jpg", alt: t("El plan de una paciente marcado sobre el cuerpo en el panel de Clínica Áurea", "A patient's plan marked on the body in the Clínica Áurea panel") },
     ],
-    // Su propio sitio prohíbe los marcos (frame-ancestors 'none'): el iframe quedaría en blanco.
+    liveUrl: "https://clinica.mmorera.agency/",
+    tryIt: [
+      { href: t("https://clinica.mmorera.agency/", "https://clinica.mmorera.agency/"), label: t("Recorre la web de la clínica", "Browse the clinic's website"), kind: "demo", note: t("Marca ficticia, con escenas generadas con IA.", "Fictional brand, with AI-generated scenes.") },
+      { href: t("https://clinica.mmorera.agency/panel/plan", "https://clinica.mmorera.agency/panel/plan"), label: t("Abre el plan de una paciente", "Open a patient's plan"), kind: "demo", note: t("Datos de ejemplo: ocho pacientes con su plan en curso.", "Sample data: eight patients with a plan under way.") },
+    ],
     embeddable: false,
-    accent: "#cb9334",
-    client: t("Fenix Medical Group Inc · Duluth, Georgia (EE. UU.)", "Fenix Medical Group Inc · Duluth, Georgia (USA)"),
-    kind: t("Salud y longevidad", "Health and longevity"),
-    // Ficha: todo sale del dossier y de las líneas de capacidades (capabilityCases.ts).
+    accent: "#D9B48F",
+    year: "2026",
+    kind: t("Demo propia · Clínica estética", "Own demo · Aesthetic clinic"),
     proof: {
-      problem: t("Comunicar terapias médicas sin prometer de más y convertir visitas en citas sin exponer datos de salud.", "Communicate medical therapies without overpromising, and turn visits into appointments without exposing health data."),
-      now: t("Reserva en 3 pasos contra la agenda real del CRM, con un formulario de 7 campos sin texto libre.", "A 3-step booking against the CRM's real calendar, with a 7-field form and no free text."),
-      metric: { value: "40", label: t("páginas en dos idiomas", "pages in two languages"), verified: true },
-      humanStep: t("Una persona revisa cada cambio antes de producción; las pruebas las corren agentes.", "A person reviews every change before production; agents run the tests."),
+      problem: t("Llevar el plan de cada paciente de una clínica estética sin planillas sueltas, y mostrar los tratamientos con cuidado.", "Keep each patient's plan at an aesthetic clinic without loose spreadsheets, and show the treatments with care."),
+      now: t("La web con sus tratamientos y un panel donde el plan se marca sobre el cuerpo, con presupuesto en cuotas y recordatorio discreto.", "The website with its treatments and a panel where the plan is marked on the body, with instalment quotes and a discreet reminder."),
+      metric: { value: "12", label: t("tratamientos en cuatro categorías", "treatments in four categories"), verified: true },
+      humanStep: t("La valoración y la indicación las hace el profesional; el panel ordena el plan.", "The practitioner does the assessment and decides the treatment; the panel keeps the plan in order."),
+      pending: t("Es una demo con datos de ejemplo: no da turnos reales.", "It's a demo with sample data: it doesn't book real appointments."),
     },
-    soldVia: "ad-media",
     status: "archive",
   },
   {
-    // Fuente: docs/films/dossiers/lb-wash.md (verificado contra el repo del cliente).
-    // Operación: flota de 4 camionetas, catálogo de 88 productos y 142 precios,
-    // arquitectura database-less sobre GoHighLevel y app móvil de cuadrilla.
-    slug: "lb-elite-wash-detail",
-    title: t("L&B Elite Wash & Detail", "L&B Elite Wash & Detail"),
+    // Demo propia sobre Oficio (lava, apps/premium). Fuente: la demo en vivo (12/12) y la bitácora
+    // de central (lava #826, #836, #844). Marca y pacientes de ejemplo; escenas generadas con IA.
+    slug: "dental-norte",
+    title: t("Dental Norte", "Dental Norte"),
     summary: t(
-      "Detailing móvil a domicilio con flota de 4 camionetas: cotizador por vehículo con 88 servicios, balanceo determinista y CRM sin base de datos.",
-      "On-site mobile detailing with a 4-van fleet: dynamic vehicle quoter across 88 services, deterministic load balancing and a database-less CRM.",
+      "Una clínica dental de muestra: la web con sus tratamientos y un plan pieza por pieza, con la boca en 3D y cada diente numerado.",
+      "A sample dental clinic: the website with its treatments and a tooth-by-tooth plan, with the mouth in 3D and every tooth numbered.",
     ),
-    tracks: ["create", "build", "scale"],
-    role: t(
-      "Dirección de marca, cotizador interactivo, ruteo de flota y arquitectura sin base de datos.",
-      "Brand direction, interactive quoter, fleet routing and database-less architecture.",
-    ),
+    tracks: ["create", "build"],
+    role: t("Producto propio: diseño, escenas generadas con IA y desarrollo.", "My own product: design, AI-generated scenes and development."),
     challenge: t(
-      "Coordinar 4 camionetas autónomas en domicilios simultáneos y cobrar sin depender de una base de datos propia ni desincronizaciones.",
-      "Coordinate 4 self-contained vans across concurrent home visits and bill without maintaining a dedicated database or desyncs.",
+      "Que el paciente entienda qué le van a hacer y que la clínica siga el tratamiento de cada pieza sin perderse.",
+      "Help the patient understand what's going to be done and let the clinic follow the treatment of each tooth without losing track.",
     ),
     constraints: [
-      t("Una visita es una camioneta en una casa (duraciones acumuladas).", "A visit is one van at one address (additive durations)."),
-      t("Catálogo real de 88 productos y 142 precios por carrocería.", "A real catalogue of 88 products and 142 vehicle prices."),
-      t("Uso táctil por cuadrillas en exteriores con manos húmedas.", "Tactile usage by outdoor crews with wet hands."),
+      t("Marca y pacientes de ejemplo: no representa a ninguna clínica real.", "A sample brand and patients: it doesn't represent any real clinic."),
+      t("La boca en 3D y las escenas son generadas: no hay pacientes reales.", "The 3D mouth and the scenes are generated: there are no real patients."),
+      t("Lo que se manda al paciente no puede exponer su tratamiento.", "What goes out to the patient can't expose their treatment."),
     ],
     decisions: [
-      t("Arquitectura Database-less con Webhooks: GoHighLevel como único almacén de citas, contactos y facturas, orquestado 100% mediante webhooks.", "Database-less architecture with Webhooks: GoHighLevel as the single store for appointments, contacts and invoices, 100% webhook-orchestrated."),
-      t("Cotizador dinámico por carrocería con retención temporal de 15 minutos.", "Dynamic body-type quoter with 15-minute temporary holds."),
-      t("Ruteador determinista con balanceo entre las 4 camionetas y fallback ante colisiones.", "Deterministic router with 4-van load balancing and collision fallback."),
-      t("App móvil ligera para la cuadrilla con resolución de parada en un toque.", "Lightweight mobile crew app with one-tap stop resolution."),
+      t("El plan se arma por pieza, con la numeración FDI: 28 dientes en cuatro cuadrantes.", "The plan is built tooth by tooth, with FDI numbering: 28 teeth in four quadrants."),
+      t("La boca en 3D se abre y se cierra para ver cada arcada.", "The 3D mouth opens and closes to show each arch."),
+      t("«Así funciona»: cada tratamiento con su antes, su durante y su después.", "“How it works”: each treatment with its before, during and after."),
+      t("Presupuesto en cuotas y un recordatorio que no nombra el tratamiento.", "Instalment quotes and a reminder that doesn't name the treatment."),
     ],
     result: t(
-      "Una operación de 4 camionetas sincronizada en tiempo real, con reserva autoservicio y cero sobrecoste de base de datos.",
-      "A 4-van operation synchronized in real time with self-service booking and zero database overhead.",
+      "Una demo en vivo con la web de la clínica, el pedido de visita y el plan pieza por pieza, con datos de ejemplo.",
+      "A live demo with the clinic's website, the visit request and the tooth-by-tooth plan, with sample data.",
     ),
-    evidence: [liveEvidence],
-    stack: ["Vanilla JS", "GoHighLevel", "Serverless API", "Webhooks"],
-    media: [{ src: "/portfolio/lb-elite-cover.jpg", alt: t("Sitio de L&B Elite Wash & Detail", "L&B Elite Wash & Detail website") }],
-    liveUrl: "https://l-b-five.vercel.app/",
-    // «Pruébalo tú»: rutas verificadas en T28 (docs/triada/gemini/T28-pruebalo.md).
-    tryIt: [
-      { href: t("https://l-b-five.vercel.app/#quoter", "https://l-b-five.vercel.app/#quoter"), label: t("Cotiza por vehículo", "Get a quote by vehicle"), kind: "live", note: t("Sitio real: puedes cotizar sin reservar.", "Live site: you can get a quote without booking.") },
+    evidence: [ownDemo],
+    stack: ["Next.js", "TypeScript", "Three.js", "Oficio", t("Video con IA", "AI video")],
+    media: [
+      { src: "/portfolio/dental-norte/portada.jpg", alt: t("Portada de la web de Dental Norte", "Dental Norte website home page") },
+      { src: "/portfolio/dental-norte/plan.jpg", alt: t("El plan pieza por pieza con la boca en 3D en el panel de Dental Norte", "The tooth-by-tooth plan with the 3D mouth in the Dental Norte panel") },
     ],
-    accent: "#1E6FE6",
-    // Ficha: docs/films/dossiers/lb-wash.md (§ 1, 2 y 3).
+    liveUrl: "https://dental.mmorera.agency/",
+    tryIt: [
+      { href: t("https://dental.mmorera.agency/", "https://dental.mmorera.agency/"), label: t("Pide una visita en la web", "Request a visit on the website"), kind: "demo", note: t("Marca ficticia: el pedido no llega a ninguna clínica.", "Fictional brand: the request doesn't reach any clinic.") },
+      { href: t("https://dental.mmorera.agency/panel/plan", "https://dental.mmorera.agency/panel/plan"), label: t("Abre el plan pieza por pieza", "Open the tooth-by-tooth plan"), kind: "demo", note: t("Datos de ejemplo.", "Sample data.") },
+    ],
+    embeddable: false,
+    accent: "#5ED3B3",
+    year: "2026",
+    kind: t("Demo propia · Clínica dental", "Own demo · Dental clinic"),
     proof: {
-      problem: t("Coordinar 4 camionetas en domicilios a la vez y cobrar sin choques de agenda.", "Coordinate 4 vans across home visits at the same time and bill without double bookings."),
-      now: t("Cotiza solo entre 88 servicios y 142 precios, y guarda el turno 15 minutos hasta que llega el pago.", "It quotes on its own across 88 services and 142 prices, and holds the slot for 15 minutes until payment arrives."),
-      metric: { value: "4", label: t("domicilios atendidos a la vez, sin choques de agenda", "home visits served at once, with no double bookings"), verified: true },
-      fixed: t("Una base de datos propia junto al CRM guardaba cada reserva en dos lugares. Se sacó la base y el CRM quedó como único registro.", "A separate database next to the CRM kept every booking in two places. The database was removed and the CRM became the single record."),
-      humanStep: t("La cuadrilla marca cada servicio como entregado desde su app, en la casa del cliente.", "The crew marks each service as delivered from its app, at the client's home."),
+      problem: t("Que el paciente entienda su tratamiento y que la clínica siga cada pieza sin perderse.", "Help the patient understand their treatment and let the clinic follow each tooth without losing track."),
+      now: t("La web con sus tratamientos y un plan pieza por pieza sobre la boca en 3D, con presupuesto en cuotas.", "The website with its treatments and a tooth-by-tooth plan on the 3D mouth, with instalment quotes."),
+      metric: { value: "28", label: t("piezas numeradas en el plan, en cuatro cuadrantes", "numbered teeth in the plan, in four quadrants"), verified: true },
+      humanStep: t("El diagnóstico y el plan los decide el odontólogo; el sistema los ordena y los explica.", "The dentist decides the diagnosis and the plan; the system keeps them in order and explains them."),
+      pending: t("Es una demo con datos de ejemplo: no da turnos reales.", "It's a demo with sample data: it doesn't book real appointments."),
     },
-    soldVia: "ad-media",
+    status: "archive",
+  },
+  {
+    // Tienda demo sobre Oficio (lava, apps/storefront; lava #970). Fuente: la demo en vivo (12/12)
+    // y ASSETS.md de la tienda: marca sintética, personas y objetos generados con IA.
+    slug: "tienda-3d-plus",
+    title: t("3D Plus", "3D Plus"),
+    summary: t(
+      "Una tienda de impresión 3D de muestra en Montevideo, hecha con la tienda de Oficio: la colección, el pedido a medida desde una foto o un boceto y el retiro en dos locales.",
+      "A sample 3D printing shop in Montevideo, built on the Oficio store: the collection, custom orders from a photo or a sketch and pickup at two locations.",
+    ),
+    tracks: ["create", "build"],
+    role: t("Producto propio: diseño, escenas generadas con IA y desarrollo.", "My own product: design, AI-generated scenes and development."),
+    challenge: t(
+      "Vender piezas impresas en 3D, de catálogo y a medida, sin que pedir algo único se vuelva complicado.",
+      "Sell 3D-printed pieces, from the catalogue and made to order, without making a one-off order complicated.",
+    ),
+    constraints: [
+      t("Marca ficticia: las personas y los objetos de las imágenes son generados con IA.", "A fictional brand: the people and objects in the images are AI-generated."),
+      t("En la demo, el pedido a medida no se envía.", "In the demo, the custom order isn't sent."),
+    ],
+    decisions: [
+      t("El pedido a medida en cuatro pasos: la foto o el boceto, el modelo, la impresión y la pintura, y la entrega.", "Custom orders in four steps: the photo or sketch, the model, printing and painting, and delivery."),
+      t("«Cuéntanos tu idea»: seis materiales para elegir y un archivo adjunto.", "“Tell us your idea”: six materials to choose from and a file upload."),
+      t("Capítulos en video que avanzan con el scroll.", "Video chapters that move forward with the scroll."),
+      t("Bolsa, pedidos y guardados, con retiro en Cordón o en el taller de Ciudad Vieja.", "Bag, orders and saved items, with pickup in Cordón or at the Ciudad Vieja workshop."),
+    ],
+    result: t(
+      "Una tienda demo en vivo, con su propio dominio, sobre el mismo sistema que usa Oficio.",
+      "A live demo store, on its own domain, running on the same system as Oficio.",
+    ),
+    evidence: [ownDemo],
+    stack: ["Next.js", "TypeScript", "Three.js", "Oficio", t("Video con IA", "AI video")],
+    media: [
+      { src: "/portfolio/tienda-3d-plus/portada.jpg", alt: t("Portada de la tienda 3D Plus", "3D Plus store home page") },
+      { src: "/portfolio/tienda-3d-plus/coleccion.jpg", alt: t("La colección de 3D Plus", "The 3D Plus collection") },
+    ],
+    liveUrl: "https://3dplus.mmorera.agency/",
+    tryIt: [
+      { href: t("https://3dplus.mmorera.agency/3d-plus/coleccion", "https://3dplus.mmorera.agency/3d-plus/coleccion"), label: t("Recorre la colección", "Browse the collection"), kind: "demo", note: t("Marca ficticia: no vende piezas reales.", "Fictional brand: it doesn't sell real pieces.") },
+      { href: t("https://3dplus.mmorera.agency/3d-plus#cuentanos", "https://3dplus.mmorera.agency/3d-plus#cuentanos"), label: t("Cuéntale tu idea", "Tell it your idea"), kind: "demo", note: t("El formulario de la demo no envía nada.", "The demo form doesn't send anything.") },
+    ],
+    embeddable: false,
+    accent: "#F2A33A",
+    year: "2026",
+    kind: t("Demo propia · Tienda de impresión 3D", "Own demo · 3D printing shop"),
+    proof: {
+      problem: t("Vender piezas impresas en 3D, de catálogo y a medida, sin que pedir algo único sea complicado.", "Sell 3D-printed pieces, from the catalogue and made to order, without making a one-off order complicated."),
+      now: t("Una tienda con colección, pedido a medida en cuatro pasos y retiro en dos locales.", "A store with a collection, four-step custom orders and pickup at two locations."),
+      metric: { value: "11", label: t("piezas en seis categorías", "pieces in six categories"), verified: true },
+      pending: t("Es una demo con marca ficticia: no cobra ni envía pedidos.", "It's a demo with a fictional brand: it doesn't charge or ship orders."),
+    },
     status: "archive",
   },
   {
@@ -147,50 +198,8 @@ export const ARCHIVE_CASES: ProjectCase[] = [
     status: "archive",
   },
   {
-    slug: "truckers-choice",
-    title: t("Truckers Choice", "Truckers Choice"),
-    summary: t(
-      "Seguros, permisos y cumplimiento para transportistas: sitio bilingüe con rutas espejo, 6 líneas de servicio con 30 trámites y cotización en 3 pasos.",
-      "Insurance, permits and compliance for truckers: a bilingual site with mirrored routes, 6 service lines with 30 filings and a 3-step quote.",
-    ),
-    tracks: ["build", "scale"], role: t("Arquitectura, UX bilingüe y frontend.", "Architecture, bilingual UX and frontend."),
-    challenge: t(
-      "Ordenar seguros, autoridad DOT, placas, permisos y cumplimiento en un solo recorrido, en inglés y en español.",
-      "Bring insurance, DOT authority, plates, permits and compliance into one journey, in English and Spanish.",
-    ),
-    constraints: [t("Uso móvil y dos idiomas con el mismo diseño.", "Mobile use and two languages with the same design.")],
-    decisions: [
-      t("Rutas espejo /en y /es con los mismos segmentos.", "Mirrored /en and /es routes with the same segments."),
-      t("Catálogo en 6 líneas y una hoja de ruta de 4 pasos.", "A 6-line catalog and a 4-step roadmap."),
-      t("Cotización por pasos: qué resolver, la operación y el contacto.", "A step-by-step quote: what to solve, the operation and contact."),
-    ],
-    result: t(
-      "Un solo lugar para empezar cualquier trámite, en el idioma del transportista. El formulario está hoy en modo vista previa.",
-      "One place to start any filing, in the trucker's language. The form is in preview mode today.",
-    ),
-    evidence: [liveEvidence],
-    stack: ["Next.js", "Tailwind CSS", "i18n /en · /es", t("Cotización por pasos", "Multi-step quoting")], media: [{ src: "/portfolio/truckers-cover.webp", alt: t("Web de Truckers Choice", "Truckers Choice website") }],
-    liveUrl: "https://truckers-choice-web-site.vercel.app/",
-    // «Pruébalo tú»: rutas verificadas en T38 (docs/triada/gemini/T38-pruebalo.md).
-    tryIt: [
-      { href: t("https://truckers-choice-web-site.vercel.app/es/contact", "https://truckers-choice-web-site.vercel.app/en/contact"), label: t("Prueba la cotización en 3 pasos", "Try the 3-step quote"), kind: "live", note: t("Sitio real: puedes recorrer los pasos sin enviar la solicitud.", "Live site: you can go through the steps without sending the request.") },
-    ],
-    demoUrl: "https://truckers-choice-web-site.vercel.app/en",
-    accent: "#FFB020",
-    // Ficha: docs/films/dossiers/truckers-choice.md (§ 3 y 5).
-    proof: {
-      problem: t("Reunir seguros, autoridad DOT, placas y permisos en un solo recorrido, en inglés y en español.", "Bring insurance, DOT authority, plates and permits into one journey, in English and Spanish."),
-      now: t("30 trámites ordenados en 6 líneas, con una cotización en 3 pasos en los dos idiomas.", "30 filings organized into 6 lines, with a 3-step quote in both languages."),
-      metric: { value: "30", label: t("trámites en 6 líneas, en dos idiomas", "filings in 6 lines, in two languages"), verified: true },
-      pending: t("El formulario de cotización está en vista previa: falta conectarlo para que las solicitudes lleguen.", "The quote form is in preview mode: it still has to be connected so requests arrive."),
-    },
-    soldVia: "ad-media",
-    status: "archive",
-  },
-  {
     // Demo propia de portfolio, con marca ficticia. Fuente: README.md de `viajes-demo` y la demo
     // publicada (16/11). Todas las escenas son generadas con IA: no hay personas reales.
-    // No lleva la línea de AD Media: es un proyecto propio.
     slug: "vespera",
     title: t("Vespera", "Vespera"),
     summary: t(
@@ -247,68 +256,6 @@ export const ARCHIVE_CASES: ProjectCase[] = [
         "The home page flight, start to finish: the window, the plane and the arrival in Venice, Paris and Granada. AI-generated scenes.",
       ),
     },
-    status: "archive",
-  },
-  {
-    slug: "rangel-oviedo-group",
-    title: t("Rangel Oviedo Group", "Rangel Oviedo Group"),
-    summary: t(
-      "Asesoría inmobiliaria privada y bilingüe en Texas: El Método Rangel en 5 etapas, diagnóstico por 4 perfiles y curaduría residencial.",
-      "Private bilingual real estate advisory in Texas: The 5-stage Rangel Method, 4-profile diagnostic and residential curation.",
-    ),
-    tracks: ["create", "scale"],
-    role: t("Dirección de marca digital, diseño web y arquitectura del recorrido de contacto.", "Digital brand direction, web design and contact-journey architecture."),
-    challenge: t("Posicionar una asesoría privada en un mercado saturado de portales genéricos.", "Position a private advisory in a market saturated with generic listing portals."),
-    constraints: [
-      t("Audiencia bilingüe en español e inglés.", "A bilingual Spanish and English audience."),
-      t("Confianza como requisito antes del primer contacto.", "Trust required before first contact."),
-    ],
-    decisions: [
-      t("El Método Rangel: 5 etapas estructuradas antes de abrir listados.", "The Rangel Method: 5 structured stages before opening listings."),
-      t("Diagnóstico por 4 perfiles: inversor, compra familiar, vendedor y relocation.", "Diagnostic across 4 profiles: investor, family purchase, seller and relocation."),
-      t("Selector de idioma instantáneo en el cliente sin recargas ni rutas secundarias.", "Instant client-side language selector without page reloads or subpaths."),
-    ],
-    result: t("Una presencia que se siente de asesoría privada y conduce a una consulta directa.", "A presence that feels like a private advisory and leads to a direct consultation."),
-    evidence: [liveEvidence],
-    stack: ["Next.js", "Tailwind CSS", "Playfair Display", "i18n EN/ES"],
-    media: [{ src: "/portfolio/rangel-oviedo-cover.jpg", alt: t("Sitio de Rangel Oviedo Group", "Rangel Oviedo Group website") }],
-    liveUrl: "https://rangeloviedo-tor8.vercel.app/",
-    // «Pruébalo tú»: rutas verificadas en T38 (docs/triada/gemini/T38-pruebalo.md).
-    tryIt: [
-      { href: t("https://rangeloviedo-tor8.vercel.app/#perfiles", "https://rangeloviedo-tor8.vercel.app/#perfiles"), label: t("Mira el diagnóstico por 4 perfiles", "See the 4-profile diagnosis"), kind: "live" },
-    ],
-    embeddable: false,
-    accent: "#C9A864",
-    status: "archive",
-  },
-  {
-    slug: "mr-studio-tattoo",
-    title: t("Mr. Studio Tattoo", "Mr. Studio Tattoo"),
-    summary: t(
-      "Estudio de tatuajes en Miami: reserva guiada en 10 pasos con selector anatómico, artista elegido y consentimiento según la edad.",
-      "A Miami tattoo studio: a guided 10-step booking with an anatomical selector, a chosen artist and age-based consent.",
-    ),
-    tracks: ["create", "build"],
-    role: t("Dirección visual, frontend interactivo y el flujo de reserva con consentimiento.", "Visual direction, interactive frontend and the booking flow with consent."),
-    challenge: t("Calificar cada solicitud antes de la sesión, sin el ida y vuelta interminable por mensajes.", "Qualify every request before the session, without the endless back-and-forth over messages."),
-    constraints: [
-      t("Selector anatómico de frente y de espalda, cómodo en el celular.", "A front-and-back anatomical selector that works on a phone."),
-      t("Consentimiento distinto para adultos (digital) y menores (notarizado y con tutor).", "Different consent for adults (digital) and minors (notarized, with a guardian)."),
-    ],
-    decisions: [
-      t("Una pregunta por pantalla: edad, servicio, artista, tamaño, zona y concepto antes de los datos.", "One question per screen: age, service, artist, size, placement and concept before contact details."),
-      t("Fecha y hora directamente con el artista; el depósito se cobra al confirmar.", "Date and time directly with the artist; the deposit is charged on confirmation."),
-    ],
-    result: t("Cada cita llega al artista con zona, tamaño, concepto y consentimiento resueltos.", "Every appointment reaches the artist with placement, size, concept and consent settled."),
-    evidence: [liveEvidence],
-    stack: ["React", "Tailwind CSS", t("Reserva por pasos", "Multi-step booking"), t("Consentimiento digital", "Digital consent")],
-    media: [{ src: "/portfolio/mrstudio-tattoo-cover.jpg", alt: t("Sitio de Mr. Studio Tattoo", "Mr. Studio Tattoo website") }],
-    liveUrl: "https://www.mrstudiotattoo.com/",
-    // «Pruébalo tú»: rutas verificadas en T38 (docs/triada/gemini/T38-pruebalo.md).
-    tryIt: [
-      { href: t("https://www.mrstudiotattoo.com/booking", "https://www.mrstudiotattoo.com/booking"), label: t("Prueba la reserva guiada con selector anatómico", "Try the guided booking with the body selector"), kind: "live", note: t("Es el estudio real: recórrela sin confirmar la reserva.", "This is the real studio: go through it without confirming a booking.") },
-    ],
-    accent: "#2A4DE8",
     status: "archive",
   },
   {
@@ -432,46 +379,6 @@ export const ARCHIVE_CASES: ProjectCase[] = [
     media: [{ src: "/portfolio/evowrap.webp", alt: t("Experiencia web de EvoWrap", "EvoWrap web experience") }],
     liveUrl: "https://evowrap.vercel.app/",
     accent: "#F59E0B",
-    status: "archive",
-  },
-  {
-    slug: "ad-media-solution",
-    title: t("AD Media Solution", "AD Media Solution"),
-    summary: t(
-      "Arquitectura de ingresos y desarrollo frontend de funnels: socio de ingeniería de marca blanca para la agencia que impulsó la venta del portfolio.",
-      "Revenue architecture and funnel frontend: white-label engineering partner for the commercial agency that drove portfolio sales.",
-    ),
-    tracks: ["create", "scale"],
-    role: t(
-      "Socio de ingeniería y líder de desarrollo frontend tercerizado: diseño de funnels, webapps y automatización de CRM.",
-      "White-label engineering partner & frontend lead: funnel architecture, webapps and CRM automation.",
-    ),
-    challenge: t(
-      "Desarrollar funnels de alta conversión y portales de cliente de marca blanca comercializados por la agencia en EE. UU.",
-      "Develop high-converting funnels and white-label client portals commercialized by the agency across the US.",
-    ),
-    constraints: [
-      t("Experiencia 100% marca blanca: el cliente opera con su propio dominio e identidad.", "100% white-label experience: clients operate under their own domain and identity."),
-      t("Velocidad de respuesta crítica: Speed-to-Lead automatizado en menos de 30 segundos.", "Critical speed-to-lead: automated contact in under 30 seconds."),
-      t("Integración con pauta de Meta Ads y Google Ads.", "Direct integration with Meta Ads and Google Ads campaigns."),
-    ],
-    decisions: [
-      t("Frontend en Next.js con scanner diagnóstico interactivo para auditar y calificar prospectos al vuelo.", "Next.js frontend featuring an interactive diagnostic scanner to audit and qualify leads on the fly."),
-      t("Pipeline Kanban automatizado con avance de etapas por eventos y sincronización de agenda.", "Automated Kanban pipeline advancing stages via events and calendar synchronization."),
-      t("Motor de reputación que dispara solicitudes automáticas de reseñas en Google Maps tras el servicio.", "Reputation engine triggering automated Google Maps review requests after delivery."),
-    ],
-    result: t(
-      "Una infraestructura de venta predecible y funnels de alta conversión operando bajo marca blanca con total autonomía.",
-      "Predictable sales infrastructure and high-converting funnels operating autonomously under white-label.",
-    ),
-    evidence: [liveEvidence],
-    stack: ["Next.js", "GoHighLevel", "Tailwind CSS", "Funnels", "Stripe"],
-    media: [
-      { src: "/portfolio/brands/ad-media-solution/banner.webp", alt: t("Banner de AD Media Solution", "AD Media Solution banner") },
-      { src: "/portfolio/admedia-cover.png", alt: t("Sitio de AD Media Solution", "AD Media Solution website") },
-    ],
-    liveUrl: "https://admediasolution.vercel.app/",
-    accent: "#0066FF",
     status: "archive",
   },
   {

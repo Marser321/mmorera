@@ -21,7 +21,6 @@ const SOURCES: Array<{ dir: string; match: RegExp }> = [
   { dir: "reels", match: /-poster\.jpg$/ },
   // Los films de servicio: su póster difuminado es el fondo de «Cómo trabajamos» en cada página.
   { dir: "puertas", match: /-poster\.jpg$/ },
-  { dir: "brands/fenix-medical-center/scenes", match: /\.(jpg|webp|png)$/ },
 ];
 
 async function main() {

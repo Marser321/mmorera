@@ -12,7 +12,7 @@ import type { LocalizedText } from "@/types/site";
  * La página de contenido abre con el tráiler de Vespera, que es la pieza más
  * vistosa hecha con escenas generadas; el film de su puerta va más abajo, con
  * los demás. /campanas no tiene puerta en el home, pero sí su film: el
- * camión de Truckers Choice y una cuenta de anuncios de ejemplo.
+ * taller de la tienda 3D Plus y una cuenta de anuncios de ejemplo.
  */
 export interface ServiceHeroFilm {
   reel: CaseReelSources;

@@ -1,15 +1,14 @@
-import { CAPABILITY_CASES } from "../capabilityCases";
+import { CAPABILITY_CASES, capabilityImage } from "../capabilityCases";
 import { SKILL_ORBIT, techsForFamily } from "../skillOrbit";
 import { FAMILIES, type Family } from "../techStack";
 import type { FilmLanguage, Localized } from "./filmTypes";
-import { STILL_SIZE } from "./flagships/slugs";
 import { timelineFrom, type FilmAsset, type FlagshipChapter } from "./flagships/types";
 
 /**
  * Films cortos por capacidad: uno por familia de /estudio (~25 s, es/en).
  * Qué resuelve la familia y con qué herramientas, los casos que la demuestran
- * (el cuadro protagonista de cada film insignia con su frase del mapa de
- * capacidades) y la firma. Todo sale de skillOrbit, techStack y
+ * (el cuadro protagonista de cada film insignia, o la imagen del caso, con su
+ * frase del mapa de capacidades) y la firma. Todo sale de skillOrbit, techStack y
  * capabilityCases: el film no suma afirmaciones propias.
  */
 
@@ -19,9 +18,9 @@ export const CAPABILITY_FILM_CASES = 3;
 /** Herramientas que entran como pastillas; el resto se resume en "+N". */
 export const CAPABILITY_TOOLS_MAX = 8;
 
-export type CapabilityFilmCase = { slug: string; chapter: string; name: string; text: string; asset: FilmAsset };
+export type CapabilityFilmCase = { slug: string; chapter?: string; name: string; text: string; asset: FilmAsset };
 
-/** "Fénix: 1.096 videos…" → nombre del caso ("Fénix") y frase ("1.096 videos…"). */
+/** "Oficio: desde la agenda…" → nombre del caso ("Oficio") y frase ("Desde la agenda…"). */
 export function splitCaseLine(line: string) {
   const at = line.indexOf(": ");
   if (at < 0) return { name: "", text: line };
@@ -73,7 +72,7 @@ export function capabilityFilm(family: Family, language: FilmLanguage) {
   if (names.length > tools.length) tools.push(`+${names.length - tools.length} ${language === "es" ? "más" : "more"}`);
   const cases = filmCases(family).map((entry): CapabilityFilmCase => {
     const { name, text } = splitCaseLine(entry.line[language]);
-    return { slug: entry.slug, chapter: entry.chapter, name, text, asset: { src: `/portfolio/films/${entry.slug}/${entry.still}-${language}.jpg`, ...STILL_SIZE[entry.still] } };
+    return { slug: entry.slug, chapter: entry.chapter, name, text, asset: capabilityImage(entry, language) };
   });
   return {
     family,

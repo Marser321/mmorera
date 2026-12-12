@@ -27,9 +27,12 @@ INK = HexColor("#152630")
 MUTED = HexColor("#52636d")
 CYAN = HexColor("#22a9c0")
 RULE = HexColor("#dce6ea")
+# Segoe UI en Windows; en la Mac, Arial (la Mac no trae Segoe).
 FONT = Path("C:/Windows/Fonts")
-pdfmetrics.registerFont(TTFont("Segoe", str(FONT / "segoeui.ttf")))
-pdfmetrics.registerFont(TTFont("SegoeB", str(FONT / "segoeuib.ttf")))
+MAC_FONT = Path("/System/Library/Fonts/Supplemental")
+REGULAR, BOLD = (FONT / "segoeui.ttf", FONT / "segoeuib.ttf") if (FONT / "segoeui.ttf").exists() else (MAC_FONT / "Arial.ttf", MAC_FONT / "Arial Bold.ttf")
+pdfmetrics.registerFont(TTFont("Segoe", str(REGULAR)))
+pdfmetrics.registerFont(TTFont("SegoeB", str(BOLD)))
 pdfmetrics.registerFontFamily("Segoe", normal="Segoe", bold="SegoeB", italic="Segoe", boldItalic="SegoeB")
 STYLES = {
     "body": ParagraphStyle("body", fontName="Segoe", fontSize=9.3, leading=13.4, textColor=INK),
@@ -91,8 +94,8 @@ VERSIONS = {
         mm=["Construyo webs, automatizaciones y agentes para negocios de servicios; conecto formularios, reservas y CRM con GoHighLevel, n8n, APIs y webhooks.",
             "Defino el alcance, las pruebas y la documentación de entrega; coordino modelos y herramientas de IA en el trabajo diario."],
         avlis_role="Desarrollador web", avlis_dates="Abr - nov 2025", avlis=["Desarrollo web para la empresa."],
-        cases=[("Fenix Medical Center", "Sitio bilingüe en Next.js con reserva conectada a GoHighLevel.", "fenix-medical-center", ""),
-               ("L&B Elite Wash & Detail", "Cotizador por vehículo y reserva sincronizados con GoHighLevel mediante webhooks.", "lb-elite-wash-detail", ""),
+        cases=[("Oficio", "Sistema propio para negocios de servicio: web de reservas, agenda, caja y una bandeja común para la web y WhatsApp.", "oficio", "Producto propio"),
+               ("Dental Norte", "Demo con datos de muestra: web de la clínica, pedido de visita y plan pieza por pieza con la boca en 3D.", "dental-norte", "Demo propia"),
                ("New Brothers Barbería", "Demo con datos de muestra: reservas, CRM propio en Supabase y un asistente con base de conocimiento.", "new-brothers-barberia", "Demo personal")],
         edu="Bachillerato en Periodismo / Comunicación Social. Español nativo; inglés de conversación laboral.",
         avail="Jornada completa o proyectos. Remoto (UTC−3).",
@@ -116,8 +119,8 @@ VERSIONS = {
         mm=["Build websites, automations and agents for service businesses; connect forms, bookings and CRM with GoHighLevel, n8n, APIs and webhooks.",
             "Define scope, checks and handoff documentation; coordinate AI models and tools in day-to-day work."],
         avlis_role="Web Developer", avlis_dates="Apr - Nov 2025", avlis=["Web development for the company."],
-        cases=[("Fenix Medical Center", "Bilingual Next.js website with booking connected to GoHighLevel.", "fenix-medical-center", ""),
-               ("L&B Elite Wash & Detail", "Vehicle-based quote and booking synchronized with GoHighLevel through webhooks.", "lb-elite-wash-detail", ""),
+        cases=[("Oficio", "My own system for service businesses: a booking website, schedule, till and one inbox for the website and WhatsApp.", "oficio", "Own product"),
+               ("Dental Norte", "Demo with sample data: the clinic's website, visit requests and a tooth-by-tooth plan with the mouth in 3D.", "dental-norte", "Own demo"),
                ("New Brothers Barbershop", "Demo with sample data: bookings, a custom Supabase CRM and an assistant with a knowledge base.", "new-brothers-barberia", "Personal demo")],
         edu="Upper-secondary education in Journalism / Social Communication. Native Spanish; conversational English.",
         avail="Full-time or projects. Remote (UTC−3).",

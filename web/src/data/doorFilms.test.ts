@@ -24,7 +24,7 @@ describe("films de las puertas de servicio", () => {
 
   it("el rótulo de cada puerta lleva al caso que se ve en su film", () => {
     const caseOf = (id: string) => getDoorFilm(id, "es")?.caseSlug;
-    assert.equal(caseOf("web-ecommerce"), "lb-elite-wash-detail");
+    assert.equal(caseOf("web-ecommerce"), "dental-norte");
     assert.equal(caseOf("crm-automation"), "te-cargo");
     assert.equal(caseOf("ai-software"), "vespera");
     // La de agentes muestra la demo guiada del sitio: no hay caso al que llevar.
@@ -41,8 +41,8 @@ describe("films de las puertas de servicio", () => {
     for (const language of ["es", "en"] as const) {
       const film = getFilmOfDoor("campanas", language);
       for (const src of [film.mp4, film.webm, film.poster]) assert.ok(existsSync(publicFile(src)), `falta ${src}: correr scripts/render-doors.ts --only campanas`);
-      assert.equal(film.caseSlug, "truckers-choice");
-      // El cine es de un caso real, pero la cuenta que se lee es de ejemplo: el pie y el film lo dicen.
+      assert.equal(film.caseSlug, "tienda-3d-plus");
+      // El cine es de una demo propia y la cuenta que se lee es de ejemplo: el pie y el film lo dicen.
       assert.match(film.source[language], /ejemplo|sample/);
       const copy = campaignCopy(language);
       assert.ok(copy.badge && copy.prompt && copy.decides);

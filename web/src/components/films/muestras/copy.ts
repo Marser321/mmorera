@@ -19,25 +19,6 @@ export const SAMPLE_COPY = {
       closing: "Hablas conmigo, *lo construyo yo.*",
       url: "mmorera.agency",
     },
-    empresa: {
-      chapters: [
-        { kicker: "01 / 03", text: "La tormenta no pregunta *si estás cubierto.*" },
-        { kicker: "02 / 03", text: "Detrás de cada milla, *una oficina que contesta.*" },
-        { kicker: "03 / 03", text: "Y la carretera *vuelve a abrirse.*" },
-      ],
-      tagline: "Seguros + permisos. *Todo en un solo lugar.*",
-      lines: ["Seguro de camiones", "Permisos", "Cumplimiento DOT"],
-      offices: "Medley · Jersey City · Elizabeth",
-    },
-    vsl: {
-      hook: ["¿Quieres invertir, comprar", "o mudarte a Texas?"],
-      risk: "Antes de mostrar propiedades, *filtramos el riesgo.*",
-      methodTitle: "El Método Rangel",
-      steps: ["Diagnóstico de decisión", "Lectura de mercado", "Selección privada", "Negociación de oficio", "Continuidad"],
-      promise: "Con un asesor que *habla tu idioma.*",
-      cta: "Agenda tu asesoría privada",
-      chapters: ["La pregunta", "El método", "La asesoría"],
-    },
     reel: {
       hook: ["Una sala", "para ti."],
       hook2: ["A la hora", "que eliges."],
@@ -55,13 +36,6 @@ export const SAMPLE_COPY = {
       third: "Pide y retira *en 15 minutos.*",
       link: "Pedir en LNB Express",
       reply: "Enviar mensaje",
-    },
-    cuadrado: {
-      tagline: "Donde tu salud renace",
-      sublines: ["Atención primaria", "Longevidad", "Recuperación"],
-      booking: "Agenda tu evaluación",
-      steps: ["1 · Día", "2 · Hora", "3 · Tus datos"],
-      url: "fenixmedicalcenters.com",
     },
     carrusel: {
       kicker: "EvoWrap · Estética automotriz",
@@ -90,25 +64,6 @@ export const SAMPLE_COPY = {
       closing: "You talk to me. *I build it.*",
       url: "mmorera.agency",
     },
-    empresa: {
-      chapters: [
-        { kicker: "01 / 03", text: "The storm doesn't ask *if you're covered.*" },
-        { kicker: "02 / 03", text: "Behind every mile, *an office that answers.*" },
-        { kicker: "03 / 03", text: "And the road *opens again.*" },
-      ],
-      tagline: "Insurance + permits. *One roof.*",
-      lines: ["Truck insurance", "Permits", "DOT compliance"],
-      offices: "Medley · Jersey City · Elizabeth",
-    },
-    vsl: {
-      hook: ["Investing, buying", "or moving to Texas?"],
-      risk: "Before showing properties, *we filter the risk.*",
-      methodTitle: "The Rangel Method",
-      steps: ["Decision diagnostic", "Market reading", "Private selection", "Expert negotiation", "Long-term continuity"],
-      promise: "With an advisor who *speaks your language.*",
-      cta: "Book your private consultation",
-      chapters: ["The question", "The method", "The consultation"],
-    },
     reel: {
       hook: ["A room", "for you."],
       hook2: ["At the hour", "you choose."],
@@ -126,13 +81,6 @@ export const SAMPLE_COPY = {
       third: "Order and pick up *in 15 minutes.*",
       link: "Order on LNB Express",
       reply: "Send message",
-    },
-    cuadrado: {
-      tagline: "Where your health is reborn",
-      sublines: ["Primary care", "Longevity", "Recovery"],
-      booking: "Book your evaluation",
-      steps: ["1 · Day", "2 · Time", "3 · Your details"],
-      url: "fenixmedicalcenters.com",
     },
     carrusel: {
       kicker: "EvoWrap · Automotive aesthetics",

@@ -9,7 +9,7 @@
  * Uso:
  *   npx tsx scripts/measure-cases.ts            # casos destacados
  *   npx tsx scripts/measure-cases.ts --all      # todos los casos con liveUrl
- *   npx tsx scripts/measure-cases.ts lb-elite-wash-detail
+ *   npx tsx scripts/measure-cases.ts new-brothers-barberia
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";

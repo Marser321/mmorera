@@ -6,12 +6,12 @@ import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 
 const copy = {
   es: {
-    title: "Siete estilos, con escenas de las webs que hice",
+    title: "Cuatro estilos, con escenas de mis proyectos",
     intro: "Cada muestra está hecha en código con el material de una web: sus clips, sus capturas y su marca. Muestran cómo se vería tu contenido; no son campañas publicadas.",
     group: "Elige un estilo",
   },
   en: {
-    title: "Seven styles, from scenes of sites I built",
+    title: "Four styles, from scenes of my projects",
     intro: "Each sample is built in code from a website's own material: its clips, its screenshots and its brand. They show how your content would look; they're not published campaigns.",
     group: "Pick a style",
   },
@@ -22,8 +22,8 @@ const STAGE_HEIGHT = "min(70svh, 680px)";
 const RATIO: Record<SampleAspect, number> = { "9:16": 9 / 16, "16:9": 16 / 9, "1:1": 1, "4:5": 4 / 5 };
 
 /**
- * Muestrario de /fabricas (T49): los siete estilos que más se piden (persona,
- * empresa, VSL, reel, historia, cuadrado y carrusel). Uno a la vez, en su
+ * Muestrario de /fabricas (T49): los estilos que más se piden (persona, reel,
+ * historia y carrusel). Uno a la vez, en su
  * formato real, mudo y en bucle mientras está a la vista; con movimiento
  * reducido, su póster y los controles del video.
  */

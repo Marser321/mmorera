@@ -71,13 +71,6 @@ export const GALLERY_TARGETS: Record<string, GalleryView[]> = {
     view("equipo", "/?view=staff", "Equipo y comisiones", "Team and commissions"),
     view("web", "https://srv1803764.hstgr.cloud:8443/atlantico", "La web de reservas del negocio", "The business's booking site"),
   ],
-  "ad-media-solution": [
-    view("inicio", "/", "Inicio", "Home"),
-    view("servicios", "/servicios", "Servicios", "Services"),
-    view("comunidad", "/comunidad", "Comunidad", "Community"),
-    view("planificacion", "/planificacion", "Planificación", "Planning"),
-    view("operacion", "/", "Operación", "Operation", "Tu marketing, tu CRM y tu agenda"),
-  ],
   "america-tramites": [
     view("inicio", "/", "Inicio", "Home"),
     view("emprender", "/emprender", "Emprender", "Start a business"),
@@ -102,13 +95,6 @@ export const GALLERY_TARGETS: Record<string, GalleryView[]> = {
     view("cotizar", "/booking", "Cotización", "Quote"),
   ],
   // Sin tratamientos estéticos ni páginas de equipo: ahí salen caras de pacientes y médicos.
-  "fenix-medical-center": [
-    view("inicio", "/en", "Inicio", "Home"),
-    view("metodo", "/en/el-metodo", "El método", "The method"),
-    view("tecnologia", "/en/tecnologia", "Tecnología", "Technology"),
-    view("edad-biologica", "/en/edad-biologica", "Edad biológica", "Biological age"),
-    view("contacto", "/en/contacto", "Reserva sin texto libre", "Booking with no free text"),
-  ],
   evowrap: [
     view("inicio", "/", "Inicio", "Home"),
     view("servicios", "/services", "Servicios", "Services"),
@@ -125,12 +111,6 @@ export const GALLERY_TARGETS: Record<string, GalleryView[]> = {
     view("proceso", "/", "Proceso", "Process", "EL CAMINO A LA POTENCIA"),
     view("preguntas", "/", "Preguntas", "FAQ", "Preguntas Frecuentes"),
   ],
-  "lb-elite-wash-detail": [
-    view("inicio", "/", "Inicio", "Home"),
-    view("rutas", "/", "Rutas de servicio", "Service routes", "#services"),
-    view("cotizador", "/", "Cotizador", "Quote builder", "#quoter"),
-    view("politicas", "/", "Políticas", "Policies", "#policies"),
-  ],
   "lnb-saas": [
     view("inicio", "/", "Inicio", "Home"),
     view("pizza", "/pizza-studio", "Pizza Studio", "Pizza Studio"),
@@ -138,12 +118,6 @@ export const GALLERY_TARGETS: Record<string, GalleryView[]> = {
     view("torta", "/studio", "Cake Studio", "Cake Studio"),
     view("express", "/express", "Beach Express", "Beach Express"),
     view("pass", "/subscription", "LNB Pass", "LNB Pass"),
-  ],
-  "mr-studio-tattoo": [
-    view("inicio", "/", "Inicio", "Home"),
-    view("proyectos", "/", "Proyectos", "Projects", "Proyectos que hablan por nuestro trabajo"),
-    view("estudio", "/", "Estudio", "Studio", "Innovación en la piel"),
-    view("agenda", "/booking", "Agenda", "Booking"),
   ],
   "new-brothers-barberia": [
     view("inicio", "/", "Inicio", "Home"),
@@ -158,19 +132,5 @@ export const GALLERY_TARGETS: Record<string, GalleryView[]> = {
     view("disciplinas", "/owners", "Producción", "Production", "Tour Inmersivo 3D"),
     view("agencias", "/enterprise", "Agencias", "Agencies"),
     view("planes", "/enterprise", "Planes", "Plans", "Agente Solo"),
-  ],
-  "rangel-oviedo-group": [
-    view("inicio", "/", "Inicio", "Home"),
-    view("metodo", "/", "Método", "Method", "Antes de mostrar propiedades"),
-    view("seleccion", "/", "Selección", "Selection", "Propiedades en Texas, elegidas"),
-    view("propiedades", "/propiedades", "Propiedades", "Properties"),
-  ],
-  "truckers-choice": [
-    view("inicio", "/en", "Inicio", "Home"),
-    view("servicios", "/en/services", "Servicios", "Services"),
-    view("paquetes", "/en/packages", "Paquetes", "Packages"),
-    view("seguro", "/en/services/truck-insurance", "Seguro de camión", "Truck insurance"),
-    view("oficinas", "/en/locations", "Oficinas", "Locations"),
-    view("recursos", "/en/resources", "Recursos", "Resources"),
   ],
 };

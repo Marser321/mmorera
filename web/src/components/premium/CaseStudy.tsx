@@ -29,11 +29,6 @@ import { flagshipRuntime, flagshipStill, hasFlagshipFilm } from "@/data/films/fl
 
 const label = "font-mono text-[10px] uppercase tracking-[.16em] text-foreground/55 light:text-muted-foreground";
 
-/** La línea al pie de los casos que vendió AD Media Solution. */
-export function soldViaLine(language: "es" | "en") {
-  return language === "es" ? "Proyecto realizado para clientes de AD Media Solution." : "Built for clients of AD Media Solution.";
-}
-
 function hostname(url: string) {
   try {
     return new URL(url).hostname;
@@ -282,12 +277,6 @@ function ArchiveCase({ project, underTheHood }: { project: ProjectCase; underThe
           </details>
         </div>
 
-        {/* Atribución discreta: una línea tenue al pie, sin enlace ni logo. */}
-        {project.soldVia === "ad-media" && (
-          <p data-sold-via className="mx-auto mt-12 max-w-[1480px] px-5 text-xs leading-5 text-foreground/40 light:text-muted-foreground sm:px-8 lg:px-12">
-            {soldViaLine(language)}
-          </p>
-        )}
       </article>
 
       {/* Cierre: CTA, la banda marfil del caso. */}

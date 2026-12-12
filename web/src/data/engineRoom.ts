@@ -54,19 +54,17 @@ export const ENGINE_TEAM: { part: LocalizedText; who: string; why: LocalizedText
   { part: t("Editor", "Editor"), who: "Antigravity · VS Code · Cursor", why: t("El que pida cada proyecto.", "Whichever the project calls for.") },
 ];
 
-/** Fuentes: dossiers de New Brothers y Fenix; AGENTS.md del repo (MCP). */
+/** Fuentes: dossier de New Brothers; AGENTS.md del repo (MCP). */
 export const ENGINE_AGENTS: LocalizedText[] = [
   t("Modelos con respaldo: el asistente de New Brothers prueba Gemini, después OpenAI, y si los dos fallan responde con reglas locales.", "Models with a fallback: the New Brothers assistant tries Gemini, then OpenAI, and if both fail it answers with local rules."),
-  t("Con los datos del negocio: ese asistente responde con su propia base de conocimiento, y en Fenix los guiones salen de una base interna de 1.096 videos médicos públicos.", "With the business's own data: that assistant answers from its own knowledge base, and at Fenix scripts come from an internal base of 1,096 public medical videos."),
-  t("Salidas revisadas: en Fenix cada afirmación médica pasa por un registro de 109 frases con redacción permitida y prohibida, y las pruebas las corren agentes con revisión humana antes de producción.", "Checked outputs: at Fenix every medical claim goes through a register of 109 phrases with allowed and banned wording, and agents run the tests with human review before production."),
+  t("Con los datos del negocio: ese asistente responde con su propia base de conocimiento.", "With the business's own data: that assistant answers from its own knowledge base."),
   t("Herramientas por MCP: así trabajan cada día mis agentes con bases de datos, el navegador y los despliegues.", "Tools over MCP: that's how my agents work every day with databases, the browser and deployments."),
   t("En TypeScript, con el Vercel AI SDK.", "In TypeScript, with the Vercel AI SDK."),
 ];
 
-/** Fuentes: dossiers de Fenix y L&B; servicePages (fábrica); relevamiento de Oficio; home («Cómo trabajo»). */
+/** Fuentes: servicePages (fábrica); relevamiento de Oficio; fichas de Clínica Áurea y Dental Norte; home («Cómo trabajo»). */
 export const ENGINE_FAILS: LocalizedText[] = [
-  t("Ante la duda, no envía: el formulario de Fenix tiene una llave fail-closed hacia el CRM, así nada sale a medias.", "When in doubt, it doesn't send: the Fenix form has a fail-closed switch into the CRM, so nothing goes out half-done."),
-  t("Reintentos sin duplicados: en L&B cada reserva lleva una clave de idempotencia; repetir un pedido no crea dos turnos.", "Retries without duplicates: at L&B every booking carries an idempotency key, so repeating a request doesn't create two slots."),
+  t("Lo privado no sale en el mensaje: en Clínica Áurea y Dental Norte el recordatorio para volver no nombra el tratamiento.", "Private details stay out of the message: at Clínica Áurea and Dental Norte the reminder to come back doesn't name the treatment."),
   t("Nada se confirma sin el pago: el turno queda retenido 15 minutos hasta que llega el aviso de pago verificado.", "Nothing is confirmed without payment: the slot is held for 15 minutes until a verified payment notice arrives."),
   t("Todo queda registrado: en Oficio cada movimiento de caja e inventario deja su rastro.", "Everything is logged: in Oficio every cash and inventory movement leaves a trail."),
   t("Una persona decide antes de publicar o cobrar: en la fábrica de contenido cada pieza la revisa una persona, y en Oficio la caja se cierra a mano.", "A person decides before anything is published or charged: in the content factory a person reviews every piece, and in Oficio the cash drawer is closed by hand."),

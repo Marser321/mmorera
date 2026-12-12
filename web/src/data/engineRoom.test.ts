@@ -12,7 +12,7 @@ describe("«Cómo lo construyo» en /sistemas", () => {
     assert.equal(engineHref("en"), "/en/sistemas#como-lo-construyo");
   });
 
-  it("cada arquitectura enlazada existe, y AD Media no se usa como prueba", () => {
+  it("cada arquitectura enlazada existe, y AD Media no aparece", () => {
     assert.deepEqual(ENGINE_ARCHITECTURES.map((item) => item.slug), ["oficio", "sobremesa", "te-cargo"]);
     for (const item of ENGINE_ARCHITECTURES) assert.ok(hasArchitecture(item.slug), `${item.slug} no tiene diagrama`);
     assert.doesNotMatch(allText + JSON.stringify(ENGINE_ARCHITECTURES), /AD\s*Media/i);
@@ -39,6 +39,5 @@ describe("«Cómo lo construyo» en /sistemas", () => {
 
   it("la parte de servicio de /sistemas ya no lista herramientas: van abajo", () => {
     assert.ok(!("tools" in SERVICE_PAGES.sistemas));
-    assert.ok(!SERVICE_PAGES.sistemas.proof?.slugs.includes("ad-media-solution"));
   });
 });

@@ -10,9 +10,9 @@ import { EditorChrome, Grain } from "./kit";
  * Trailer de la fábrica de contenido (60 s, 30 fps, 120 BPM), en vertical y
  * en horizontal. Primero una toma del film de autor pasa por cada edición:
  * reencuadre, subtítulos, color y escenas con IA. Después, en la caída, los
- * siete estilos que más se piden, cada uno con el material de una web que
+ * cuatro estilos que más se piden, cada uno con el material de una web que
  * hizo Mario: persona, empresa, VSL, reel, historia, cuadrado y carrusel. Al
- * final, los siete en los dos idiomas, la firma de una persona y el código.
+ * final, los cuatro en los dos idiomas, la firma de una persona y el código.
  *
  * Los tiempos de cada escena viven aquí, en línea (los edita Remotion Studio),
  * y en timing.json, que también lee la banda sonora: trailerTiming.test.ts
@@ -87,24 +87,8 @@ export function ContentTrailer({ language }: { language: FilmLanguage }) {
         <StyleScene id="persona" language={language} />
       </Sequence>
       <Sequence
-        name="Empresa"
-        from={840}
-        durationInFrames={120}
-        premountFor={fps}
-      >
-        <StyleScene id="empresa" language={language} />
-      </Sequence>
-      <Sequence
-        name="VSL"
-        from={960}
-        durationInFrames={120}
-        premountFor={fps}
-      >
-        <StyleScene id="vsl" language={language} />
-      </Sequence>
-      <Sequence
         name="Reel"
-        from={1080}
+        from={840}
         durationInFrames={60}
         premountFor={fps}
       >
@@ -112,23 +96,15 @@ export function ContentTrailer({ language }: { language: FilmLanguage }) {
       </Sequence>
       <Sequence
         name="Historia"
-        from={1140}
+        from={900}
         durationInFrames={90}
         premountFor={fps}
       >
         <StyleScene id="historia" language={language} />
       </Sequence>
       <Sequence
-        name="Cuadrado"
-        from={1230}
-        durationInFrames={60}
-        premountFor={fps}
-      >
-        <StyleScene id="cuadrado" language={language} />
-      </Sequence>
-      <Sequence
         name="Carrusel"
-        from={1290}
+        from={990}
         durationInFrames={120}
         premountFor={fps}
       >
@@ -136,7 +112,7 @@ export function ContentTrailer({ language }: { language: FilmLanguage }) {
       </Sequence>
       <Sequence
         name="Muro"
-        from={1410}
+        from={1110}
         durationInFrames={120}
         premountFor={fps}
       >
@@ -144,7 +120,7 @@ export function ContentTrailer({ language }: { language: FilmLanguage }) {
       </Sequence>
       <Sequence
         name="Código"
-        from={1530}
+        from={1230}
         durationInFrames={90}
         premountFor={fps}
       >
@@ -152,7 +128,7 @@ export function ContentTrailer({ language }: { language: FilmLanguage }) {
       </Sequence>
       <Sequence
         name="Cierre"
-        from={1620}
+        from={1320}
         durationInFrames={180}
         premountFor={fps}
       >

@@ -11,13 +11,13 @@ import { FILM_FORMATS, FILM_FPS, type FilmLanguage } from "@/data/films/filmType
  * Laboratorio de escenas (solo `next dev`): cada escena de la biblioteca de
  * films, aislada, con su marca y formato. En la consola, window.__films.lab
  * permite recorrerla cuadro por cuadro (seekTo).
- *   /films-lab?scene=FactWall&brand=fenix-medical-center&format=portrait&lang=en&guides=1
+ *   /films-lab?scene=FactWall&brand=new-brothers-barberia&format=portrait&lang=en&guides=1
  */
 function Lab() {
   const params = useSearchParams();
   const scene = params.get("scene") ?? Object.keys(LAB_DEMOS)[0] ?? "";
   const demo = LAB_DEMOS[scene];
-  const brand = params.get("brand") ?? demo?.brand ?? "fenix-medical-center";
+  const brand = params.get("brand") ?? demo?.brand ?? "new-brothers-barberia";
   const format = params.get("format") === "portrait" ? "portrait" : "landscape";
   const language: FilmLanguage = params.get("lang") === "en" ? "en" : "es";
   const guides = params.get("guides") === "1";

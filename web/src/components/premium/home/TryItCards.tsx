@@ -7,7 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { flagshipRuntime } from "@/data/films/flagships/slugs";
 import type { ProjectCase } from "@/types/site";
 
-const ORDER = ["fenix-medical-center", "lb-elite-wash-detail", "new-brothers-barberia"];
+const ORDER = ["dental-norte", "tienda-3d-plus", "new-brothers-barberia"];
 
 export function TryItCards({ projects }: { projects: ProjectCase[] }) {
   const { language } = useLanguage();

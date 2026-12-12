@@ -7,7 +7,7 @@ import {
 
 describe("case topology data model", () => {
   it("publishes tailored topologies for primary featured cases", () => {
-    const featuredSlugs = ["lb-elite-wash-detail", "new-brothers-barberia", "ad-media-solution"];
+    const featuredSlugs = ["new-brothers-barberia"];
 
     for (const slug of featuredSlugs) {
       const topo = CASE_TOPOLOGIES[slug];

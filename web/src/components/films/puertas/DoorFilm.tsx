@@ -85,10 +85,10 @@ const bubbleText: CSSProperties = { fontFamily: FONT.body, fontSize: 33, lineHei
 // ── 01 · Webs y landings ──────────────────────────────────────────────────
 
 const WINDOW = { width: 480, bar: 34, view: 300 } as const;
-/** El botón «Arma tu Cotización» dentro de la captura (1600×1000), llevado a la ventana. */
-const CTA = { x: (118 / 1280) * WINDOW.width, y: (687 / 800) * WINDOW.view };
+/** El botón «Solicitar visita» dentro de la captura (1600×1000), llevado a la ventana. */
+const CTA = { x: (163 / 1280) * WINDOW.width, y: (534 / 800) * WINDOW.view };
 
-/** El lavado sigue de fondo; adelante, la web del caso: un clic y aparece el cotizador. */
+/** La clínica sigue de fondo; adelante, su web: un clic y aparece el pedido de visita. */
 function WebsOverlay() {
   const frame = useCurrentFrame();
   const { overlayFrom: from, overlayOut: out, tone } = DOORS.webs;
@@ -109,7 +109,7 @@ function WebsOverlay() {
             ))}
             <span style={{ marginLeft: 10, padding: "3px 12px", borderRadius: 20, background: ivory(0.07), color: ivory(0.62), fontFamily: FONT.mono, fontSize: 13 }}>{WEBS_ADDRESS}</span>
           </div>
-          {/* La página: la portada y, al clic, sube el cotizador. */}
+          {/* La página: la portada y, al clic, sube el pedido de visita. */}
           <div style={{ position: "relative", height: WINDOW.view, overflow: "hidden" }}>
             <Img src={staticFile(`webs-ui/${WEBS_UI[0]}`)} style={{ position: "absolute", left: 0, top: -turned * WINDOW.view, width: WINDOW.width, height: WINDOW.view }} />
             <Img src={staticFile(`webs-ui/${WEBS_UI[1]}`)} style={{ position: "absolute", left: 0, top: (1 - turned) * WINDOW.view, width: WINDOW.width, height: WINDOW.view }} />

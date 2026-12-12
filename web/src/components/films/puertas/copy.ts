@@ -50,5 +50,5 @@ export const CONTENT_FORMATS = [
   { ratio: "1:1", piece: "POST" },
 ] as const;
 
-/** La dirección que se ve en la ventana de la puerta de webs: el sitio real del caso. */
-export const WEBS_ADDRESS = "l-b-five.vercel.app";
+/** La dirección que se ve en la ventana de la puerta de webs: la demo en vivo de Dental Norte. */
+export const WEBS_ADDRESS = "dental.mmorera.agency";

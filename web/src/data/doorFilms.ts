@@ -21,19 +21,19 @@ export const DOOR_FILM_SERVICES = Object.keys(DOOR_OF_SERVICE);
  * La de agentes no lleva: muestra la demo guiada del propio sitio.
  */
 const DOOR_CASE: Partial<Record<DoorId, string>> = {
-  webs: "lb-elite-wash-detail",
+  webs: "dental-norte",
   sistemas: "te-cargo",
   contenido: "vespera",
-  campanas: "truckers-choice",
+  campanas: "tienda-3d-plus",
 };
 
 /** Qué se ve en cada film, dicho tal cual: es el rótulo de la puerta y el pie del film en su página. */
 const DOOR_SOURCE: Record<DoorId, LocalizedText> = {
-  webs: { es: "Caso real · L&B Elite Wash & Detail", en: "Real case · L&B Elite Wash & Detail" },
+  webs: { es: "Producto propio · Dental Norte, demo", en: "Own product · Dental Norte, demo" },
   agentes: { es: "Demo guiada · datos de muestra", en: "Guided demo · sample data" },
   sistemas: { es: "Producto propio · te_Cargo", en: "Own product · te_Cargo" },
   contenido: { es: "Escenas generadas con IA · Vespera", en: "AI-generated scenes · Vespera" },
-  campanas: { es: "Escenas de Truckers Choice · cuenta de ejemplo", en: "Truckers Choice footage · sample account" },
+  campanas: { es: "Escenas de la tienda 3D Plus · cuenta de ejemplo", en: "3D Plus store footage · sample account" },
 };
 
 export interface DoorFilm extends CaseReelSources {

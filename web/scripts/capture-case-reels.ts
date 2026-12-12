@@ -8,8 +8,8 @@
  * Uso:
  *   npx tsx scripts/capture-case-reels.ts            # casos destacados
  *   npx tsx scripts/capture-case-reels.ts --all      # todos los casos con liveUrl
- *   npx tsx scripts/capture-case-reels.ts lb-elite-wash-detail   # uno puntual
- *   npx tsx scripts/capture-case-reels.ts --reel-only mr-studio-tattoo   # solo el reel, sin tocar las capturas
+ *   npx tsx scripts/capture-case-reels.ts new-brothers-barberia   # uno puntual
+ *   npx tsx scripts/capture-case-reels.ts --reel-only punta-360   # solo el reel, sin tocar las capturas
  *
  * Requiere ffmpeg en el PATH y el Chromium de Playwright instalado.
  */

@@ -5,14 +5,14 @@
  *
  * Un color por puerta (Mario, 16/11: «armonizar es transmitir»). Cada film
  * sale de un proyecto que destaca por su color, y ninguno se repite:
- *   01 webs      · azul    · L&B Elite Wash & Detail (caso real)
+ *   01 webs      · azul    · Dental Norte (producto propio, demo)
  *   02 agentes   · dorado  · la barbería de Oficio (demo guiada)
  *   03 sistemas  · verde   · te_Cargo (producto propio)
  *   04 contenido · coral   · Vespera (escenas generadas con IA)
  *
  * Hay un quinto film con el mismo criterio, el de «Campañas con IA». No es una
  * puerta del home: abre la portada de /campanas.
- *      campanas  · violeta · Truckers Choice (cine) y una cuenta de ejemplo
+ *      campanas  · violeta · la tienda 3D Plus (cine) y una cuenta de ejemplo
  *
  * Cada film son dos planos. El plano 0 trae XFADE cuadros de entrada que se
  * funden sobre el final del plano 1: así el video se repite sin salto.
@@ -66,17 +66,18 @@ export interface DoorSpec {
 }
 
 export const DOORS: Record<DoorId, DoorSpec> = {
-  // L&B: el lavado con chorros, de corrido. Después, su web en una ventana.
+  // Dental Norte: los alineadores junto a la ventana y la bandeja lista. Después, su web en una ventana.
   webs: {
     shots: [
-      { frames: 68, focal: [0.5, 0.52], target: [0.5, 0.42], zoom: 1.12 },
-      { frames: 140, focal: [0.5, 0.52], target: [0.5, 0.42], zoom: 1.12 },
+      { frames: 68, focal: [0.42, 0.52], target: [0.5, 0.42], zoom: 1.08 },
+      { frames: 140, focal: [0.52, 0.5], target: [0.5, 0.42], zoom: 1.06 },
     ],
     overlayFrom: 98,
     overlayOut: 182,
     bilingual: false,
     poster: 40,
     tone: "#3F8CFF",
+    tint: { color: "#1F5FD6", strength: 0.3 },
   },
   // Barbería de Oficio: la navaja con vapor y el barbero ocupado. Mientras corta, el agente responde.
   agentes: {
@@ -117,11 +118,11 @@ export const DOORS: Record<DoorId, DoorSpec> = {
     tone: "#FF8F7A",
     tint: { color: "#FF5E62", strength: 0.34 },
   },
-  // Truckers Choice: el camión al amanecer y la autopista de noche vista desde arriba. Una pregunta a la cuenta y una persona que decide.
+  // 3D Plus: la resina con luz violeta y una figura recién pintada. Una pregunta a la cuenta y una persona que decide.
   campanas: {
     shots: [
-      { frames: 68, focal: [0.64, 0.6], target: [0.5, 0.46], zoom: 1.08 },
-      { frames: 133, focal: [0.5, 0.5], target: [0.5, 0.42], zoom: 1.06 },
+      { frames: 68, focal: [0.5, 0.48], target: [0.5, 0.44], zoom: 1.08 },
+      { frames: 133, focal: [0.48, 0.46], target: [0.5, 0.42], zoom: 1.06 },
     ],
     overlayFrom: 68,
     overlayOut: 175,
@@ -138,5 +139,5 @@ export const doorFrames = (id: DoorId) => DOORS[id].shots[0].frames - 2 * XFADE 
 /** Cuadro en el que empieza el plano 1 (y su fundido sobre el plano 0). */
 export const secondShotStart = (id: DoorId) => DOORS[id].shots[0].frames - 2 * XFADE;
 
-/** La web de L&B dentro de la ventana: capturas a 1600×1000 en film-sources/puertas/. */
-export const WEBS_UI = ["webs-ui-hero.jpg", "webs-ui-cotizador.jpg"] as const;
+/** La web de Dental Norte dentro de la ventana: capturas a 1600×1000 en film-sources/puertas/. */
+export const WEBS_UI = ["webs-ui-portada.jpg", "webs-ui-visita.jpg"] as const;

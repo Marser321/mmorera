@@ -28,9 +28,9 @@ describe("premium site experience", () => {
 
   test("opens with the four studio products and preserves the archive", () => {
     assert.deepEqual(FEATURED_CASES.map(project => project.slug), ["sobremesa", "oficio", "te-cargo", "gimnasio-premium"]);
-    assert.equal(ARCHIVE_CASES.length, 16);
-    assert.equal(PROJECT_CASES.length, 20);
-    for (const slug of ["fenix-medical-center", "rangel-oviedo-group", "lb-elite-wash-detail"]) {
+    assert.equal(ARCHIVE_CASES.length, 13);
+    assert.equal(PROJECT_CASES.length, 17);
+    for (const slug of ["clinica-aurea", "dental-norte", "tienda-3d-plus", "new-brothers-barberia"]) {
       assert.ok(ARCHIVE_CASES.some(project => project.slug === slug), slug);
     }
   });

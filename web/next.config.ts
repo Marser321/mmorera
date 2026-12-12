@@ -66,6 +66,11 @@ const createConfig = (phase: string): NextConfig => ({
       { source: "/oficio", destination: "/casos-de-exito/oficio", permanent: false },
       { source: "/clinica", destination: "/demos/consulta", permanent: false },
       { source: "/en/cv", destination: "/en/sobre-mi#cv", permanent: false },
+      // Los casos hechos para AD Media Solution salieron del sitio (12/12, central #122): sus enlaces van al índice.
+      ...["ad-media-solution", "fenix-medical-center", "lb-elite-wash-detail", "mr-studio-tattoo", "rangel-oviedo-group", "truckers-choice"].flatMap((slug) => [
+        { source: `/casos-de-exito/${slug}`, destination: "/casos-de-exito", permanent: false },
+        { source: `/en/casos-de-exito/${slug}`, destination: "/en/casos-de-exito", permanent: false },
+      ]),
       {
         source: "/casos-de-exito/booking-barberia",
         destination: "/casos-de-exito/new-brothers-barberia",

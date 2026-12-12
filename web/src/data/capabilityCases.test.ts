@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { CAPABILITY_CASES, capabilitiesOf, relatedCases } from "./capabilityCases";
 import { FLAGSHIP_FILMS } from "./films/flagships";
 import { FORBIDDEN_CLAIMS } from "./films/flagships/flagshipAssertions";
@@ -12,9 +14,15 @@ test("cada familia de capacidades apunta a casos y capítulos que existen", () =
     assert.ok(entries?.length >= 2, `${id}: necesita al menos dos momentos que la demuestren`);
     for (const entry of entries) {
       assert.ok(PROJECT_CASES.some((project) => project.slug === entry.slug), `${id}: ${entry.slug} no es un caso`);
-      const film = FLAGSHIP_FILMS[entry.slug];
-      assert.ok(film, `${id}: ${entry.slug} no tiene film insignia`);
-      assert.ok(film.chapters.some((chapter) => chapter.id === entry.chapter), `${id}: ${entry.slug} no tiene el capítulo ${entry.chapter}`);
+      if (entry.chapter) {
+        const film = FLAGSHIP_FILMS[entry.slug];
+        assert.ok(film, `${id}: ${entry.slug} no tiene film insignia`);
+        assert.ok(film.chapters.some((chapter) => chapter.id === entry.chapter), `${id}: ${entry.slug} no tiene el capítulo ${entry.chapter}`);
+        assert.ok(entry.still, `${id}: ${entry.slug} con capítulo necesita su cuadro`);
+      } else {
+        assert.ok(entry.image, `${id}: ${entry.slug} sin film necesita una imagen`);
+        assert.ok(existsSync(path.join(process.cwd(), "public", entry.image.src)), `${id}: falta ${entry.image.src}`);
+      }
       for (const text of [entry.line.es, entry.line.en]) {
         assert.ok(text.length > 10, `${id}: falta la frase de ${entry.slug}`);
         for (const pattern of FORBIDDEN_CLAIMS) assert.ok(!pattern.test(text), `${id}: "${text}" coincide con ${pattern}`);
@@ -23,11 +31,8 @@ test("cada familia de capacidades apunta a casos y capítulos que existen", () =
   }
 });
 
-// AD Media no se usa como prueba de venta (C10, pedido de Mario el 16/11): su film queda, sin capacidades.
-const NOT_A_SALES_PROOF = new Set(["ad-media-solution"]);
-
 test("cada caso con film demuestra al menos una capacidad", () => {
-  for (const slug of Object.keys(FLAGSHIP_FILMS).filter((item) => !NOT_A_SALES_PROOF.has(item))) assert.ok(capabilitiesOf(slug).length > 0, `${slug} no aparece en ninguna familia`);
+  for (const slug of Object.keys(FLAGSHIP_FILMS)) assert.ok(capabilitiesOf(slug).length > 0, `${slug} no aparece en ninguna familia`);
 });
 
 test("los casos parecidos son otros casos, sin repetir, primero los que más comparten", () => {

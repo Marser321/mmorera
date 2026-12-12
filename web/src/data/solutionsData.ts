@@ -41,7 +41,7 @@ export const SERVICE_SOLUTIONS: ServiceSolution[] = [
       "Businesses that get enquiries but lose sales because their site doesn't explain what they do."
     ),
     accent: "#55D8FF",
-    proofSlug: "lb-elite-wash-detail",
+    proofSlug: "dental-norte",
   },
   {
     id: "booking-payments",
@@ -87,7 +87,7 @@ export const SERVICE_SOLUTIONS: ServiceSolution[] = [
       "Businesses receiving enquiries across several channels that need to keep them in order."
     ),
     accent: "#B68CFF",
-    proofSlug: "rangel-oviedo-group",
+    proofSlug: "new-brothers-barberia",
   },
   {
     id: "ai-software",
@@ -110,7 +110,7 @@ export const SERVICE_SOLUTIONS: ServiceSolution[] = [
       "Brands and marketing teams that need consistency without losing quality."
     ),
     accent: "#E59500",
-    proofSlug: "fenix-medical-center",
+    proofSlug: "vespera",
   },
 ];
 
@@ -197,7 +197,7 @@ export const DECISION_TOPICS: DecisionTopic[] = [
         ],
         whenToChoose: t("Para servicios de alto ticket donde el cliente compra estética, exclusividad y confianza visual.", "For high-ticket services where clients buy aesthetics, exclusivity, and visual confidence."),
         recommendedFor: t("Real Estate de lujo, estudios de tatuajes, moda, gastronomía premium y marcas de autor.", "Luxury Real Estate, tattoo studios, fashion, premium dining, and boutique brands."),
-        badge: t("Ejemplo: Mr. Studio Tattoo & Rangel Oviedo", "Example: Mr. Studio Tattoo & Rangel Oviedo"),
+        badge: t("Ejemplo: Clínica Áurea y Vespera", "Example: Clínica Áurea and Vespera"),
       },
       {
         title: t("Enfoque Transaccional Ultrarrápido", "Ultra-Fast Transactional Approach"),
@@ -209,7 +209,7 @@ export const DECISION_TOPICS: DecisionTopic[] = [
         ],
         whenToChoose: t("Cuando el usuario tiene una necesidad urgente o busca resolver desde el teléfono en la calle.", "When the user has an urgent need or browses from their phone on the go."),
         recommendedFor: t("Logística, servicios para transportistas, talleres, servicios de urgencia y B2B operativo.", "Logistics, trucking services, repair shops, emergency services, and operational B2B."),
-        badge: t("Ejemplo: Truckers Choice & New Brothers", "Example: Truckers Choice & New Brothers"),
+        badge: t("Ejemplo: New Brothers y Oficio", "Example: New Brothers and Oficio"),
       },
     ],
     expertInsight: t(

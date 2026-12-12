@@ -20,10 +20,7 @@ const urls = [
     // { name: 'profesional-cv', url: 'https://profecionalcv.vercel.app/' },
     // { name: 'fede-motos', url: 'https://fede-motos.vercel.app/' },
     // { name: 'gym-crm', url: 'https://gymcrm-mvp.vercel.app/' },
-    { name: 'lb-elite-cover', url: 'https://l-b-five.vercel.app/' },
-    { name: 'nb-barber-cover', url: 'https://nb-barber.vercel.app/' },
-    { name: 'rangel-oviedo-cover', url: 'https://rangeloviedo-tor8.vercel.app/' },
-    { name: 'mrstudio-tattoo-cover', url: 'https://www.mrstudiotattoo.com/' }
+    { name: 'nb-barber-cover', url: 'https://nb-barber.vercel.app/' }
 ];
 
 const outputDir = path.join(__dirname, 'public', 'portfolio');

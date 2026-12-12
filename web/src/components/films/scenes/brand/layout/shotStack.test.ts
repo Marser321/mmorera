@@ -8,7 +8,7 @@ import { shotStackLayout, type ShotFrameKind } from "./shotStack";
 const FORMATS: FilmFormatName[] = ["landscape", "portrait"];
 const LANGUAGES = ["es", "en"] as const;
 const FRAMES: ShotFrameKind[] = ["card", "phone"];
-const SHOTS = [MEDIA_ASSETS.bookingDay, MEDIA_ASSETS.bookingTime, MEDIA_ASSETS.bookingDetails];
+const SHOTS = [MEDIA_ASSETS.shot1, MEDIA_ASSETS.shot2, MEDIA_ASSETS.shot3];
 const shift = (box: Box, dx: number): Box => ({ ...box, x: box.x + dx });
 
 test("ShotStack: pasos y capturas sin solapes, a escala ≤ 1:1", async (t) => {

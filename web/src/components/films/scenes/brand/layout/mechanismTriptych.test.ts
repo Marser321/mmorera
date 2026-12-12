@@ -7,7 +7,7 @@ import { fitsText, GLYPH_EM, LINE_HEIGHT } from "./mediaShared";
 
 const FORMATS: FilmFormatName[] = ["landscape", "portrait"];
 const LANGUAGES = ["es", "en"] as const;
-const STILLS = [MEDIA_ASSETS.plasma, MEDIA_ASSETS.diffusion, MEDIA_ASSETS.angiogenesis];
+const STILLS = [MEDIA_ASSETS.still1, MEDIA_ASSETS.still2, MEDIA_ASSETS.still3];
 
 function assertApart(boxes: Array<{ id: string; box: Box }>) {
   for (let i = 0; i < boxes.length; i++)
