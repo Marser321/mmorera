@@ -28,8 +28,8 @@ describe("premium site experience", () => {
 
   test("opens with the four studio products and preserves the archive", () => {
     assert.deepEqual(FEATURED_CASES.map(project => project.slug), ["trazo-sur", "sobremesa", "oficio", "te-cargo", "gimnasio-premium"]);
-    assert.equal(ARCHIVE_CASES.length, 12);
-    assert.equal(PROJECT_CASES.length, 17);
+    assert.equal(ARCHIVE_CASES.length, 11);
+    assert.equal(PROJECT_CASES.length, 16);
     for (const slug of ["clinica-aurea", "dental-norte", "tienda-3d-plus", "new-brothers-barberia"]) {
       assert.ok(ARCHIVE_CASES.some(project => project.slug === slug), slug);
     }
