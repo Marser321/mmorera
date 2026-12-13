@@ -10,6 +10,62 @@ type StudioProduct = ProjectCase & { showcase: ProjectShowcase };
 // the sample businesses and the bookings shown in them are illustrative.
 export const studioProducts: StudioProduct[] = [
   {
+    slug: "trazo-sur",
+    title: t("Trazo Sur", "Trazo Sur"),
+    summary: t("Un probador de tatuajes en 3D que corre en el navegador. Elegís una pieza, la apoyás en cualquiera de las 25 zonas del cuerpo y ves cómo se haría sobre la piel: calco, línea, sombra y curado.", "A 3D tattoo try-on that runs in the browser. Pick a piece, place it on any of 25 body zones and watch how it would be done on the skin: stencil, linework, shading and healing."),
+    tracks: ["create", "build"],
+    role: t("Dirección de arte, cinemáticas y el probador 3D en WebGL.", "Art direction, films and the WebGL 3D try-on."),
+    kind: t("Demo técnica del estudio", "Studio tech demo"),
+    year: "2026",
+    challenge: t("Que alguien vea su tatuaje sobre un cuerpo antes de la primera sesión, desde el teléfono y sin instalar nada.", "Let someone see their tattoo on a body before the first session, from a phone and without installing anything."),
+    constraints: [
+      t("El dibujo tiene que seguir la curva de cada zona y verse en su tamaño, que es orientativo: el artista ajusta la plantilla sobre la piel.", "The design has to follow each zone’s curve at a believable size. The size is a guide: the artist adjusts the stencil on the skin."),
+      t("Las imágenes que sube cada persona se procesan en su dispositivo y no salen de ahí.", "Uploaded images are processed on the device and never leave it."),
+    ],
+    decisions: [
+      t("Un cuerpo en 3D con proporciones ajustables (masculino o femenino, tono de piel, altura y hombros) y la pieza apoyada sobre la piel.", "A 3D body with adjustable proportions (male or female, skin tone, height and shoulders) and the piece wrapped onto the skin."),
+      t("«Ver el proceso» reproduce sobre el cuerpo el orden real de trabajo, y «Comparar» guarda dos opciones lado a lado.", "“See the process” replays the real order of work on the body, and “Compare” keeps two options side by side."),
+    ],
+    result: t("Trece piezas de flash, 25 zonas del cuerpo, cuatro tintas y diseños propios en PNG, JPG o WebP.", "Thirteen flash pieces, 25 body zones, four ink colours and custom designs in PNG, JPG or WebP."),
+    evidence: [t("Probador público con la colección completa y subida de diseños propios.", "Public try-on with the full collection and custom design uploads.")],
+    stack: ["Three.js", "WebGL", "Web Workers", "React"],
+    media: [image("/portfolio/trazo-sur/portada.webp", "La aguja repasa un águila sobre el calco violeta", "The needle traces an eagle over the violet stencil")],
+    liveUrl: "https://trazosur.smorera.tech/", embeddable: true, accent: "#E8452F", status: "featured",
+    showcase: {
+      sector: t("Estudios de tatuaje", "Tattoo studios"),
+      demo: url("https://trazosur.smorera.tech/#probador"),
+      landing: { href: "https://trazosur.smorera.tech/", label: t("Ver la web de Trazo Sur", "Visit the Trazo Sur website") },
+      preview: { mp4: "/portfolio/trazo-sur/preview.mp4", poster: "/portfolio/trazo-sur/preview.webp" },
+      shareImage: "/portfolio/trazo-sur/share.jpg",
+      film: { mp4: "/portfolio/trazo-sur/film.mp4", poster: "/portfolio/trazo-sur/idea.webp", caption: t("Del boceto a la piel. La idea, el calco y la aguja: los tres actos que abren la web de Trazo Sur.", "From sketch to skin. The idea, the stencil and the needle: the three acts that open the Trazo Sur website.") },
+      scenes: [
+        { title: t("Elegir la pieza", "Choose a piece"), description: t("Cada lámina de la colección se revela como se tatúa: primero el calco, después la tinta.", "Each sheet in the collection reveals itself the way it’s tattooed: stencil first, then ink."), image: "/portfolio/trazo-sur/escena-coleccion.webp", alt: t("Colección de flash de Trazo Sur con una pieza en calco y tinta", "Trazo Sur flash collection with a piece in stencil and ink") },
+        { title: t("Apoyarla en el cuerpo", "Place it on the body"), description: t("La pieza sigue la curva de la zona. Se puede girar el cuerpo, cambiar el tamaño, la tinta o el modelo.", "The piece follows the curve of the zone. Rotate the body, change the size, the ink or the model."), image: "/portfolio/trazo-sur/escena-cuerpo.webp", alt: t("Probador 3D con una serpiente en el antebrazo", "3D try-on with a snake on the forearm") },
+        { title: t("Ver cómo se haría", "See how it would be done"), description: t("El proceso se reproduce sobre la piel en el orden real: calco, línea, sombra y curado.", "The process plays on the skin in the real order: stencil, linework, shading and healing."), image: "/portfolio/trazo-sur/escena-proceso.webp", alt: t("Un cuervo a medio tatuar en la espalda, con el calco violeta todavía visible", "A raven half-tattooed on the back, with the violet stencil still visible") },
+      ],
+      lab: {
+        src: "https://trazosur.smorera.tech/?desde=mmorera#probador",
+        poster: "/portfolio/trazo-sur/probador.webp",
+        clip: "/portfolio/trazo-sur/probador.mp4",
+        posterMobile: "/portfolio/trazo-sur/probador-movil.webp",
+        clipMobile: "/portfolio/trazo-sur/probador-movil.mp4",
+        title: t("Probalo sobre un cuerpo.", "Try it on a body."),
+        description: t("Es la misma demo que está en la web de Trazo Sur, funcionando acá. Corre entera en tu navegador: el modelo, la piel y el proceso.", "It’s the same demo that runs on the Trazo Sur website, working right here. It runs entirely in your browser: the model, the skin and the process."),
+        hints: [
+          t("Arrastrá en horizontal para girar el cuerpo.", "Drag sideways to rotate the body."),
+          t("Elegí una zona o tocá la piel para mover la pieza.", "Pick a zone or tap the skin to move the piece."),
+          t("Tocá «Ver el proceso» y mirá cómo se tatúa.", "Tap “See the process” and watch it being tattooed."),
+        ],
+        facts: [
+          { value: "25", label: t("zonas del cuerpo", "body zones") },
+          { value: "13", label: t("piezas de flash", "flash pieces") },
+          { value: "4", label: t("tintas", "ink colours") },
+          { value: "0", label: t("subidas a un servidor", "server uploads") },
+        ],
+      },
+    },
+  },
+  {
     slug: "sobremesa",
     title: t("Sobremesa", "Sobremesa"),
     summary: t("El comensal reserva, elige qué pedir y el equipo recibe la comanda en cocina. Cada restaurante conserva su propia carta y su manera de atender.", "Guests book a table and choose their food. The order reaches the kitchen, with each restaurant keeping its own menu and style of service."),

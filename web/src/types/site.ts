@@ -55,6 +55,18 @@ export interface ProjectShowcase {
   demo: LocalizedText;
   landing?: { href: string; label: LocalizedText };
   scenes: { title: LocalizedText; description: LocalizedText; image: string; alt: LocalizedText }[];
+  /** Demo técnica incrustada en la ficha: se carga al tocar (no pesa hasta que alguien la pide). */
+  lab?: {
+    src: string;
+    poster: string;
+    clip?: string;
+    posterMobile?: string;
+    clipMobile?: string;
+    title: LocalizedText;
+    description: LocalizedText;
+    hints: LocalizedText[];
+    facts: { value: string; label: LocalizedText }[];
+  };
 }
 
 export interface ProjectCase {

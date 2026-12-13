@@ -15,6 +15,7 @@ import { useSaveData } from "./home/useSaveData";
 import styles from "./home/PortfolioHome.module.css";
 
 export const projectSummaries: Record<string, LocalizedText> = {
+  "trazo-sur": { es: "Tu tatuaje sobre un cuerpo en 3D, antes de la primera sesión.", en: "Your tattoo on a 3D body, before the first session." },
   sobremesa: { es: "De la reserva a la comanda en cocina.", en: "From the table booking to the kitchen ticket." },
   oficio: { es: "Del primer turno al cobro.", en: "From the first booking to payment." },
   "gimnasio-premium": { es: "La rutina del entrenador en el teléfono del socio.", en: "The trainer’s workout on the member’s phone." },

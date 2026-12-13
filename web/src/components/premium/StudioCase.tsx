@@ -139,6 +139,9 @@ function BrandScene({ project, edition, language }: { project: ProjectCase; edit
 }
 
 function ProductCollection({ edition, language }: { edition: ProductEdition; language: Language }) {
+  const reduce = useReducedMotionSafe();
+  const saveData = useSaveData();
+  const loop = Boolean(edition.collection.loop) && !reduce && !saveData;
   return <section className={styles.collection} aria-labelledby="collection-title">
     <header className={styles.sectionHeading}><h2 id="collection-title">{edition.collection.title[language]}</h2><p>{edition.collection.description[language]}</p></header>
     <ul className={styles.collectionItems} data-cinema={edition.collection.items.some((item) => item.clip) || undefined}>
@@ -152,9 +155,12 @@ function ProductCollection({ edition, language }: { edition: ProductEdition; lan
                   className={styles.collectionFilm}
                   src={item.clip}
                   poster={item.image}
-                  controls
+                  controls={!loop}
+                  muted={loop}
+                  autoPlay={loop}
+                  loop={loop}
                   playsInline
-                  preload="none"
+                  preload={loop ? "metadata" : "none"}
                   aria-label={language === "es" ? `Cinemática de ${item.label.es}` : `${item.label.en} film`}
                 />
                 <a href={item.href} target="_blank" rel="noopener noreferrer">{label}</a>
@@ -211,6 +217,42 @@ function ChargePlanning({ language }: { language: Language }) {
   </aside>;
 }
 
+/** La demo técnica, incrustada: póster con su clip hasta que alguien la abre; recién ahí se carga el iframe. */
+function LiveLab({ lab, title, language }: { lab: NonNullable<ProjectShowcase["lab"]>; title: string; language: Language }) {
+  const es = language === "es";
+  const [open, setOpen] = useState(false);
+  const reduce = useReducedMotionSafe();
+  const saveData = useSaveData();
+  const narrow = useResolvedMediaQuery("(max-width: 900px) and (orientation: portrait)");
+  const poster = narrow && lab.posterMobile ? lab.posterMobile : lab.poster;
+  const clip = narrow && lab.clipMobile ? lab.clipMobile : lab.clip;
+  const playClip = Boolean(clip) && !reduce && !saveData;
+  return <section id="probador" className={styles.lab} aria-labelledby="lab-title">
+    <div className={styles.labInner}>
+      <header className={styles.labCopy}>
+        <p className={styles.labKicker}><span aria-hidden className={styles.labDot} />{es ? "Demo técnica · en vivo" : "Tech demo · live"}</p>
+        <h2 id="lab-title">{lab.title[language]}</h2>
+        <p>{lab.description[language]}</p>
+        <ul className={styles.labHints}>{lab.hints.map((hint) => <li key={hint.es}>{hint[language]}</li>)}</ul>
+        <dl className={styles.labFacts}>{lab.facts.map((fact) => <div key={fact.label.es}><dt>{fact.value}</dt><dd>{fact.label[language]}</dd></div>)}</dl>
+      </header>
+      <div className={styles.labStage} data-open={open || undefined}>
+        {open ? <>
+          <iframe src={lab.src} title={es ? `Probador 3D de ${title}` : `${title} 3D try-on`} allow="fullscreen; clipboard-write" loading="eager" />
+          <div className={styles.labBar}>
+            <a href={lab.src} target="_blank" rel="noopener noreferrer">{es ? "Abrir en pantalla completa" : "Open full screen"} <ArrowUpRight size={15} aria-hidden /></a>
+            <button type="button" onClick={() => setOpen(false)} aria-label={es ? "Cerrar el probador" : "Close the try-on"}><X size={18} aria-hidden /></button>
+          </div>
+        </> : <button type="button" className={styles.labCover} onClick={() => setOpen(true)} aria-label={es ? `Abrir el probador 3D de ${title} aquí` : `Open the ${title} 3D try-on here`}>
+          <Image src={poster} alt="" fill sizes="(min-width: 1000px) 62vw, 100vw" />
+          {playClip && <video key={clip} src={clip} poster={poster} muted playsInline autoPlay loop preload="metadata" aria-hidden="true" />}
+          <span className={styles.labPlay}><Play size={20} aria-hidden />{es ? "Abrir el probador 3D" : "Open the 3D try-on"}</span>
+        </button>}
+      </div>
+    </div>
+  </section>;
+}
+
 function FilmRoom({ project, showcase, language }: { project: ProjectCase; showcase: ProjectShowcase; language: Language }) {
   const es = language === "es";
   const narrow = useResolvedMediaQuery("(max-width: 640px) and (orientation: portrait)");
@@ -259,7 +301,9 @@ export function StudioCase({ project, showcase, underTheHood }: { project: Proje
                 <h1>{title}</h1>
                 <p className={styles.tagline}>{edition.line[language]}</p>
                 <div className={styles.actions}>
-                  <DemoLink project={project} showcase={showcase} language={language} />
+                  {showcase.lab
+                    ? <a href="#probador" className={styles.primary}>{es ? "Probar el 3D aquí" : "Try the 3D here"}<ArrowRight size={17} aria-hidden /></a>
+                    : <DemoLink project={project} showcase={showcase} language={language} />}
                   <a href="#film" className={styles.textLink}><Play size={15} aria-hidden />{es ? "Ver la película" : "Watch the film"}</a>
                 </div>
                 {project.slug === "oficio" && <p className={styles.demoNote}>{es ? "Elegí un rubro y un rol para recorrer la demo con datos de ejemplo." : "Choose a trade and a role to explore the Spanish-language demo with sample data."}</p>}
@@ -275,16 +319,19 @@ export function StudioCase({ project, showcase, underTheHood }: { project: Proje
             {showcase.landing && <a href={showcase.landing.href} className={styles.textLink} target="_blank" rel="noopener noreferrer">{showcase.landing.label[language]} <ArrowUpRight size={16} aria-hidden /></a>}
           </section>
           <nav className={styles.caseChapters} aria-label={es ? "Secciones del proyecto" : "Project sections"}>
+            {showcase.lab && <a href="#probador">{es ? "Probador 3D" : "3D try-on"}</a>}
             <a href="#film">{es ? "Película" : "Film"}</a><a href="#escenas">{es ? "Cómo se usa" : "How it works"}</a>
             {project.slug === "oficio" && <a href="#clinicas-en-escena">{es ? "Clínicas" : "Clinics"}</a>}
             {gallery && <a href="#pantallas">{es ? "Pantallas" : "Screens"}</a>}
             {project.slug==="oficio" && <a href="#contenido-estudio">{es ? "Contenido para redes" : "Social content"}</a>}
             <a href="#consulta">{es ? "Contacto" : "Contact"}</a>
           </nav>
-          <FilmRoom project={project} showcase={showcase} language={language}/>
+          {!showcase.lab && <FilmRoom project={project} showcase={showcase} language={language}/>}
           <ProductCollection edition={edition} language={language}/>
+          {showcase.lab && <LiveLab lab={showcase.lab} title={title} language={language}/>}
           {project.slug === "oficio" && <ClinicasEnEscena language={language} />}
           <SceneExplorer edition={edition} showcase={showcase} language={language}/>
+          {showcase.lab && <FilmRoom project={project} showcase={showcase} language={language}/>}
           {project.slug === "te-cargo" && <ChargePlanning language={language}/>}
           {gallery && <div id="pantallas" className={styles.screenArchive}><CaseGallery gallery={gallery} name={title} language={language}/></div>}
           {project.slug === "oficio" && <>

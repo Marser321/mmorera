@@ -89,7 +89,7 @@ export function CvDocument({ language, embedded = false }: { language: "es" | "e
       <section aria-labelledby="cv-cases" className="border-t border-foreground/15 py-10">
         <h2 id="cv-cases" className={heading}>{c.cases}</h2>
         <ul className="mt-5 divide-y divide-foreground/15">
-          {FEATURED_CASES.slice(0, 3).map(project => <li key={project.slug}>
+          {FEATURED_CASES.filter(project => project.slug !== "trazo-sur").slice(0, 3).map(project => <li key={project.slug}>
             <Link href={localePath(language, `/casos-de-exito/${project.slug}`)} className="inline-flex min-h-12 items-center gap-3 py-2 text-base font-medium text-foreground/85 hover:text-signal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{project.title[language]}<ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" /></Link>
           </li>)}
         </ul>
