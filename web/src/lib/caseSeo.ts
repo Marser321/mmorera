@@ -15,19 +15,11 @@ const COPY = {
 
 export const casePath = (slug: string, language: Language) => localePath(language, `/casos-de-exito/${slug}`);
 
-/* Casos sin film: su portada recortada a 1200×630 y liviana (WhatsApp no
-   muestra vistas previas de imágenes pesadas). La genera scripts/og-images.ts. */
-const PORTADAS_SIN_FILM: Record<string, string> = {
-  "cana-vacations": "/og/casos/cana-vacations.jpg",
-};
-
 /** Para compartir: un cuadro del film insignia o, si el caso no tiene, su portada. */
 export function caseShareImage(project: ProjectCase, language: Language) {
   if (project.showcase) return { url: project.showcase.shareImage, ...OG_SIZE, alt: project.media[0].alt[language] };
   const still = flagshipStill(project.slug, "og", language);
   if (still) return { url: still, width: STILL_SIZE.og.w, height: STILL_SIZE.og.h, alt: COPY[language].still(project.title[language]) };
-  const portada = PORTADAS_SIN_FILM[project.slug];
-  if (portada) return { url: portada, ...OG_SIZE, alt: project.media[0].alt[language] };
   return { url: project.media[0].src, alt: project.media[0].alt[language] };
 }
 

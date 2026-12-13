@@ -259,52 +259,6 @@ export const ARCHIVE_CASES: ProjectCase[] = [
     status: "archive",
   },
   {
-    // Source: output/portfolio-v1/canavacation. Static-only until Mario's case cinematic is ready.
-    slug: "cana-vacations",
-    title: t("Cana Vacations", "Cana Vacations"),
-    summary: t(
-      "Experiencia bilingüe de viajes en Punta Cana para explorar excursiones, comparar planes Classic y VIP y preparar una cotización guiada. Se muestra una implementación local; no se verificó que coincida con el dominio activo.",
-      "A bilingual Punta Cana travel experience to explore excursions, compare Classic and VIP plans, and prepare a guided quote. This is a local implementation; its match to the active domain has not been verified.",
-    ),
-    tracks: ["create", "build"],
-    role: t(
-      "Estructura del producto, diseño visual y desarrollo frontend de un recorrido de viaje bilingüe.",
-      "Product structure, visual design and frontend development for a bilingual travel journey.",
-    ),
-    challenge: t(
-      "Hacer más fácil comparar excursiones, entender las opciones de transporte y preparar una solicitud sin perderse entre pasos.",
-      "Make it easier to compare excursions, understand pickup options and prepare an enquiry without losing the thread.",
-    ),
-    constraints: [
-      t("La experiencia presenta contenido en español e inglés.", "The experience presents content in Spanish and English."),
-      t("Los planes Classic y VIP se muestran junto a la selección de excursiones.", "Classic and VIP plans are presented alongside excursion selection."),
-      t("La cotización considera cantidad de viajeros y zona de pickup antes del formulario guiado.", "The quote flow considers traveler count and pickup zone before the guided form."),
-    ],
-    decisions: [
-      t("Separar descubrimiento, selección del plan y solicitud de cotización en etapas legibles.", "Separate discovery, plan selection and quote request into legible steps."),
-      t("Usar una cotización guiada que calcula un total y presenta el depósito opcional como desglose, sin afirmar que se haya procesado un pago.", "Use a guided quote that calculates a total and presents an optional deposit breakdown, without claiming that a payment was processed."),
-      t("Mantener la jerarquía del escritorio y reorganizar acciones y contenido para la pantalla móvil.", "Keep the desktop hierarchy while reorganizing actions and content for mobile."),
-    ],
-    result: t(
-      "La implementación local conecta exploración, elección del plan y preparación de la cotización. No se verificó el despliegue actual ni se afirman reservas o ingresos.",
-      "The local implementation connects discovery, plan selection and quote preparation. The current deployment has not been verified, and no booking or revenue results are claimed.",
-    ),
-    evidence: [t(
-      "Capturas de la implementación local en escritorio y móvil; el estado del dominio activo no está verificado.",
-      "Desktop and mobile captures of the local implementation; the active domain status is unverified.",
-    )],
-    stack: ["React", "TypeScript", "Vite", "Tailwind CSS"],
-    media: [
-      { src: "/portfolio/brands/cana-vacations/atlas-litoral-cana-cover.webp", alt: t("Portada estática de Cana Vacations con capturas de escritorio y móvil", "Cana Vacations static cover with desktop and mobile captures") },
-      { src: "/portfolio/brands/cana-vacations/shots/desktop.png", alt: t("Página de inicio de la implementación local de Cana Vacations en escritorio", "Cana Vacations local implementation homepage on desktop") },
-      { src: "/portfolio/brands/cana-vacations/shots/mobile.png", alt: t("Página de inicio de la implementación local de Cana Vacations en móvil", "Cana Vacations local implementation homepage on mobile") },
-    ],
-    accent: "#1C7EA8",
-    kind: t("Viajes · implementación local", "Travel · local implementation"),
-    status: "archive",
-    cinematicPending: true,
-  },
-  {
     slug: "autohub-360",
     title: t("AutoHub 360", "AutoHub 360"),
     summary: t("Un catálogo de vehículos que convierte la exploración 360° en parte natural de la compra.", "A vehicle catalogue that makes 360° exploration a natural part of the buying journey."),

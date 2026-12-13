@@ -86,13 +86,6 @@ async function main() {
     }
   }
   await browser.close();
-
-  // Casos sin film: la portada 4:3 recortada a 1,91:1 desde arriba (titular y pantallas).
-  const cana = await sharp(path.join(PUBLIC, "portfolio/brands/cana-vacations/atlas-litoral-cana-cover.png"))
-    .extract({ left: 0, top: 40, width: 1600, height: 838 })
-    .png()
-    .toBuffer();
-  await guardar(cana, "og/casos/cana-vacations.jpg");
 }
 
 main().catch((error) => {
