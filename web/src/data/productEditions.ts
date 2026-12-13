@@ -9,6 +9,8 @@ export interface ProductEdition {
   collection: {
     title: LocalizedText;
     description: LocalizedText;
+    /** Los clips corren solos, mudos y en bucle (sin controles). */
+    loop?: boolean;
     items: (Destination & { image: string; alt: LocalizedText; clip?: string })[];
   };
   story: LocalizedText;
@@ -23,7 +25,30 @@ const gymBrand = new URLSearchParams({ demo: JSON.stringify(RUBROS.gimnasios.mar
 const gym = (route: string) => `https://premium.smorera.tech${route}?${gymBrand}`;
 const cargo = "https://tecargo.smorera.tech";
 
+const trazo = "https://trazosur.smorera.tech";
+
 export const productEditions: Record<string, ProductEdition> = {
+  "trazo-sur": {
+    line: t("Del boceto a la piel.", "From sketch to skin."),
+    hero: "/portfolio/trazo-sur/portada.webp",
+    heroAlt: t("La aguja repasa un águila sobre el calco violeta.", "The needle traces an eagle over the violet stencil."),
+    collection: {
+      title: t("Una historia en tres actos.", "A story in three acts."),
+      loop: true,
+      description: t("La web abre con una película que se recorre con el scroll: de la primera línea en el papel al tatuaje terminado.", "The website opens with a scroll-driven film: from the first pencil line on paper to the finished tattoo."),
+      items: [
+        { label: t("I · La idea", "I · The idea"), href: `${trazo}/#inicio`, image: "/portfolio/trazo-sur/idea.webp", clip: "/portfolio/trazo-sur/idea.mp4", alt: t("Un lápiz traza la primera curva sobre el papel", "A pencil draws the first curve on paper") },
+        { label: t("II · El calco", "II · The stencil"), href: `${trazo}/#inicio`, image: "/portfolio/trazo-sur/calco.webp", clip: "/portfolio/trazo-sur/calco.mp4", alt: t("El calco violeta de un águila sobre la piel", "The violet stencil of an eagle on the skin") },
+        { label: t("III · La aguja", "III · The needle"), href: `${trazo}/#inicio`, image: "/portfolio/trazo-sur/aguja.webp", clip: "/portfolio/trazo-sur/aguja.mp4", alt: t("La aguja repasa la línea del calco", "The needle traces the stencil line") },
+      ],
+    },
+    story: t("De la colección a la piel.", "From the collection to the skin."),
+    steps: [
+      { href: `${trazo}/#coleccion`, label: t("Ver la colección", "Browse the collection") },
+      { href: `${trazo}/#probador`, label: t("Abrir el probador 3D", "Open the 3D try-on") },
+      { href: `${trazo}/#probador`, label: t("Ver el proceso en el cuerpo", "Watch the process on the body") },
+    ],
+  },
   sobremesa: {
     line: t("De la primera reserva al último plato.", "From the first booking to the last plate."),
     hero: "/portfolio/sobremesa/portada-cocina.webp", heroAlt: t("Corvina servida en Casa Bruma, concepto gastronómico de Sobremesa.", "Sea bass served at Casa Bruma, a Sobremesa restaurant concept."),

@@ -239,3 +239,42 @@
   .chargePlanning, .relatedCase, .notesGrid { grid-template-columns:1fr; }
 }
 .demoNote { color:var(--edition-muted); font-size:.85rem; line-height:1.45; max-width:42ch; margin-top:.5rem; }
+
+/* Trazo Sur: la ficha y su demo técnica incrustada (central #124). */
+.product[data-product=trazo-sur] { --edition-paper:#0d0b0a; --edition-ink:#f2f1ee; --edition-muted:#b9b2a8; --edition-rule:#5a4f46; }
+.product[data-product=trazo-sur] .editionHero { background:radial-gradient(120% 90% at 78% 30%,#2a1712 0%,#120d0b 46%,#0a0908 100%); }
+.product[data-product=trazo-sur] :is(.heroCopy h1,.collection h2,.storyTitle,.labCopy h2) { font-family:Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.045em; }
+.product[data-product=trazo-sur] .tagline { font-family:Georgia,serif; font-style:italic; color:#ff8a76; }
+.product[data-product=trazo-sur] .brandScene { box-shadow:0 2.4rem 4rem -2.2rem #000, 0 0 0 1px #3a2a24; }
+.product[data-product=trazo-sur] .editionHero .primary { background:#e8452f; color:#fff; }
+.lab { margin-top:clamp(3rem,7.5vw,8rem); margin-inline:calc(50% - 50vw); padding:clamp(2.6rem,6vw,6.5rem) var(--edge,1.25rem); background:radial-gradient(90% 70% at 70% 20%,#24140f 0%,#0e0c0b 55%,#090808 100%); color:#f2f1ee; scroll-margin-top:4.5rem; }
+.labInner { width:min(100%,98rem); margin-inline:auto; display:grid; grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr); gap:clamp(1.6rem,4vw,4.5rem); align-items:center; }
+.labCopy h2 { font-size:clamp(2.3rem,4.6vw,5.4rem); line-height:.98; margin:0; text-wrap:balance; }
+.labCopy > p { margin-top:1.1rem; color:#cfc8be; font-size:clamp(1rem,1.2vw,1.18rem); line-height:1.55; max-width:40ch; }
+.labKicker { display:flex; align-items:center; gap:.6rem; font:500 .76rem/1.4 var(--font-mono,monospace); letter-spacing:.06em; text-transform:uppercase; color:#ff8a76; margin:0 0 1.2rem; }
+.labDot { width:.55rem; height:.55rem; border-radius:50%; background:#e8452f; box-shadow:0 0 0 0 #e8452f99; animation:labPulse 2.2s ease-out infinite; }
+@keyframes labPulse { 0% { box-shadow:0 0 0 0 #e8452f99; } 70% { box-shadow:0 0 0 .7rem #e8452f00; } 100% { box-shadow:0 0 0 0 #e8452f00; } }
+.labHints { list-style:none; padding:0; margin:1.4rem 0 0; display:grid; gap:.55rem; }
+.labHints li { position:relative; padding-left:1.3rem; color:#e8e2d9; font-size:.98rem; line-height:1.45; }
+.labHints li::before { content:""; position:absolute; left:0; top:.6em; width:.6rem; height:1px; background:#e8452f; }
+.labFacts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin:2rem 0 0; padding-top:1.4rem; border-top:1px solid #ffffff1f; }
+.labFacts dt { font-family:Georgia,serif; font-size:clamp(1.8rem,2.6vw,2.7rem); line-height:1; letter-spacing:-.04em; }
+.labFacts dd { margin:.4rem 0 0; font:500 .7rem/1.35 var(--font-mono,monospace); color:#a9a196; text-transform:uppercase; letter-spacing:.04em; }
+.labStage { position:relative; aspect-ratio:16/10; min-height:min(80vh,760px); border-radius:1.1rem; overflow:hidden; background:#111; box-shadow:0 3rem 6rem -2.5rem #000, 0 0 0 1px #ffffff1a; }
+.labStage iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#101010; }
+.labCover { position:absolute; inset:0; display:block; width:100%; height:100%; padding:0; border:0; cursor:pointer; background:#111; }
+.labCover img, .labCover video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .9s cubic-bezier(.2,.7,.2,1), filter .6s; }
+.labCover::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#0000 45%,#000a 100%); }
+.labCover:hover img, .labCover:hover video { transform:scale(1.025); filter:brightness(1.06); }
+.labPlay { position:absolute; left:50%; bottom:clamp(1rem,3vw,2rem); transform:translateX(-50%); z-index:2; display:inline-flex; align-items:center; gap:.6rem; padding:.95rem 1.5rem; border-radius:99px; background:#f2f1ee; color:#111; font-weight:650; white-space:nowrap; box-shadow:0 1rem 2rem -1rem #000; }
+.labCover:focus-visible .labPlay { outline:3px solid #e8452f; outline-offset:3px; }
+.labBar { position:absolute; right:.7rem; top:.7rem; z-index:2; display:flex; gap:.4rem; }
+.labBar a, .labBar button { display:inline-flex; align-items:center; gap:.4rem; min-height:40px; padding:0 .9rem; border-radius:99px; background:#0e0d0cd9; color:#f2f1ee; border:1px solid #ffffff33; font-size:.82rem; backdrop-filter:blur(8px); }
+.labBar button { width:40px; padding:0; justify-content:center; }
+@media (max-width:900px) {
+  .labInner { grid-template-columns:1fr; }
+  .labStage { aspect-ratio:auto; height:min(82svh,720px); min-height:0; }
+  .labFacts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) { .labDot { animation:none; } }
+.product[data-product=trazo-sur] { overflow-x:clip; }
